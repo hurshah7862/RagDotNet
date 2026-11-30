@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <Description>A SQL Server job store for RagDotNet.Hosting: background ingestion jobs that survive restarts and crashes, shared safely by app instances on several machines.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RagDotNet.Hosting\RagDotNet.Hosting.csproj" />
+  </ItemGroup>
+</Project>

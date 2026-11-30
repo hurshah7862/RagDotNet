@@ -40,6 +40,7 @@
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.14" />
     <PackageVersion Include="CommunityToolkit.VectorData.PgVector" Version="1.0.2" />
     <PackageVersion Include="Npgsql" Version="10.0.3" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.16.0" />
     <PackageVersion Include="Testcontainers.Qdrant" Version="4.16.0" />
     <PackageVersion Include="CommunityToolkit.VectorData.Qdrant" Version="1.0.1" />
