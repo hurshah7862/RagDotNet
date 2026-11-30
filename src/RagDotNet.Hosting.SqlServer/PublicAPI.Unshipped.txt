@@ -1,0 +1,18 @@
+#nullable enable
+RagDotNet.Hosting.SqlServerIngestionJobStore
+RagDotNet.Hosting.SqlServerIngestionJobStore.CountRunningAsync(System.DateTimeOffset now, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+RagDotNet.Hosting.SqlServerIngestionJobStore.CountUnfinishedAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+RagDotNet.Hosting.SqlServerIngestionJobStore.DeleteFinishedBeforeAsync(System.DateTimeOffset cutoff, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+RagDotNet.Hosting.SqlServerIngestionJobStore.FindNewerSucceededAsync(string! documentKey, long sequence, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<string?>
+RagDotNet.Hosting.SqlServerIngestionJobStore.GetAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.StoredIngestionJob?>
+RagDotNet.Hosting.SqlServerIngestionJobStore.InitializeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.SqlServerIngestionJobStore.InsertAsync(RagDotNet.Hosting.StoredIngestionJob! job, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<long>
+RagDotNet.Hosting.SqlServerIngestionJobStore.ReleaseAsync(string! jobId, string! owner, System.DateTimeOffset now, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RagDotNet.Hosting.SqlServerIngestionJobStore.RenewAsync(string! jobId, string! owner, System.DateTimeOffset now, System.DateTimeOffset leaseUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.LeaseRenewal>
+RagDotNet.Hosting.SqlServerIngestionJobStore.RequestCancelAsync(string! jobId, System.DateTimeOffset now, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.CancelRequestResult>
+RagDotNet.Hosting.SqlServerIngestionJobStore.SetPausedAsync(bool paused, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.SqlServerIngestionJobStore.SqlServerIngestionJobStore(string! connectionString, string! schema = "dbo") -> void
+RagDotNet.Hosting.SqlServerIngestionJobStore.TryClaimAsync(string! owner, System.DateTimeOffset now, System.DateTimeOffset leaseUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.StoredIngestionJob?>
+RagDotNet.Hosting.SqlServerIngestionJobStore.UpdateAsync(string! jobId, string! owner, RagDotNet.Hosting.IngestionJobUpdate! update, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RagDotNet.Hosting.SqlServerIngestionJobStoreBuilderExtensions
+static RagDotNet.Hosting.SqlServerIngestionJobStoreBuilderExtensions.UseSqlServerIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, string! connectionString, string! schema = "dbo") -> RagDotNet.Configuration.IRagBuilder!
