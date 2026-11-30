@@ -1,0 +1,61 @@
+# End-to-end tests against real models served by Ollama, on the runner's CPU. Run by hand from the Actions tab
+# ("Ollama integration tests" > "Run workflow") or with: gh workflow run ollama.yml --ref <branch>
+# Not run on push or pull request: the models are about 2.3 GB, and a small model's answers can vary between Ollama versions.
+name: Ollama integration tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ollama:
+    name: Ollama integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RAGDOTNET_INTEGRATION: "1"
+      OLLAMA_MODELS: ${{ github.workspace }}/../ollama-models
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # The models change rarely; caching them saves the 2.3 GB download on later runs.
+      - name: Cache Ollama models
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.OLLAMA_MODELS }}
+          key: ollama-models-llama3.2-3b-nomic-embed-text
+
+      # The install script also starts a system service with its own model folder; it is stopped so the server below,
+      # which uses the cached folder, is the only one on port 11434.
+      - name: Install and start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          mkdir -p "$OLLAMA_MODELS"
+          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 1; done
+          ollama --version
+
+      - name: Pull models
+        run: |
+          ollama pull llama3.2:3b
+          ollama pull nomic-embed-text
+          ollama list
+
+      - name: Build
+        run: dotnet build tests/RagDotNet.IntegrationTests --configuration Release
+
+      - name: Test
+        run: dotnet test --project tests/RagDotNet.IntegrationTests --no-build --configuration Release --minimum-expected-tests 2 --output Detailed
+
+      - name: Ollama server log
+        if: always()
+        run: tail -n 200 "$RUNNER_TEMP/ollama.log" || true

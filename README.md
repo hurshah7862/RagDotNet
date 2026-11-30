@@ -317,13 +317,15 @@ dotnet run --project samples/RagDotNet.Samples.Console -- tests/TestAssets/markd
 dotnet test
 ```
 
-Unit tests never need a model or network. The Ollama end-to-end test in `tests/RagDotNet.IntegrationTests` is skipped unless `RAGDOTNET_INTEGRATION=1` is set and Ollama is running with the two models pulled:
+Unit tests never need a model or network. The Ollama end-to-end tests in `tests/RagDotNet.IntegrationTests` ask a cited question with `AskAsync`, and have the model call the search tool and cite what it found. They are skipped unless `RAGDOTNET_INTEGRATION=1` is set; once it is, an unreachable Ollama fails them. To run them locally, start Ollama with the two models pulled (`OLLAMA_ENDPOINT` overrides `http://127.0.0.1:11434`):
 
 ```
 ollama pull llama3.2:3b
 ollama pull nomic-embed-text
 RAGDOTNET_INTEGRATION=1 dotnet test --project tests/RagDotNet.IntegrationTests
 ```
+
+They don't run on push or pull request. To run them on GitHub's CPU runners, start the "Ollama integration tests" workflow from the Actions tab, or run `gh workflow run ollama.yml --ref <branch>`; it takes a few minutes, most of it the model download.
 
 The shared vector-store suite is in `tests/RagDotNet.StoreTests`; [docs/vector-stores.md](docs/vector-stores.md) explains what it covers and how to run it.
 
