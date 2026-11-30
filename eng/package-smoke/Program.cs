@@ -194,10 +194,7 @@ await Check("Durable queue on SQLite survives a host restart", async () =>
         await first.Services.GetRequiredService<IIngestionJobQueue>().PauseAsync();
         await using (var scope = first.Services.CreateAsyncScope())
         {
-            var markdown = "# Handbook
-
-You get 25 days of leave.
-";
+            var markdown = "# Handbook\n\nYou get 25 days of leave.\n";
             id = await scope.ServiceProvider.GetRequiredService<IIngestionQueue>()
                 .EnqueueAsync(new DocumentSource("handbook", new MemoryStream(Encoding.UTF8.GetBytes(markdown)), "handbook.md", "text/markdown"));
         }
