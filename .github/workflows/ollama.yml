@@ -5,6 +5,7 @@ name: Ollama integration tests
 
 on:
   workflow_dispatch:
+  pull_request: # TEMP: removed before merge
 
 permissions:
   contents: read
