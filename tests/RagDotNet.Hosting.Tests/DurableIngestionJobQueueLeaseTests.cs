@@ -42,7 +42,9 @@ internal sealed class ConcurrencyProbe(string word) : IEmbeddingGenerator<string
 
 public sealed partial class DurableIngestionJobQueueTests
 {
-    private static readonly TimeSpan Renewal = Lease / 3;
+    // A property, not a field: static field initializers in different partial files run in no defined order, so a field
+    // could read Lease before it is set.
+    private static TimeSpan Renewal => Lease / 3;
 
     /// <summary>Inserts a job straight into the store and claims it as an instance that then dies.</summary>
     private async Task ClaimAsDeadAsync(string jobId, string documentId)
