@@ -139,24 +139,19 @@ public sealed class JobRecordsTests
         Assert.Equal(new IngestWarning(IngestWarningCodes.PageWithoutText, "m", 2), Assert.Single(status.Result.Warnings));
     }
 
-    // The formula InMemoryIngestionJobQueue used before DocumentKeys existed: partition pairs sorted by key, then "*" for
-    // full access (or "" for a scope), then the document id, joined with NUL.
-    private static string Expected(AccessScope? scope, string documentId) => string.Join(
-        "\0",
-        (scope?.Partition ?? new Dictionary<string, string>()).OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + "=" + p.Value)
-            .Append(scope is null ? "*" : "").Append(documentId));
-
+    // A JSON array: each partition key and value sorted by key, then "*" for full access (or "" for a scope), then the
+    // document id. Stored keys are compared by stores, so the format is pinned.
     [Fact]
-    public void Document_key_matches_the_default_queue()
+    public void Document_key_format_is_stable()
     {
         var ab = new AccessScope(new Dictionary<string, string> { ["tenant"] = "acme", ["region"] = "eu" });
         var ba = new AccessScope(new Dictionary<string, string> { ["region"] = "eu", ["tenant"] = "acme" });
         var empty = AccessScope.Unpartitioned();
 
-        Assert.Equal(Expected(null, "d"), DocumentKeys.For("d", null));
-        Assert.Equal(Expected(ab, "d"), DocumentKeys.For("d", ab));
+        Assert.Equal("""["*","d"]""", DocumentKeys.For("d", null));
+        Assert.Equal("""["region","eu","tenant","acme","","d"]""", DocumentKeys.For("d", ab));
         Assert.Equal(DocumentKeys.For("d", ab), DocumentKeys.For("d", ba));
-        Assert.Equal(Expected(empty, "d"), DocumentKeys.For("d", empty));
+        Assert.Equal("""["","d"]""", DocumentKeys.For("d", empty));
         Assert.NotEqual(DocumentKeys.For("d", null), DocumentKeys.For("d", empty));
     }
 }
