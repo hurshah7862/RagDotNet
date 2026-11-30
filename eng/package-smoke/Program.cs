@@ -167,6 +167,65 @@ await Check("Hosting queue with a DataIngestion reader", async () =>
     }
 });
 
+// The durable queue on SQLite: a job enqueued while the queue is paused survives a restart of the host and runs in the next one.
+await Check("Durable queue on SQLite survives a host restart", async () =>
+{
+    var jobs = $"Data Source={Path.Combine(work, "jobs.db")};Pooling=False";
+    IHost NewHost()
+    {
+        var builder = Host.CreateApplicationBuilder();
+        builder.Services.AddSingleton<IChatClient>(new FakeChatClient());
+        builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(new FakeEmbeddingGenerator(Dimensions));
+        builder.Services.AddSingleton<VectorStore>(new InMemoryVectorStore());
+        builder.Services.AddRag(o =>
+            {
+                o.CollectionName = "durable";
+                o.EmbeddingDimensions = Dimensions;
+            })
+            .AddIngestionQueue(o => o.PollInterval = TimeSpan.FromMilliseconds(100))
+            .UseSqliteIngestionJobStore(jobs);
+        return builder.Build();
+    }
+
+    string id;
+    using (var first = NewHost())
+    {
+        await first.StartAsync();
+        await first.Services.GetRequiredService<IIngestionJobQueue>().PauseAsync();
+        await using (var scope = first.Services.CreateAsyncScope())
+        {
+            var markdown = "# Handbook\n\nYou get 25 days of leave.\n";
+            id = await scope.ServiceProvider.GetRequiredService<IIngestionQueue>()
+                .EnqueueAsync(new DocumentSource("handbook", new MemoryStream(Encoding.UTF8.GetBytes(markdown)), "handbook.md", "text/markdown"));
+        }
+
+        await first.StopAsync();
+    }
+
+    using var second = NewHost();
+    await second.StartAsync();
+    try
+    {
+        var queue = second.Services.GetRequiredService<IIngestionJobQueue>();
+        Expect((await queue.GetStatusAsync(id))?.State == IngestionJobState.Queued, "the job did not survive the restart");
+        await queue.ResumeAsync();
+
+        IngestionJobStatus? status = null;
+        for (var deadline = DateTime.UtcNow.AddSeconds(60); DateTime.UtcNow < deadline;)
+        {
+            status = await queue.GetStatusAsync(id);
+            if (status?.State is IngestionJobState.Succeeded or IngestionJobState.Failed or IngestionJobState.Cancelled) break;
+            await Task.Delay(100);
+        }
+
+        Expect(status?.State == IngestionJobState.Succeeded, $"job ended {status?.State}: {status?.Error}");
+    }
+    finally
+    {
+        await second.StopAsync();
+    }
+});
+
 // Tesseract and PDF page rendering on a scanned PDF. Both load native libraries: Tesseract from the package on Windows and
 // from the system elsewhere, PDFium from its package.
 string? tessdata = Environment.GetEnvironmentVariable("RAGDOTNET_TESSDATA");

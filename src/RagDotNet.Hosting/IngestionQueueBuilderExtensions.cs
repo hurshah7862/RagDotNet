@@ -30,18 +30,24 @@ public static class IngestionQueueBuilderExtensions
             .Validate(
                 o => o.Capacity >= 1 && o.Concurrency >= 1 && o.MaxAttempts >= 1 && o.RetryDelay >= TimeSpan.Zero && o.StatusRetention > TimeSpan.Zero,
                 "IngestionQueueOptions: Capacity, Concurrency and MaxAttempts must be at least 1, RetryDelay must not be negative, and StatusRetention must be positive.")
+            .Validate(
+                o => o.PollInterval > TimeSpan.Zero && o.LeaseDuration >= TimeSpan.FromSeconds(10) && o.LeaseDuration >= 3 * o.PollInterval,
+                "IngestionQueueOptions: PollInterval must be positive, and LeaseDuration must be at least 10 seconds and at least 3 × PollInterval.")
             .ValidateOnStart();
 
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<IngestionJobRunner>();
-        services.TryAddSingleton<IIngestionJobQueue>(sp => new InMemoryIngestionJobQueue(
-            sp.GetRequiredService<IngestionJobRunner>(),
-            sp.GetRequiredService<IOptions<IngestionQueueOptions>>(),
-            sp.GetRequiredService<TimeProvider>(),
-            sp.GetService<ILoggerFactory>()?.CreateLogger<InMemoryIngestionJobQueue>() ?? NullLogger<InMemoryIngestionJobQueue>.Instance));
+        services.TryAddSingleton<IIngestionJobQueue>(CreateInMemoryQueue);
         services.TryAddScoped<IIngestionQueue>(sp => new IngestionQueue(
             sp.GetRequiredService<IIngestionJobQueue>(), sp.GetRequiredService<IRagAdmin>(), sp.GetService<IAccessScope>()));
         services.AddHostedService<QueueHostedService>();
         return builder;
     }
+
+    /// <summary>The default queue's factory; named, so <c>UseIngestionJobStore</c> can find and replace exactly this registration.</summary>
+    internal static IIngestionJobQueue CreateInMemoryQueue(IServiceProvider sp) => new InMemoryIngestionJobQueue(
+        sp.GetRequiredService<IngestionJobRunner>(),
+        sp.GetRequiredService<IOptions<IngestionQueueOptions>>(),
+        sp.GetRequiredService<TimeProvider>(),
+        sp.GetService<ILoggerFactory>()?.CreateLogger<InMemoryIngestionJobQueue>() ?? NullLogger<InMemoryIngestionJobQueue>.Instance);
 }
