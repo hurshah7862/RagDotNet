@@ -186,3 +186,5 @@ RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.get -> System.TimeSpan
 RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.set -> void
 RagDotNet.Hosting.IngestionQueueOptions.PollInterval.get -> System.TimeSpan
 RagDotNet.Hosting.IngestionQueueOptions.PollInterval.set -> void
+RagDotNet.Hosting.IngestionJobStoreBuilderExtensions
+static RagDotNet.Hosting.IngestionJobStoreBuilderExtensions.UseIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, System.Func<System.IServiceProvider!, RagDotNet.Hosting.IIngestionJobStore!>! factory) -> RagDotNet.Configuration.IRagBuilder!
