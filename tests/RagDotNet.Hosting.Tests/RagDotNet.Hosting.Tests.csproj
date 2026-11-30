@@ -27,5 +27,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\RagDotNet.Core\RagDotNet.Core.csproj" />
     <ProjectReference Include="..\..\src\RagDotNet.Hosting\RagDotNet.Hosting.csproj" />
+    <ProjectReference Include="..\..\src\RagDotNet.Hosting.Sqlite\RagDotNet.Hosting.Sqlite.csproj" />
   </ItemGroup>
 </Project>
