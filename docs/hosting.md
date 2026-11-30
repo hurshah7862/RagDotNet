@@ -112,9 +112,11 @@ A durable job store keeps jobs in a database, so they survive restarts and crash
 builder.Services.AddRag(o => { /* ... */ })
     .AddIngestionQueue(o => o.Concurrency = 4)
     .UseSqliteIngestionJobStore("Data Source=jobs.db");   // RagDotNet.Hosting.Sqlite
+    // or, for app instances on several machines:
+    // .UsePostgreSqlIngestionJobStore("Host=db;Database=app;Username=app;Password=...");   // RagDotNet.Hosting.PostgreSql
 ```
 
-`RagDotNet.Hosting.Sqlite` is for one machine: several processes may share the database file on a local disk, but not on a network file system. Stores for PostgreSQL and SQL Server, for several machines, are planned. For another database, implement `IIngestionJobStore` and register it with `UseIngestionJobStore(sp => new MyStore(...))`; the queue keeps every rule, and the store only stores rows and makes each operation atomic (its XML docs give the contract). Registering your own `IIngestionJobQueue` as well makes the host fail to start.
+`RagDotNet.Hosting.Sqlite` is for one machine: several processes may share the database file on a local disk, but not on a network file system. `RagDotNet.Hosting.PostgreSql` is for several machines: every instance points at the same database. It creates its tables in the `public` schema, or in the schema you pass (`UsePostgreSqlIngestionJobStore(connectionString, "jobs")`), creating the schema if it is missing; an app without `CREATE` on the database can use a schema made for it. A store for SQL Server is planned. For another database, implement `IIngestionJobStore` and register it with `UseIngestionJobStore(sp => new MyStore(...))`; the queue keeps every rule, and the store only stores rows and makes each operation atomic (its XML docs give the contract). Registering your own `IIngestionJobQueue` as well makes the host fail to start.
 
 What changes from the default queue:
 

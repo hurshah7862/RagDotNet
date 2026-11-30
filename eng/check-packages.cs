@@ -12,7 +12,7 @@ string[] expectedIds =
 [
     "RagDotNet.Core", "RagDotNet.Readers.Pdf", "RagDotNet.Readers.Pdf.Rendering", "RagDotNet.Readers.Docx",
     "RagDotNet.Readers.Html", "RagDotNet.Ocr.Tesseract", "RagDotNet.Keyword.Lucene", "RagDotNet.Hosting",
-    "RagDotNet.DataIngestion", "RagDotNet.VectorData.Sqlite", "RagDotNet.Hosting.Sqlite",
+    "RagDotNet.DataIngestion", "RagDotNet.VectorData.Sqlite", "RagDotNet.Hosting.Sqlite", "RagDotNet.Hosting.PostgreSql",
 ];
 string[] previewIds = ["RagDotNet.Keyword.Lucene", "RagDotNet.DataIngestion"];
 string[] frameworks = ["net8.0", "net10.0"];
