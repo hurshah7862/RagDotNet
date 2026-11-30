@@ -44,6 +44,7 @@ public sealed partial class DurableIngestionJobQueueTests : IAsyncLifetime
     private readonly InMemoryIngestionJobStore _store = new();
     private readonly InMemoryVectorStore _vectors = new();
     private readonly List<DurableIngestionJobQueue> _queues = [];
+    private readonly List<ListLogger<DurableIngestionJobQueue>> _logs = [];
 
     public ValueTask InitializeAsync() => default;
 
@@ -81,6 +82,7 @@ public sealed partial class DurableIngestionJobQueueTests : IAsyncLifetime
         configure?.Invoke(options);
         var wrapped = Options.Create(options);
         var log = new ListLogger<DurableIngestionJobQueue>();
+        _logs.Add(log);
         var queue = new DurableIngestionJobQueue(_store, new IngestionJobRunner(admin, wrapped), wrapped, _time, log);
         _queues.Add(queue);
         if (start) await queue.StartAsync(Ct);
@@ -106,10 +108,21 @@ public sealed partial class DurableIngestionJobQueueTests : IAsyncLifetime
             var status = await queue.GetStatusAsync(jobId, Ct);
             if (status is not null && status.State == state && (also is null || also(status))) return status;
             if (DateTime.UtcNow > deadline)
-                throw new TimeoutException($"Job {jobId} did not reach {state}; it is {status?.State.ToString() ?? "unknown"} after {status?.Attempts} attempt(s) ({status?.Error}).");
+                throw new TimeoutException($"Job {jobId} did not reach {state}; it is {status?.State.ToString() ?? "unknown"} after {status?.Attempts} attempt(s) ({status?.Error}). {await DiagnosticsAsync(jobId)}");
             if (step is { } s) _time.Advance(s);
             await Task.Delay(10, Ct);
         }
+    }
+
+    /// <summary>The job's row, the fake clock and every engine's log, for a timeout message.</summary>
+    private async Task<string> DiagnosticsAsync(string jobId)
+    {
+        var row = await _store.GetAsync(jobId, CancellationToken.None);
+        var logs = _logs.Select((l, i) =>
+        {
+            lock (l.Entries) return $"engine-{i}: " + string.Join(" | ", l.Entries.Select(e => $"{e.Level}: {e.Message}"));
+        });
+        return $"Now {_time.GetUtcNow():O}. Row: {(row is null ? "none" : (row with { Content = null }).ToString())}. Logs: {string.Join(" || ", logs)}";
     }
 
     private static async Task<int> DocumentCountAsync(IRagAdmin admin) => (await admin.GetStatsAsync(Ct)).Partitions.Sum(p => p.DocumentCount);
@@ -276,7 +289,11 @@ public sealed partial class DurableIngestionJobQueueTests : IAsyncLifetime
     [Fact]
     public async Task Job_runs_under_its_stored_scope()
     {
-        var (queue, admin, _) = await EngineAsync(rag: o => o.PartitionKeys.Add("tenant"));
+        var (queue, admin, _) = await EngineAsync(rag: o =>
+        {
+            o.Metadata.Add<string>("tenant");
+            o.PartitionKeys.Add("tenant");
+        });
 
         await queue.EnqueueAsync(Job("j1", "d", scope: TestScopes.Tenant("acme")), Ct);
 

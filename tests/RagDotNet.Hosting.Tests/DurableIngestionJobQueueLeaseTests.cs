@@ -120,9 +120,10 @@ public sealed partial class DurableIngestionJobQueueTests
     {
         var gated = Gated();
         var a = await EngineAsync(gated);
-        await EngineAsync();
+        var b = await EngineAsync(start: false);
         await a.Queue.EnqueueAsync(Job("j1", "d"), Ct);
         await gated.Reached.WaitAsync(TimeSpan.FromSeconds(10), Ct);
+        await b.Queue.StartAsync(Ct); // only now, so it cannot claim the job before A does
 
         for (var i = 0; i < 6; i++)
         {
@@ -130,7 +131,7 @@ public sealed partial class DurableIngestionJobQueueTests
             var deadline = DateTime.UtcNow.AddSeconds(10);
             while ((await _store.GetAsync("j1", Ct))!.LeaseExpiresAt <= _time.GetUtcNow() + Lease - Renewal)
             {
-                Assert.True(DateTime.UtcNow < deadline, "The lease was not renewed.");
+                Assert.True(DateTime.UtcNow < deadline, "The lease was not renewed. " + await DiagnosticsAsync("j1"));
                 await Task.Delay(10, Ct);
             }
         }
@@ -176,7 +177,7 @@ public sealed partial class DurableIngestionJobQueueTests
     {
         var gated = Gated();
         var a = await EngineAsync(gated);
-        var b = await EngineAsync();
+        var b = await EngineAsync(start: false);
         await a.Queue.EnqueueAsync(Job("j1", "d"), Ct);
         await gated.Reached.WaitAsync(TimeSpan.FromSeconds(10), Ct);
 
@@ -239,7 +240,7 @@ public sealed partial class DurableIngestionJobQueueTests
     {
         var gated = Gated();
         var a = await EngineAsync(gated);
-        var b = await EngineAsync();
+        var b = await EngineAsync(start: false);
         await a.Queue.EnqueueAsync(Job("j1", "d"), Ct);
         await gated.Reached.WaitAsync(TimeSpan.FromSeconds(10), Ct);
 
@@ -270,9 +271,10 @@ public sealed partial class DurableIngestionJobQueueTests
     {
         var gated = Gated("alpha");
         var a = await EngineAsync(gated);
-        var b = await EngineAsync();
+        var b = await EngineAsync(start: false);
         await a.Queue.EnqueueAsync(Job("j1", "d1"), Ct);
         await gated.Reached.WaitAsync(TimeSpan.FromSeconds(10), Ct);
+        await b.Queue.StartAsync(Ct);
 
         using (var cts = CancellationTokenSource.CreateLinkedTokenSource(Ct))
         {
