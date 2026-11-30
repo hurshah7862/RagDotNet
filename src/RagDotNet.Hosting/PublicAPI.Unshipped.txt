@@ -180,3 +180,9 @@ static RagDotNet.Hosting.IngestionJobUpdate.operator !=(RagDotNet.Hosting.Ingest
 static RagDotNet.Hosting.IngestionJobUpdate.operator ==(RagDotNet.Hosting.IngestionJobUpdate? left, RagDotNet.Hosting.IngestionJobUpdate? right) -> bool
 static RagDotNet.Hosting.StoredIngestionJob.operator !=(RagDotNet.Hosting.StoredIngestionJob? left, RagDotNet.Hosting.StoredIngestionJob? right) -> bool
 static RagDotNet.Hosting.StoredIngestionJob.operator ==(RagDotNet.Hosting.StoredIngestionJob? left, RagDotNet.Hosting.StoredIngestionJob? right) -> bool
+RagDotNet.Hosting.IngestionQueueOptions.InstanceId.get -> string!
+RagDotNet.Hosting.IngestionQueueOptions.InstanceId.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.get -> System.TimeSpan
+RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.PollInterval.get -> System.TimeSpan
+RagDotNet.Hosting.IngestionQueueOptions.PollInterval.set -> void
