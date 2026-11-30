@@ -85,10 +85,7 @@ internal sealed class InMemoryIngestionJobQueue : BackgroundService, IIngestionJ
         public long Sequence { get; } = sequence;
 
         /// <summary>The document within its scope's partition: jobs with the same key write the same document.</summary>
-        public string DocumentKey { get; } = string.Join(
-            "\0",
-            (job.Scope?.Partition ?? new Dictionary<string, string>()).OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + "=" + p.Value)
-                .Append(job.Scope is null ? "*" : "").Append(job.Source.DocumentId));
+        public string DocumentKey { get; } = DocumentKeys.For(job.Source.DocumentId, job.Scope);
 
         public CancellationTokenSource Cancel { get; } = new();
 
