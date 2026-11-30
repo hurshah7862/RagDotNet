@@ -160,10 +160,11 @@ jobs:
       # The floor counts tests that run, not skipped ones. Today: 3 gate tests + 8 container tests (the 4 integration-off
       # checks skip here) + 39 suite tests x 11 bindings (InMemory String/Guid, NativeHybridFake String, SQLite String/Guid,
       # PgVector String/Guid, Qdrant Guid, Redis String/Guid, SqlServer Guid) + 1 Qdrant settings test + 2 SQL Server
-      # settings tests. PgVector, Qdrant, Redis and SQL Server each start one container through Testcontainers; the SQL
+      # settings tests, + 40 PostgreSQL job store tests (the 29-test job store suite, 9 store-specific, 2 end to end, on the
+      # PgVector container). PgVector, Qdrant, Redis and SQL Server each start one container through Testcontainers; the SQL
       # Server image (the pinned 2025 image plus Full-Text Search) is built in the job, which takes a few minutes.
       - name: Test stores (${{ matrix.framework }})
-        run: dotnet test --project tests/RagDotNet.StoreTests --no-build --configuration Release --framework ${{ matrix.framework }} --minimum-expected-tests 443
+        run: dotnet test --project tests/RagDotNet.StoreTests --no-build --configuration Release --framework ${{ matrix.framework }} --minimum-expected-tests 483
 
   windows:
     name: Windows unit and OCR tests (${{ matrix.framework }})
