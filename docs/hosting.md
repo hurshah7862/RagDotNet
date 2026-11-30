@@ -86,12 +86,15 @@ finally
 | `StatusRetention` | 1 hour | How long a finished job's status is kept |
 | `TempDirectory` | `Path.GetTempPath()` | Where stream copies go; each queue uses its own `ragdotnet-queue-*` subdirectory |
 | `IsTransient` | see [Retries](#retries) | Decides which errors are retried |
+| `LeaseDuration` | 5 minutes | Durable queue only: how long a claimed job is reserved for its instance (see [Durable jobs](#durable-jobs)) |
+| `PollInterval` | 1 second | Durable queue only: how often idle workers look for jobs enqueued by other instances |
+| `InstanceId` | machine name, process id and a random suffix | Durable queue only: this instance's name in the store and in logs |
 
-`Capacity`, `Concurrency` and `MaxAttempts` must be at least 1, `RetryDelay` must not be negative and `StatusRetention` must be positive; other values fail at startup.
+`Capacity`, `Concurrency` and `MaxAttempts` must be at least 1, `RetryDelay` must not be negative, `StatusRetention` and `PollInterval` must be positive, and `LeaseDuration` must be at least 10 seconds and at least 3 × `PollInterval`; other values fail at startup.
 
 ## What the default queue does not do
 
-**The default queue keeps jobs in memory. Jobs that have not finished when the app stops are lost, and so are all statuses.** On shutdown the worker cancels running attempts and deletes its temporary files. Enqueue a lost document again after a restart; re-ingesting a document that did finish is cheap, because unchanged documents are skipped. For jobs that survive restarts, write a durable queue (below).
+**The default queue keeps jobs in memory. Jobs that have not finished when the app stops are lost, and so are all statuses.** On shutdown the worker cancels running attempts and deletes its temporary files. Enqueue a lost document again after a restart; re-ingesting a document that did finish is cheap, because unchanged documents are skipped. For jobs that survive restarts, use a durable job store (below).
 
 Temporary files: each stream job's copy is deleted when the job finishes, whatever its state, and the queue's directory is deleted on shutdown. A crash can leave a `ragdotnet-queue-*` directory behind; it is safe to delete.
 
@@ -101,9 +104,35 @@ The queue captures the caller's access scope when the job is enqueued, and the j
 
 `IRagAdmin.ForScope(null)` gives the same full-access pipeline, for code that must ingest outside any user's scope.
 
+## Durable jobs
+
+A durable job store keeps jobs in a database, so they survive restarts and crashes, and several app instances can share them. Add a store package and one call; `IIngestionQueue`, statuses and options stay the same:
+
+```csharp
+builder.Services.AddRag(o => { /* ... */ })
+    .AddIngestionQueue(o => o.Concurrency = 4)
+    .UseSqliteIngestionJobStore("Data Source=jobs.db");   // RagDotNet.Hosting.Sqlite
+```
+
+`RagDotNet.Hosting.Sqlite` is for one machine: several processes may share the database file on a local disk, but not on a network file system. Stores for PostgreSQL and SQL Server, for several machines, are planned. For another database, implement `IIngestionJobStore` and register it with `UseIngestionJobStore(sp => new MyStore(...))`; the queue keeps every rule, and the store only stores rows and makes each operation atomic (its XML docs give the contract). Registering your own `IIngestionJobQueue` as well makes the host fail to start.
+
+What changes from the default queue:
+
+- **Shutdown requeues.** Stopping the app puts running jobs back in the queue, and the interrupted attempt does not count. The next instance to start runs them.
+- **Crashes are recovered.** A worker holds a lease on the job it runs and renews it every third of `LeaseDuration`. If its instance dies, the lease lapses and another instance (or the same one after a restart) runs the job again; that attempt counts, so a document that crashes the process every time fails after `MaxAttempts`.
+- **One document runs on one instance at a time.** Two jobs for the same document (the same id, in the same partition) never run at once anywhere, and an older job never overwrites a newer one that has already succeeded.
+- **Cancel and pause work across instances.** `PauseAsync` on any instance pauses all of them, and returns once nothing is running anywhere. Cancelling a job that another instance runs stops it at that instance's next lease renewal, at most a third of `LeaseDuration` later; `CancelAsync` returns true at once.
+- **Statuses are shared.** Any instance can read any job's status.
+- **Content sits in the store until the job finishes.** A stream source is stored in the database at enqueue and cleared when the job finishes. A `DocumentSource.FromFile` job stores only the path, so every instance must be able to read it.
+- **Clocks must agree.** Leases use each instance's clock, so keep clock skew between instances well below a third of `LeaseDuration` (the default 5 minutes tolerates over a minute).
+- **`Capacity` is approximate across instances.** Instances that enqueue at the same moment can overshoot it by one job each.
+- **Metadata types.** A job's metadata values must be `string`, `int`, `long`, `bool`, `DateTimeOffset`, `string[]` or null, the types RagDotNet stores; anything else is refused at enqueue with an `ArgumentException`.
+
+A stored scope that cannot be read back fails its job with `InvalidScope: ...`; it never runs with full access.
+
 ## Writing a durable queue
 
-To keep jobs across restarts, implement `IIngestionJobQueue` and register it before `AddIngestionQueue`, which then uses yours instead of the default. If your queue is an `IHostedService`, `AddIngestionQueue` starts and stops it with the host; don't also register it as a hosted service.
+The simplest route to another database is `IIngestionJobStore` (above). To replace the queue itself, implement `IIngestionJobQueue` and register it before `AddIngestionQueue`, which then uses yours instead of the default. If your queue is an `IHostedService`, `AddIngestionQueue` starts and stops it with the host; don't also register it as a hosted service.
 
 A durable queue keeps the same contract as the default:
 

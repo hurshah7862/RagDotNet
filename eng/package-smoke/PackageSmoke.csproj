@@ -22,6 +22,7 @@
     <PackageReference Include="RagDotNet.VectorData.Sqlite" Version="*-*" />
     <PackageReference Include="RagDotNet.Keyword.Lucene" Version="*-*" />
     <PackageReference Include="RagDotNet.Hosting" Version="*-*" />
+    <PackageReference Include="RagDotNet.Hosting.Sqlite" Version="*-*" />
     <PackageReference Include="RagDotNet.DataIngestion" Version="*-*" />
 
     <!-- What an app brings itself: an in-memory store, a host and a Microsoft.Extensions.DataIngestion reader. -->

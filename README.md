@@ -31,6 +31,7 @@ RagDotNet is for .NET developers who want an application to answer questions fro
 | Hybrid search and reranking | Works |
 | Vector stores: in-memory, SQLite, PostgreSQL (pgvector), Qdrant, Redis and SQL Server 2025 tested; other Microsoft.Extensions.VectorData connectors may work | Works ([vector stores](docs/vector-stores.md)) |
 | Background ingestion queue (`RagDotNet.Hosting`) | Works ([hosting](docs/hosting.md)) |
+| Durable background ingestion, restart- and crash-safe (`RagDotNet.Hosting.Sqlite`) | Works ([durable jobs](docs/hosting.md#durable-jobs)) |
 | Microsoft.Extensions.DataIngestion adapters (`RagDotNet.DataIngestion`, preview) | Works ([dataingestion](docs/dataingestion.md)) |
 | NuGet packages | Previews published ([releases](https://github.com/hurshah7862/RagDotNet/releases)); released from tags ([publishing](docs/publishing.md)) |
 
@@ -53,6 +54,7 @@ plus any of the optional packages:
 | [`RagDotNet.VectorData.Sqlite`](https://www.nuget.org/packages/RagDotNet.VectorData.Sqlite) | [![RagDotNet.VectorData.Sqlite](https://img.shields.io/nuget/vpre/RagDotNet.VectorData.Sqlite?label=)](https://www.nuget.org/packages/RagDotNet.VectorData.Sqlite) | SQLite vector store with sqlite-vec |
 | [`RagDotNet.Keyword.Lucene`](https://www.nuget.org/packages/RagDotNet.Keyword.Lucene) (preview) | [![RagDotNet.Keyword.Lucene](https://img.shields.io/nuget/vpre/RagDotNet.Keyword.Lucene?label=)](https://www.nuget.org/packages/RagDotNet.Keyword.Lucene) | Lucene.NET keyword index persisted on disk |
 | [`RagDotNet.Hosting`](https://www.nuget.org/packages/RagDotNet.Hosting) | [![RagDotNet.Hosting](https://img.shields.io/nuget/vpre/RagDotNet.Hosting?label=)](https://www.nuget.org/packages/RagDotNet.Hosting) | Background ingestion queue |
+| [`RagDotNet.Hosting.Sqlite`](https://www.nuget.org/packages/RagDotNet.Hosting.Sqlite) | [![RagDotNet.Hosting.Sqlite](https://img.shields.io/nuget/vpre/RagDotNet.Hosting.Sqlite?label=)](https://www.nuget.org/packages/RagDotNet.Hosting.Sqlite) | Durable ingestion jobs on SQLite |
 | [`RagDotNet.DataIngestion`](https://www.nuget.org/packages/RagDotNet.DataIngestion) (preview) | [![RagDotNet.DataIngestion](https://img.shields.io/nuget/vpre/RagDotNet.DataIngestion?label=)](https://www.nuget.org/packages/RagDotNet.DataIngestion) | Microsoft.Extensions.DataIngestion readers and chunkers |
 
 RagDotNet.Core targets net8.0 and net10.0. You bring your own `IChatClient`, `IEmbeddingGenerator<string, Embedding<float>>` (Microsoft.Extensions.AI) and `VectorStore` (any Microsoft.Extensions.VectorData connector). The quick-start sample and the tests use the in-memory store from `CommunityToolkit.VectorData.InMemory`, which is not meant for production. For a store in a single file, `RagDotNet.VectorData.Sqlite` runs on SQLite with sqlite-vec. [docs/vector-stores.md](docs/vector-stores.md) lists the stores RagDotNet tests and any settings each one needs.
@@ -274,7 +276,7 @@ var jobId = await queue.EnqueueAsync(source);   // IIngestionQueue, scoped like 
 var status = await queue.GetStatusAsync(jobId); // Queued, Running, Succeeded, Failed or Cancelled
 ```
 
-Jobs run under the caller's access scope, captured at enqueue, with retries on transient errors, cancel, and pause and resume. **The default queue keeps jobs in memory, so unfinished jobs are lost when the app stops**; a durable queue plugs in through `IIngestionJobQueue`. [docs/hosting.md](docs/hosting.md) has the details.
+Jobs run under the caller's access scope, captured at enqueue, with retries on transient errors, cancel, and pause and resume. **The default queue keeps jobs in memory, so unfinished jobs are lost when the app stops.** For jobs that survive restarts and crashes, add `RagDotNet.Hosting.Sqlite` and `.UseSqliteIngestionJobStore("Data Source=jobs.db")`. [docs/hosting.md](docs/hosting.md) has the details.
 
 ## Microsoft.Extensions.DataIngestion
 
