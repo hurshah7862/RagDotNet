@@ -9,6 +9,7 @@
     <Project Path="src/RagDotNet.Core/RagDotNet.Core.csproj" />
     <Project Path="src/RagDotNet.DataIngestion/RagDotNet.DataIngestion.csproj" />
     <Project Path="src/RagDotNet.Hosting/RagDotNet.Hosting.csproj" />
+    <Project Path="src/RagDotNet.Hosting.PostgreSql/RagDotNet.Hosting.PostgreSql.csproj" />
     <Project Path="src/RagDotNet.Hosting.Sqlite/RagDotNet.Hosting.Sqlite.csproj" />
     <Project Path="src/RagDotNet.Keyword.Lucene/RagDotNet.Keyword.Lucene.csproj" />
     <Project Path="src/RagDotNet.Ocr.Tesseract/RagDotNet.Ocr.Tesseract.csproj" />

@@ -19,6 +19,7 @@
     <PackageReference Include="Testcontainers.Redis" />
     <PackageReference Include="CommunityToolkit.VectorData.SqlServer" />
     <PackageReference Include="Testcontainers.MsSql" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
   </ItemGroup>
   <ItemGroup>
     <!-- SQL Server with Full-Text Search, built by the test run (Containers.SqlServer). -->
@@ -30,6 +31,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\RagDotNet.Core\RagDotNet.Core.csproj" />
     <ProjectReference Include="..\..\src\RagDotNet.VectorData.Sqlite\RagDotNet.VectorData.Sqlite.csproj" />
+    <ProjectReference Include="..\..\src\RagDotNet.Hosting.PostgreSql\RagDotNet.Hosting.PostgreSql.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- The same deterministic fakes as the Core tests, linked rather than copied. -->
@@ -37,5 +39,11 @@
     <Compile Include="..\RagDotNet.Core.Tests\Fakes\FakeChatClient.cs" Link="Fakes\FakeChatClient.cs" />
     <Compile Include="..\RagDotNet.Core.Tests\Fakes\GatedEmbeddingGenerator.cs" Link="Fakes\GatedEmbeddingGenerator.cs" />
     <Compile Include="..\RagDotNet.Core.Tests\Fakes\HybridVectorStore.cs" Link="Fakes\HybridVectorStore.cs" />
+    <Compile Include="..\RagDotNet.Core.Tests\Fakes\TestRag.cs" Link="Fakes\TestRag.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The job store contract suite and its helpers, from the Hosting tests: each job store binds it under Stores/. -->
+    <Compile Include="..\RagDotNet.Hosting.Tests\Stores\IngestionJobStoreTests.cs" Link="JobStores\IngestionJobStoreTests.cs" />
+    <Compile Include="..\RagDotNet.Hosting.Tests\CountingEmbeddingGenerator.cs" Link="JobStores\CountingEmbeddingGenerator.cs" />
   </ItemGroup>
 </Project>
