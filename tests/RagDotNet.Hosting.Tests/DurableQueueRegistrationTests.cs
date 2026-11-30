@@ -27,8 +27,9 @@ public sealed class DurableQueueRegistrationTests : IAsyncLifetime
             {
                 await host.StopAsync(CancellationToken.None);
             }
-            catch (InvalidOperationException)
+            catch (Exception e) when (e is InvalidOperationException or ArgumentNullException)
             {
+                // The host never started (a test expected its start to fail); stopping it has nothing to do.
             }
 
             host.Dispose();
