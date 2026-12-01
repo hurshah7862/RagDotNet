@@ -1,10 +1,10 @@
 using Microsoft.Extensions.DataIngestion;
-using Microsoft.Extensions.DependencyInjection;
 using RagDotNet.Chunking;
 using RagDotNet.Configuration;
+using RagDotNet.DataIngestion;
 using RagDotNet.Documents;
 
-namespace RagDotNet.DataIngestion;
+namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Registers Microsoft.Extensions.DataIngestion readers and chunkers with RagDotNet.</summary>
 public static class DataIngestionBuilderExtensions

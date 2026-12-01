@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.DependencyInjection;
 using RagDotNet.Configuration;
 using RagDotNet.Hosting;
 using RagDotNet.Hosting.Tests.Stores;

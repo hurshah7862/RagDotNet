@@ -1,6 +1,7 @@
 using RagDotNet.Configuration;
+using RagDotNet.Hosting;
 
-namespace RagDotNet.Hosting;
+namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Registers the SQL Server job store.</summary>
 public static class SqlServerIngestionJobStoreBuilderExtensions

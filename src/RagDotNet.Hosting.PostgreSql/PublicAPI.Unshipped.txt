@@ -14,5 +14,5 @@ RagDotNet.Hosting.PostgreSqlIngestionJobStore.SetPausedAsync(bool paused, System
 RagDotNet.Hosting.PostgreSqlIngestionJobStore.PostgreSqlIngestionJobStore(string! connectionString, string! schema = "public") -> void
 RagDotNet.Hosting.PostgreSqlIngestionJobStore.TryClaimAsync(string! owner, System.DateTimeOffset now, System.DateTimeOffset leaseUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.StoredIngestionJob?>
 RagDotNet.Hosting.PostgreSqlIngestionJobStore.UpdateAsync(string! jobId, string! owner, RagDotNet.Hosting.IngestionJobUpdate! update, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
-RagDotNet.Hosting.PostgreSqlIngestionJobStoreBuilderExtensions
-static RagDotNet.Hosting.PostgreSqlIngestionJobStoreBuilderExtensions.UsePostgreSqlIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, string! connectionString, string! schema = "public") -> RagDotNet.Configuration.IRagBuilder!
+Microsoft.Extensions.DependencyInjection.PostgreSqlIngestionJobStoreBuilderExtensions
+static Microsoft.Extensions.DependencyInjection.PostgreSqlIngestionJobStoreBuilderExtensions.UsePostgreSqlIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, string! connectionString, string! schema = "public") -> RagDotNet.Configuration.IRagBuilder!

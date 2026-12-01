@@ -1,0 +1,7 @@
+# Migrating to 1.0
+
+1.0.0-rc.1 is the last release that breaks the API. These are the changes from 1.0.0-preview.8, by package. Most apps need only a recompile.
+
+## RagDotNet.Hosting, RagDotNet.Hosting.Sqlite, RagDotNet.Hosting.PostgreSql, RagDotNet.Hosting.SqlServer, RagDotNet.DataIngestion
+
+- **Builder extensions moved to `Microsoft.Extensions.DependencyInjection`.** `AddIngestionQueue`, `UseIngestionJobStore`, `UseSqliteIngestionJobStore`, `UsePostgreSqlIngestionJobStore`, `UseSqlServerIngestionJobStore`, `AddDataIngestionReader` and `AddDataIngestionChunker` are now in the same namespace as `AddRag` and every other RagDotNet builder extension. ASP.NET Core and Worker Service projects import that namespace implicitly, so nothing changes there. Elsewhere, if the compiler can't find one of these methods, add `using Microsoft.Extensions.DependencyInjection;`.

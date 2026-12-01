@@ -1,6 +1,7 @@
 using RagDotNet.Configuration;
+using RagDotNet.Hosting;
 
-namespace RagDotNet.Hosting;
+namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Registers the PostgreSQL job store.</summary>
 public static class PostgreSqlIngestionJobStoreBuilderExtensions
