@@ -19,11 +19,11 @@ internal sealed class ManifestStore(VectorStore store, RagOptions options)
     {
         var key = ConvertKey(ChunkKeys.Document(partitionKey, documentId));
         var record = await _collection.GetAsync(key, new RecordRetrievalOptions { IncludeVectors = false }, ct).ConfigureAwait(false);
-        return record is null ? null : ManifestRecord.FromDynamic(record, options);
+        return record is null ? null : ManifestRecord.FromDynamic(RecordFormat.Check(record, _collection.Name), options);
     }
 
     public Task UpsertAsync(ManifestRecord m, CancellationToken ct) =>
-        _collection.UpsertAsync(m.ToDynamic(options.KeyType, options.Metadata), ct);
+        _collection.UpsertAsync(RecordFormat.Stamp(m.ToDynamic(options.KeyType, options.Metadata)), ct);
 
     public Task DeleteAsync(string partitionKey, string documentId, CancellationToken ct) =>
         _collection.DeleteAsync(ConvertKey(ChunkKeys.Document(partitionKey, documentId)), ct);
@@ -51,7 +51,7 @@ internal sealed class ManifestStore(VectorStore store, RagOptions options)
                 page.Add(r);
             var orders = page.Select(ListOrderOf).ToList();
             foreach (var r in page)
-                yield return ManifestRecord.FromDynamic(r, options);
+                yield return ManifestRecord.FromDynamic(RecordFormat.Check(r, _collection.Name), options);
             if (page.Count < PageSize) yield break;
             var max = orders[^1];
             var atMax = orders.Count(o => o == max);
@@ -97,6 +97,7 @@ internal sealed class ManifestStore(VectorStore store, RagOptions options)
     {
         var r = await _collection.GetAsync(ConvertKey(ChunkKeys.ReindexMarkerKey), new RecordRetrievalOptions { IncludeVectors = false }, ct).ConfigureAwait(false);
         if (r is null) return null;
+        RecordFormat.Check(r, _collection.Name);
         return new ReindexMarker(
             r.TryGetValue("EmbeddingModelId", out var model) ? model as string ?? "" : "",
             r.TryGetValue("SourceName", out var owner) ? owner as string ?? "" : "",
@@ -124,7 +125,7 @@ internal sealed class ManifestStore(VectorStore store, RagOptions options)
             ["ListOrder"] = ListOrder.Of(ChunkKeys.ReindexMarkerKey),
             ["Placeholder"] = new ReadOnlyMemory<float>([1f]),
         };
-        return _collection.UpsertAsync(d, ct);
+        return _collection.UpsertAsync(RecordFormat.Stamp(d), ct);
     }
 
     /// <summary>Removes the reindex marker; does nothing when there is none.</summary>
