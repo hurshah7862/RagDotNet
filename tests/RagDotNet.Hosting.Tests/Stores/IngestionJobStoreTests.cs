@@ -22,6 +22,12 @@ public abstract class IngestionJobStoreTests : IAsyncLifetime
     /// <summary>A second store object on the same data as <see cref="Store"/>; the in-memory store returns the same instance.</summary>
     protected virtual ValueTask<IIngestionJobStore> OpenSecondHandleAsync() => new(Store);
 
+    /// <summary>The schema version <see cref="Store"/> recorded, read directly rather than through the contract; null when none is recorded.</summary>
+    protected abstract ValueTask<int?> ReadSchemaVersionAsync();
+
+    /// <summary>Sets the recorded schema version directly; null removes it, as in tables created by 1.0.0-preview.8.</summary>
+    protected abstract ValueTask WriteSchemaVersionAsync(int? version);
+
     public virtual async ValueTask InitializeAsync() => _store = await CreateStoreAsync();
 
     public virtual ValueTask DisposeAsync() => (_store as IAsyncDisposable)?.DisposeAsync() ?? default;
@@ -439,5 +445,35 @@ public abstract class IngestionJobStoreTests : IAsyncLifetime
         {
             if (fresh is IAsyncDisposable d) await d.DisposeAsync();
         }
+    }
+
+    [Fact]
+    public async Task Initialize_records_schema_version_1() => Assert.Equal(1, await ReadSchemaVersionAsync());
+
+    [Fact]
+    public async Task Initialize_refuses_a_newer_schema_version()
+    {
+        await WriteSchemaVersionAsync(2);
+        var again = await OpenSecondHandleAsync();
+
+        var e = await Assert.ThrowsAsync<RagDotNet.Storage.RagFormatException>(() => again.InitializeAsync(Ct).AsTask());
+
+        Assert.Equal(2, e.Found);
+        Assert.Equal(1, e.Known);
+        Assert.Equal(2, await ReadSchemaVersionAsync()); // refused, not overwritten
+    }
+
+    [Fact]
+    public async Task Initialize_upgrades_tables_without_a_schema_version()
+    {
+        // Tables created by 1.0.0-preview.8 have no version; their rows are already in format 1.
+        await Store.InsertAsync(NewJob("1"), Ct);
+        await WriteSchemaVersionAsync(null);
+        var again = await OpenSecondHandleAsync();
+
+        await again.InitializeAsync(Ct);
+
+        Assert.Equal(1, await ReadSchemaVersionAsync());
+        Assert.NotNull(await again.GetAsync("1", Ct));
     }
 }

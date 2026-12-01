@@ -51,6 +51,28 @@ public sealed class PostgreSqlIngestionJobStoreTests : IngestionJobStoreTests
 
     protected override ValueTask<IIngestionJobStore> OpenSecondHandleAsync() => new(new PostgreSqlIngestionJobStore(_connectionString!, _schema!));
 
+    private async Task<object?> ExecuteAsync(string sql)
+    {
+        await using var connection = new NpgsqlConnection(_connectionString);
+        await connection.OpenAsync(Ct);
+        await using var command = new NpgsqlCommand(sql, connection);
+        return await command.ExecuteScalarAsync(Ct);
+    }
+
+    protected override async ValueTask<int?> ReadSchemaVersionAsync()
+    {
+        var hasColumn = (bool)(await ExecuteAsync($"""
+            SELECT EXISTS (SELECT 1 FROM information_schema.columns
+                           WHERE table_schema = '{_schema}' AND table_name = 'ragdotnet_ingestion_queue' AND column_name = 'schema_version');
+            """))!;
+        return hasColumn ? (int)(await ExecuteAsync($"SELECT schema_version FROM \"{_schema}\".ragdotnet_ingestion_queue WHERE id = 1;"))! : null;
+    }
+
+    protected override async ValueTask WriteSchemaVersionAsync(int? version) =>
+        await ExecuteAsync(version is { } v
+            ? $"UPDATE \"{_schema}\".ragdotnet_ingestion_queue SET schema_version = {v} WHERE id = 1;"
+            : $"ALTER TABLE \"{_schema}\".ragdotnet_ingestion_queue DROP COLUMN schema_version;");
+
     public override async ValueTask DisposeAsync()
     {
         await base.DisposeAsync();

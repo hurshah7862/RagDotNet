@@ -9,6 +9,9 @@ internal sealed class InMemoryIngestionJobStore : IIngestionJobStore
     private bool _paused;
     private bool _initialized;
 
+    /// <summary>The recorded schema version; null when none is recorded.</summary>
+    public int? SchemaVersion { get; set; }
+
     private static bool IsFinished(IngestionJobState state) =>
         state is IngestionJobState.Succeeded or IngestionJobState.Failed or IngestionJobState.Cancelled;
 

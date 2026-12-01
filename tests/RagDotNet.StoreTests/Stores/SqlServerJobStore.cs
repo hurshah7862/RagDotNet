@@ -57,6 +57,27 @@ public sealed class SqlServerIngestionJobStoreTests : IngestionJobStoreTests
 
     protected override ValueTask<IIngestionJobStore> OpenSecondHandleAsync() => new(new SqlServerIngestionJobStore(_connectionString!, _schema!));
 
+    private async Task<object?> ExecuteAsync(string sql)
+    {
+        await using var connection = new SqlConnection(_connectionString);
+        await connection.OpenAsync(Ct);
+        await using var command = new SqlCommand(sql, connection);
+        return await command.ExecuteScalarAsync(Ct);
+    }
+
+    protected override async ValueTask<int?> ReadSchemaVersionAsync() =>
+        await ExecuteAsync($"SELECT COL_LENGTH(N'[{_schema}].ragdotnet_ingestion_queue', N'schema_version');") is DBNull or null
+            ? null
+            : (int)(await ExecuteAsync($"SELECT schema_version FROM [{_schema}].ragdotnet_ingestion_queue WHERE id = 1;"))!;
+
+    protected override async ValueTask WriteSchemaVersionAsync(int? version) =>
+        await ExecuteAsync(version is { } v
+            ? $"UPDATE [{_schema}].ragdotnet_ingestion_queue SET schema_version = {v} WHERE id = 1;"
+            : $"""
+              ALTER TABLE [{_schema}].ragdotnet_ingestion_queue DROP CONSTRAINT ragdotnet_ingestion_queue_schema_version;
+              ALTER TABLE [{_schema}].ragdotnet_ingestion_queue DROP COLUMN schema_version;
+              """);
+
     public override async ValueTask DisposeAsync()
     {
         await base.DisposeAsync();

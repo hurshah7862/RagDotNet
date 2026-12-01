@@ -162,10 +162,11 @@ jobs:
       # PgVector String/Guid, Qdrant Guid, Redis String/Guid, SqlServer Guid) + 1 Qdrant settings test + 2 SQL Server
       # settings tests, + 40 PostgreSQL job store tests (the 29-test job store suite, 9 store-specific, 2 end to end, on the
       # PgVector container) + 42 SQL Server job store tests (the suite, 11 store-specific, 2 end to end, on the SQL Server
-      # container) + 8 PostgreSQL NUL-handling tests. PgVector, Qdrant, Redis and SQL Server each start one container through Testcontainers; the SQL
+      # container) + 8 PostgreSQL NUL-handling tests + 6 job
+      # schema version tests (3 each on PostgreSQL and SQL Server). PgVector, Qdrant, Redis and SQL Server each start one container through Testcontainers; the SQL
       # Server image (the pinned 2025 image plus Full-Text Search) is built in the job, which takes a few minutes.
       - name: Test stores (${{ matrix.framework }})
-        run: dotnet test --project tests/RagDotNet.StoreTests --no-build --configuration Release --framework ${{ matrix.framework }} --minimum-expected-tests 533
+        run: dotnet test --project tests/RagDotNet.StoreTests --no-build --configuration Release --framework ${{ matrix.framework }} --minimum-expected-tests 539
 
   windows:
     name: Windows unit and OCR tests (${{ matrix.framework }})
