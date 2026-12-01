@@ -74,6 +74,49 @@ public sealed class PostgreSqlIngestionJobStoreTests : IngestionJobStoreTests
     [Fact]
     public void Blank_connection_string_throws() => Assert.Throws<ArgumentException>(() => new PostgreSqlIngestionJobStore(" "));
 
+    // PostgreSQL text cannot hold NUL: a value with one is refused clearly at enqueue, not with a database error.
+    [Theory]
+    [InlineData("JobId")]
+    [InlineData("DocumentId")]
+    [InlineData("FileName")]
+    [InlineData("ContentType")]
+    [InlineData("Title")]
+    [InlineData("FilePath")]
+    public async Task Insert_with_NUL_in_a_text_field_throws_ArgumentException(string field)
+    {
+        var job = NewJob("1");
+        job = field switch
+        {
+            "JobId" => job with { JobId = "a\0b" },
+            "DocumentId" => job with { DocumentId = "a\0b" },
+            "FileName" => job with { FileName = "a\0b" },
+            "ContentType" => job with { ContentType = "a\0b" },
+            "Title" => job with { Title = "a\0b" },
+            _ => job with { FilePath = "a\0b" },
+        };
+
+        var e = await Assert.ThrowsAsync<ArgumentException>(() => Store.InsertAsync(job, Ct).AsTask());
+        Assert.Contains(field, e.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Lookups_of_an_id_with_NUL_find_nothing()
+    {
+        Assert.Null(await Store.GetAsync("a\0b", Ct));
+        Assert.Equal(CancelRequestResult.NotCancellable, await Store.RequestCancelAsync("a\0b", T0, Ct));
+    }
+
+    [Fact]
+    public async Task Update_with_NUL_in_the_error_stores_a_replacement_character()
+    {
+        await Store.InsertAsync(NewJob("1"), Ct);
+        Assert.NotNull(await Store.TryClaimAsync("a", T0, T0.AddMinutes(1), Ct));
+
+        Assert.True(await Store.UpdateAsync("1", "a", new IngestionJobUpdate(IngestionJobState.Failed, null, "bad\0byte", T0, T0), Ct));
+
+        Assert.Equal("bad�byte", (await Store.GetAsync("1", Ct))!.Error);
+    }
+
     [Fact]
     public async Task Initialize_uses_an_existing_schema_owned_by_another_role_without_creating_it()
     {

@@ -27,10 +27,18 @@ public sealed class SqliteIngestionJobStore : IIngestionJobStore
 
     /// <summary>Creates a store on a SQLite database.</summary>
     /// <param name="connectionString">A Microsoft.Data.Sqlite connection string, such as <c>Data Source=jobs.db</c>.</param>
-    /// <exception cref="ArgumentException">The connection string is empty.</exception>
+    /// <exception cref="ArgumentException">
+    /// The connection string is empty, or names an in-memory or temporary database (<c>:memory:</c>, <c>Mode=Memory</c> or an empty
+    /// data source), which would lose every job when the app stops.
+    /// </exception>
     public SqliteIngestionJobStore(string connectionString)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
+        var parsed = new SqliteConnectionStringBuilder(connectionString);
+        if (parsed.Mode == SqliteOpenMode.Memory || string.IsNullOrEmpty(parsed.DataSource) || parsed.DataSource == ":memory:")
+            throw new ArgumentException(
+                "The job store needs a database file, such as \"Data Source=jobs.db\": an in-memory or temporary database loses every job when the app stops.",
+                nameof(connectionString));
         _connectionString = connectionString;
     }
 
