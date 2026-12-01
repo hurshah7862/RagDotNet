@@ -472,7 +472,6 @@ RagDotNet.Retrieval.ScoreKind
 RagDotNet.Retrieval.ScoreKind.Fused = 1 -> RagDotNet.Retrieval.ScoreKind
 RagDotNet.Retrieval.ScoreKind.Rerank = 2 -> RagDotNet.Retrieval.ScoreKind
 RagDotNet.Retrieval.ScoreKind.Similarity = 0 -> RagDotNet.Retrieval.ScoreKind
-RagDotNet.Storage.ChunkKeys
 RagDotNet.Storage.RagKeyType
 RagDotNet.Storage.RagKeyType.Guid = 1 -> RagDotNet.Storage.RagKeyType
 RagDotNet.Storage.RagKeyType.String = 0 -> RagDotNet.Storage.RagKeyType
@@ -648,10 +647,6 @@ static RagDotNet.Retrieval.RetrievalOptions.operator !=(RagDotNet.Retrieval.Retr
 static RagDotNet.Retrieval.RetrievalOptions.operator ==(RagDotNet.Retrieval.RetrievalOptions? left, RagDotNet.Retrieval.RetrievalOptions? right) -> bool
 static RagDotNet.Retrieval.RetrievedChunk.operator !=(RagDotNet.Retrieval.RetrievedChunk? left, RagDotNet.Retrieval.RetrievedChunk? right) -> bool
 static RagDotNet.Retrieval.RetrievedChunk.operator ==(RagDotNet.Retrieval.RetrievedChunk? left, RagDotNet.Retrieval.RetrievedChunk? right) -> bool
-static RagDotNet.Storage.ChunkKeys.Chunk(string! partitionKey, string! documentId, int chunkIndex) -> string!
-static RagDotNet.Storage.ChunkKeys.Document(string! partitionKey, string! documentId) -> string!
-static RagDotNet.Storage.ChunkKeys.Partition(System.Collections.Generic.IReadOnlyDictionary<string!, string!>? partition) -> string!
-static RagDotNet.Storage.ChunkKeys.ToGuid(string! key) -> System.Guid
 virtual RagDotNet.Filtering.RagFilter.EqualityContract.get -> System.Type!
 virtual RagDotNet.Filtering.RagFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
 virtual RagDotNet.Filtering.RagFilter.PrintMembers(System.Text.StringBuilder! builder) -> bool
