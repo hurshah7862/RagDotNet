@@ -479,7 +479,7 @@ RagDotNet.Storage.RagKeyType.String = 0 -> RagDotNet.Storage.RagKeyType
 abstract RagDotNet.Filtering.RagFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter!
 const RagDotNet.Diagnostics.RagTelemetry.ActivitySourceName = "RagDotNet" -> string!
 const RagDotNet.Diagnostics.RagTelemetry.MeterName = "RagDotNet" -> string!
-const RagDotNet.Generation.DefaultRagPromptBuilder.NotAnsweredText = "I don't know based on the provided documents." -> string!
+static RagDotNet.Generation.DefaultRagPromptBuilder.NotAnsweredText.get -> string!
 override RagDotNet.Access.AccessScope.Equals(object? obj) -> bool
 override RagDotNet.Access.AccessScope.GetHashCode() -> int
 override RagDotNet.Access.AccessScope.ToString() -> string!
@@ -974,7 +974,7 @@ RagDotNet.Retrieval.RagSearchToolOptions.Name.set -> void
 RagDotNet.Retrieval.RagSearchToolOptions.RagSearchToolOptions() -> void
 RagDotNet.Retrieval.RagSearchToolOptions.Retrieval.get -> RagDotNet.Retrieval.RetrievalOptions?
 RagDotNet.Retrieval.RagSearchToolOptions.Retrieval.set -> void
-const RagDotNet.Retrieval.RagSearchTool.NoResultsText = "No passages in the documents matched this search." -> string!
+static RagDotNet.Retrieval.RagSearchTool.NoResultsText.get -> string!
 const RagDotNet.Retrieval.RagSearchToolOptions.DefaultName = "search_documents" -> string!
 override RagDotNet.Retrieval.RagSearchTool.Description.get -> string!
 override RagDotNet.Retrieval.RagSearchTool.JsonSchema.get -> System.Text.Json.JsonElement

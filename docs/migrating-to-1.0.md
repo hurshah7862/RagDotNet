@@ -5,3 +5,7 @@
 ## RagDotNet.Hosting, RagDotNet.Hosting.Sqlite, RagDotNet.Hosting.PostgreSql, RagDotNet.Hosting.SqlServer, RagDotNet.DataIngestion
 
 - **Builder extensions moved to `Microsoft.Extensions.DependencyInjection`.** `AddIngestionQueue`, `UseIngestionJobStore`, `UseSqliteIngestionJobStore`, `UsePostgreSqlIngestionJobStore`, `UseSqlServerIngestionJobStore`, `AddDataIngestionReader` and `AddDataIngestionChunker` are now in the same namespace as `AddRag` and every other RagDotNet builder extension. ASP.NET Core and Worker Service projects import that namespace implicitly, so nothing changes there. Elsewhere, if the compiler can't find one of these methods, add `using Microsoft.Extensions.DependencyInjection;`.
+
+## RagDotNet.Core
+
+- **`DefaultRagPromptBuilder.NotAnsweredText` and `RagSearchTool.NoResultsText` are properties, not constants.** A constant's value is copied into your compiled app, so a later 1.x release could not tune the text without your comparisons silently going stale. Recompile. Code that used them where a constant is required (a `switch` case, an attribute) compares with `==` instead.
