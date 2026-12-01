@@ -1,13 +1,13 @@
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using RagDotNet.Access;
 using RagDotNet.Configuration;
+using RagDotNet.Hosting;
 using RagDotNet.Pipeline;
 
-namespace RagDotNet.Hosting;
+namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Registers background ingestion.</summary>
 public static class IngestionQueueBuilderExtensions

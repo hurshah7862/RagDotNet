@@ -1,11 +1,11 @@
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using RagDotNet.Configuration;
+using RagDotNet.Hosting;
 
-namespace RagDotNet.Hosting;
+namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>Registers a durable job store for background ingestion.</summary>
 public static class IngestionJobStoreBuilderExtensions

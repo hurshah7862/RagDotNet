@@ -4,6 +4,11 @@ Task 1 of `docs/superpowers/plans/2026-12-01-ragdotnet-v1-release.md`. Every `Pu
 
 **The owner approves, edits or rejects each Break and Internalize finding.** Keep findings need no decision; they become rules in `docs/compatibility.md`.
 
+**Approved by the owner on 2026-12-01: all of B1–B5 and I1.** Two notes from applying them (Task 2):
+
+- **B2 needed no change.** `RagFilter` already has a `private protected` parameterless constructor. The `RagFilter.RagFilter(RagFilter! original)` entry is the record's compiler-generated copy constructor, which must stay protected and lets a derived type chain only from an existing filter instance.
+- **B4 adds one parameter.** `DocumentSource.FromFile` is a factory, and an init-only `Title` can only be set in an object initializer after `new`. Without the change, file sources would lose their title, so `FromFile` gains an optional `title` parameter: `FromFile(path, documentId = null, title = null)`.
+
 Overall: the API is in good shape. There are few breaks, and each one is small. The main risks for 1.x are not names but how types can grow, and the Keep rules below handle those without changing code.
 
 ## Break

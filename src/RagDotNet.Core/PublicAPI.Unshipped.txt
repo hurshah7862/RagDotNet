@@ -134,15 +134,15 @@ RagDotNet.Content.ContentStorageMode
 RagDotNet.Content.ContentStorageMode.External = 1 -> RagDotNet.Content.ContentStorageMode
 RagDotNet.Content.ContentStorageMode.VectorStore = 0 -> RagDotNet.Content.ContentStorageMode
 RagDotNet.Content.IChunkContentStore
-RagDotNet.Content.IChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
-RagDotNet.Content.IChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
-RagDotNet.Content.IChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+RagDotNet.Content.IChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Content.IChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+RagDotNet.Content.IChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
 RagDotNet.Content.InMemoryChunkContentStore
 RagDotNet.Content.InMemoryChunkContentStore.Count.get -> int
-RagDotNet.Content.InMemoryChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
-RagDotNet.Content.InMemoryChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+RagDotNet.Content.InMemoryChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Content.InMemoryChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
 RagDotNet.Content.InMemoryChunkContentStore.InMemoryChunkContentStore() -> void
-RagDotNet.Content.InMemoryChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+RagDotNet.Content.InMemoryChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
 RagDotNet.Diagnostics.RagTelemetry
 RagDotNet.Documents.BlockKind
 RagDotNet.Documents.BlockKind.Code = 4 -> RagDotNet.Documents.BlockKind
@@ -182,7 +182,7 @@ RagDotNet.Documents.DocumentSource.Metadata.get -> System.Collections.Generic.ID
 RagDotNet.Documents.DocumentSource.Metadata.init -> void
 RagDotNet.Documents.DocumentSource.Stream.get -> System.IO.Stream?
 RagDotNet.Documents.DocumentSource.Title.get -> string?
-RagDotNet.Documents.DocumentSource.Title.set -> void
+RagDotNet.Documents.DocumentSource.Title.init -> void
 RagDotNet.Documents.IDocumentReader
 RagDotNet.Documents.IDocumentReader.CanRead(string? contentType, string! fileName) -> bool
 RagDotNet.Documents.IDocumentReader.ReadAsync(System.IO.Stream! stream, RagDotNet.Documents.DocumentReadContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Documents.ParsedDocument!>!
@@ -472,14 +472,13 @@ RagDotNet.Retrieval.ScoreKind
 RagDotNet.Retrieval.ScoreKind.Fused = 1 -> RagDotNet.Retrieval.ScoreKind
 RagDotNet.Retrieval.ScoreKind.Rerank = 2 -> RagDotNet.Retrieval.ScoreKind
 RagDotNet.Retrieval.ScoreKind.Similarity = 0 -> RagDotNet.Retrieval.ScoreKind
-RagDotNet.Storage.ChunkKeys
 RagDotNet.Storage.RagKeyType
 RagDotNet.Storage.RagKeyType.Guid = 1 -> RagDotNet.Storage.RagKeyType
 RagDotNet.Storage.RagKeyType.String = 0 -> RagDotNet.Storage.RagKeyType
 abstract RagDotNet.Filtering.RagFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter!
 const RagDotNet.Diagnostics.RagTelemetry.ActivitySourceName = "RagDotNet" -> string!
 const RagDotNet.Diagnostics.RagTelemetry.MeterName = "RagDotNet" -> string!
-const RagDotNet.Generation.DefaultRagPromptBuilder.NotAnsweredText = "I don't know based on the provided documents." -> string!
+static RagDotNet.Generation.DefaultRagPromptBuilder.NotAnsweredText.get -> string!
 override RagDotNet.Access.AccessScope.Equals(object? obj) -> bool
 override RagDotNet.Access.AccessScope.GetHashCode() -> int
 override RagDotNet.Access.AccessScope.ToString() -> string!
@@ -593,7 +592,7 @@ static RagDotNet.Documents.DocumentBlock.operator !=(RagDotNet.Documents.Documen
 static RagDotNet.Documents.DocumentBlock.operator ==(RagDotNet.Documents.DocumentBlock? left, RagDotNet.Documents.DocumentBlock? right) -> bool
 static RagDotNet.Documents.DocumentReadContext.operator !=(RagDotNet.Documents.DocumentReadContext? left, RagDotNet.Documents.DocumentReadContext? right) -> bool
 static RagDotNet.Documents.DocumentReadContext.operator ==(RagDotNet.Documents.DocumentReadContext? left, RagDotNet.Documents.DocumentReadContext? right) -> bool
-static RagDotNet.Documents.DocumentSource.FromFile(string! path, string? documentId = null) -> RagDotNet.Documents.DocumentSource!
+static RagDotNet.Documents.DocumentSource.FromFile(string! path, string? documentId = null, string? title = null) -> RagDotNet.Documents.DocumentSource!
 static RagDotNet.Documents.IngestWarning.operator !=(RagDotNet.Documents.IngestWarning? left, RagDotNet.Documents.IngestWarning? right) -> bool
 static RagDotNet.Documents.IngestWarning.operator ==(RagDotNet.Documents.IngestWarning? left, RagDotNet.Documents.IngestWarning? right) -> bool
 static RagDotNet.Documents.ParsedDocument.operator !=(RagDotNet.Documents.ParsedDocument? left, RagDotNet.Documents.ParsedDocument? right) -> bool
@@ -648,10 +647,6 @@ static RagDotNet.Retrieval.RetrievalOptions.operator !=(RagDotNet.Retrieval.Retr
 static RagDotNet.Retrieval.RetrievalOptions.operator ==(RagDotNet.Retrieval.RetrievalOptions? left, RagDotNet.Retrieval.RetrievalOptions? right) -> bool
 static RagDotNet.Retrieval.RetrievedChunk.operator !=(RagDotNet.Retrieval.RetrievedChunk? left, RagDotNet.Retrieval.RetrievedChunk? right) -> bool
 static RagDotNet.Retrieval.RetrievedChunk.operator ==(RagDotNet.Retrieval.RetrievedChunk? left, RagDotNet.Retrieval.RetrievedChunk? right) -> bool
-static RagDotNet.Storage.ChunkKeys.Chunk(string! partitionKey, string! documentId, int chunkIndex) -> string!
-static RagDotNet.Storage.ChunkKeys.Document(string! partitionKey, string! documentId) -> string!
-static RagDotNet.Storage.ChunkKeys.Partition(System.Collections.Generic.IReadOnlyDictionary<string!, string!>? partition) -> string!
-static RagDotNet.Storage.ChunkKeys.ToGuid(string! key) -> System.Guid
 virtual RagDotNet.Filtering.RagFilter.EqualityContract.get -> System.Type!
 virtual RagDotNet.Filtering.RagFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
 virtual RagDotNet.Filtering.RagFilter.PrintMembers(System.Text.StringBuilder! builder) -> bool
@@ -974,7 +969,7 @@ RagDotNet.Retrieval.RagSearchToolOptions.Name.set -> void
 RagDotNet.Retrieval.RagSearchToolOptions.RagSearchToolOptions() -> void
 RagDotNet.Retrieval.RagSearchToolOptions.Retrieval.get -> RagDotNet.Retrieval.RetrievalOptions?
 RagDotNet.Retrieval.RagSearchToolOptions.Retrieval.set -> void
-const RagDotNet.Retrieval.RagSearchTool.NoResultsText = "No passages in the documents matched this search." -> string!
+static RagDotNet.Retrieval.RagSearchTool.NoResultsText.get -> string!
 const RagDotNet.Retrieval.RagSearchToolOptions.DefaultName = "search_documents" -> string!
 override RagDotNet.Retrieval.RagSearchTool.Description.get -> string!
 override RagDotNet.Retrieval.RagSearchTool.JsonSchema.get -> System.Text.Json.JsonElement

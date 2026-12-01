@@ -14,5 +14,5 @@ RagDotNet.Hosting.SqlServerIngestionJobStore.SetPausedAsync(bool paused, System.
 RagDotNet.Hosting.SqlServerIngestionJobStore.SqlServerIngestionJobStore(string! connectionString, string! schema = "dbo") -> void
 RagDotNet.Hosting.SqlServerIngestionJobStore.TryClaimAsync(string! owner, System.DateTimeOffset now, System.DateTimeOffset leaseUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.StoredIngestionJob?>
 RagDotNet.Hosting.SqlServerIngestionJobStore.UpdateAsync(string! jobId, string! owner, RagDotNet.Hosting.IngestionJobUpdate! update, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
-RagDotNet.Hosting.SqlServerIngestionJobStoreBuilderExtensions
-static RagDotNet.Hosting.SqlServerIngestionJobStoreBuilderExtensions.UseSqlServerIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, string! connectionString, string! schema = "dbo") -> RagDotNet.Configuration.IRagBuilder!
+Microsoft.Extensions.DependencyInjection.SqlServerIngestionJobStoreBuilderExtensions
+static Microsoft.Extensions.DependencyInjection.SqlServerIngestionJobStoreBuilderExtensions.UseSqlServerIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, string! connectionString, string! schema = "dbo") -> RagDotNet.Configuration.IRagBuilder!

@@ -29,7 +29,7 @@ namespace RagDotNet.Retrieval;
 public sealed partial class RagSearchTool : AIFunction
 {
     /// <summary>The text returned to the model when a search finds nothing.</summary>
-    public const string NoResultsText = "No passages in the documents matched this search.";
+    public static string NoResultsText => "No passages in the documents matched this search.";
 
     private const string QueryParameter = "query";
 

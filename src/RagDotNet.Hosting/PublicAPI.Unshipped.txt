@@ -53,7 +53,7 @@ RagDotNet.Hosting.IngestionJobStatus.State.get -> RagDotNet.Hosting.IngestionJob
 RagDotNet.Hosting.IngestionJobStatus.State.init -> void
 RagDotNet.Hosting.IngestionJobStatus.UpdatedAt.get -> System.DateTimeOffset
 RagDotNet.Hosting.IngestionJobStatus.UpdatedAt.init -> void
-RagDotNet.Hosting.IngestionQueueBuilderExtensions
+Microsoft.Extensions.DependencyInjection.IngestionQueueBuilderExtensions
 RagDotNet.Hosting.IngestionQueueOptions
 RagDotNet.Hosting.IngestionQueueOptions.Capacity.get -> int
 RagDotNet.Hosting.IngestionQueueOptions.Capacity.set -> void
@@ -87,7 +87,7 @@ static RagDotNet.Hosting.IngestionJob.operator !=(RagDotNet.Hosting.IngestionJob
 static RagDotNet.Hosting.IngestionJob.operator ==(RagDotNet.Hosting.IngestionJob? left, RagDotNet.Hosting.IngestionJob? right) -> bool
 static RagDotNet.Hosting.IngestionJobStatus.operator !=(RagDotNet.Hosting.IngestionJobStatus? left, RagDotNet.Hosting.IngestionJobStatus? right) -> bool
 static RagDotNet.Hosting.IngestionJobStatus.operator ==(RagDotNet.Hosting.IngestionJobStatus? left, RagDotNet.Hosting.IngestionJobStatus? right) -> bool
-static RagDotNet.Hosting.IngestionQueueBuilderExtensions.AddIngestionQueue(this RagDotNet.Configuration.IRagBuilder! builder, System.Action<RagDotNet.Hosting.IngestionQueueOptions!>? configure = null) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.IngestionQueueBuilderExtensions.AddIngestionQueue(this RagDotNet.Configuration.IRagBuilder! builder, System.Action<RagDotNet.Hosting.IngestionQueueOptions!>? configure = null) -> RagDotNet.Configuration.IRagBuilder!
 static RagDotNet.Hosting.RagJson.Options.get -> System.Text.Json.JsonSerializerOptions!
 RagDotNet.Hosting.CancelRequestResult
 RagDotNet.Hosting.CancelRequestResult.Cancelled = 1 -> RagDotNet.Hosting.CancelRequestResult
@@ -186,5 +186,5 @@ RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.get -> System.TimeSpan
 RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.set -> void
 RagDotNet.Hosting.IngestionQueueOptions.PollInterval.get -> System.TimeSpan
 RagDotNet.Hosting.IngestionQueueOptions.PollInterval.set -> void
-RagDotNet.Hosting.IngestionJobStoreBuilderExtensions
-static RagDotNet.Hosting.IngestionJobStoreBuilderExtensions.UseIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, System.Func<System.IServiceProvider!, RagDotNet.Hosting.IIngestionJobStore!>! factory) -> RagDotNet.Configuration.IRagBuilder!
+Microsoft.Extensions.DependencyInjection.IngestionJobStoreBuilderExtensions
+static Microsoft.Extensions.DependencyInjection.IngestionJobStoreBuilderExtensions.UseIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, System.Func<System.IServiceProvider!, RagDotNet.Hosting.IIngestionJobStore!>! factory) -> RagDotNet.Configuration.IRagBuilder!

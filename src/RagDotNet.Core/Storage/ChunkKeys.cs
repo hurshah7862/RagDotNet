@@ -5,7 +5,7 @@ using System.Text;
 namespace RagDotNet.Storage;
 
 /// <summary>Deterministic record keys.</summary>
-public static class ChunkKeys
+internal static class ChunkKeys
 {
     /// <summary>Key, DocumentId and Partition of the reindex marker record. No escaped document id can start with '|'.</summary>
     internal const string ReindexMarkerKey = "|reindex";

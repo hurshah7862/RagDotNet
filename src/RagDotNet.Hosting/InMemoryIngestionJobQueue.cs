@@ -401,9 +401,8 @@ internal sealed class InMemoryIngestionJobQueue : BackgroundService, IIngestionJ
         try
         {
             var source = stream is null
-                ? DocumentSource.FromFile(entry.FilePath!, entry.DocumentId)
-                : new DocumentSource(entry.DocumentId, stream, entry.FileName, entry.ContentType);
-            source.Title = entry.Title;
+                ? DocumentSource.FromFile(entry.FilePath!, entry.DocumentId, entry.Title)
+                : new DocumentSource(entry.DocumentId, stream, entry.FileName, entry.ContentType) { Title = entry.Title };
             foreach (var (key, value) in entry.Metadata) source.Metadata[key] = value;
             return await _runner.RunAsync(new IngestionJob(entry.JobId, source, entry.Scope), ct).ConfigureAwait(false);
         }

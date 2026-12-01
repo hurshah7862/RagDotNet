@@ -8,7 +8,7 @@ public sealed class InMemoryChunkContentStore : IChunkContentStore
     private readonly ConcurrentDictionary<string, string> _texts = new(StringComparer.Ordinal);
 
     /// <inheritdoc />
-    public Task UpsertAsync(IReadOnlyList<ChunkContent> chunks, CancellationToken ct)
+    public Task UpsertAsync(IReadOnlyList<ChunkContent> chunks, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(chunks);
         foreach (var c in chunks) _texts[c.ChunkKey] = c.Text;
@@ -16,7 +16,7 @@ public sealed class InMemoryChunkContentStore : IChunkContentStore
     }
 
     /// <inheritdoc />
-    public Task<IReadOnlyDictionary<string, string>> GetAsync(IReadOnlyList<string> chunkKeys, CancellationToken ct)
+    public Task<IReadOnlyDictionary<string, string>> GetAsync(IReadOnlyList<string> chunkKeys, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(chunkKeys);
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -26,7 +26,7 @@ public sealed class InMemoryChunkContentStore : IChunkContentStore
     }
 
     /// <inheritdoc />
-    public Task DeleteAsync(IReadOnlyList<string> chunkKeys, CancellationToken ct)
+    public Task DeleteAsync(IReadOnlyList<string> chunkKeys, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(chunkKeys);
         foreach (var k in chunkKeys) _texts.TryRemove(k, out _);
