@@ -51,11 +51,11 @@ internal static class JobRecords
     {
         ArgumentNullException.ThrowIfNull(row);
         var source = row.Content is { } content
-            ? new DocumentSource(row.DocumentId, new MemoryStream(content, writable: false), row.FileName, row.ContentType)
+            ? new DocumentSource(row.DocumentId, new MemoryStream(content, writable: false), row.FileName, row.ContentType) { Title = row.Title }
             : DocumentSource.FromFile(
                 row.FilePath ?? throw new InvalidOperationException($"Ingestion job {row.JobId} has neither content nor a file path."),
-                row.DocumentId);
-        source.Title = row.Title;
+                row.DocumentId,
+                row.Title);
         foreach (var (key, value) in ReadMetadata(row.MetadataJson)) source.Metadata[key] = value;
         return source;
     }

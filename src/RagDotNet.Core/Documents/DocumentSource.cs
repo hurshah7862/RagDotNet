@@ -30,10 +30,11 @@ public sealed class DocumentSource
     /// <summary>Creates a source that reads from a file on disk.</summary>
     /// <param name="path">Path of the file.</param>
     /// <param name="documentId">Document id; defaults to the full path.</param>
-    public static DocumentSource FromFile(string path, string? documentId = null)
+    /// <param name="title">Optional title override; see <see cref="Title"/>.</param>
+    public static DocumentSource FromFile(string path, string? documentId = null, string? title = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        return new DocumentSource(documentId ?? Path.GetFullPath(path), path);
+        return new DocumentSource(documentId ?? Path.GetFullPath(path), path) { Title = title };
     }
 
     /// <summary>Stable identifier of the document.</summary>
@@ -52,7 +53,7 @@ public sealed class DocumentSource
     public string? ContentType { get; }
 
     /// <summary>Optional title override.</summary>
-    public string? Title { get; set; }
+    public string? Title { get; init; }
 
     /// <summary>Arbitrary metadata stored with the document.</summary>
     /// <exception cref="ArgumentNullException">The value is null.</exception>

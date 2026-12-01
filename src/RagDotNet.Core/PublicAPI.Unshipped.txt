@@ -182,7 +182,7 @@ RagDotNet.Documents.DocumentSource.Metadata.get -> System.Collections.Generic.ID
 RagDotNet.Documents.DocumentSource.Metadata.init -> void
 RagDotNet.Documents.DocumentSource.Stream.get -> System.IO.Stream?
 RagDotNet.Documents.DocumentSource.Title.get -> string?
-RagDotNet.Documents.DocumentSource.Title.set -> void
+RagDotNet.Documents.DocumentSource.Title.init -> void
 RagDotNet.Documents.IDocumentReader
 RagDotNet.Documents.IDocumentReader.CanRead(string? contentType, string! fileName) -> bool
 RagDotNet.Documents.IDocumentReader.ReadAsync(System.IO.Stream! stream, RagDotNet.Documents.DocumentReadContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Documents.ParsedDocument!>!
@@ -593,7 +593,7 @@ static RagDotNet.Documents.DocumentBlock.operator !=(RagDotNet.Documents.Documen
 static RagDotNet.Documents.DocumentBlock.operator ==(RagDotNet.Documents.DocumentBlock? left, RagDotNet.Documents.DocumentBlock? right) -> bool
 static RagDotNet.Documents.DocumentReadContext.operator !=(RagDotNet.Documents.DocumentReadContext? left, RagDotNet.Documents.DocumentReadContext? right) -> bool
 static RagDotNet.Documents.DocumentReadContext.operator ==(RagDotNet.Documents.DocumentReadContext? left, RagDotNet.Documents.DocumentReadContext? right) -> bool
-static RagDotNet.Documents.DocumentSource.FromFile(string! path, string? documentId = null) -> RagDotNet.Documents.DocumentSource!
+static RagDotNet.Documents.DocumentSource.FromFile(string! path, string? documentId = null, string? title = null) -> RagDotNet.Documents.DocumentSource!
 static RagDotNet.Documents.IngestWarning.operator !=(RagDotNet.Documents.IngestWarning? left, RagDotNet.Documents.IngestWarning? right) -> bool
 static RagDotNet.Documents.IngestWarning.operator ==(RagDotNet.Documents.IngestWarning? left, RagDotNet.Documents.IngestWarning? right) -> bool
 static RagDotNet.Documents.ParsedDocument.operator !=(RagDotNet.Documents.ParsedDocument? left, RagDotNet.Documents.ParsedDocument? right) -> bool

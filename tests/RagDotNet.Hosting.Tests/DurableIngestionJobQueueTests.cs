@@ -182,15 +182,13 @@ public sealed partial class DurableIngestionJobQueueTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Captured_content_title_and_metadata_ignore_later_changes()
+    public async Task Captured_content_and_metadata_ignore_later_changes()
     {
         var (queue, admin, _) = await EngineAsync(start: false, rag: o => o.Metadata.Add<string>("tag"));
         var source = Md("d", "alpha beta gamma", new Dictionary<string, object?> { ["tag"] = "x" });
-        source.Title = "First";
 
         await queue.EnqueueAsync(new IngestionJob("j1", source, null), Ct);
         source.Metadata["tag"] = "y";
-        source.Title = "Second";
         await source.Stream!.DisposeAsync();
         await queue.StartAsync(Ct);
 

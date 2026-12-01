@@ -9,3 +9,4 @@
 ## RagDotNet.Core
 
 - **`DefaultRagPromptBuilder.NotAnsweredText` and `RagSearchTool.NoResultsText` are properties, not constants.** A constant's value is copied into your compiled app, so a later 1.x release could not tune the text without your comparisons silently going stale. Recompile. Code that used them where a constant is required (a `switch` case, an attribute) compares with `==` instead.
+- **`DocumentSource.Title` is init-only.** Set it when you create the source: `new DocumentSource(id, stream, fileName) { Title = "..." }`, or `DocumentSource.FromFile(path, title: "...")` with the new `title` parameter. Code that assigned `source.Title` afterwards moves the value into one of these.

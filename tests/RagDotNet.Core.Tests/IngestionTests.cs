@@ -382,4 +382,11 @@ public class IngestionTests
         Assert.Equal(listed.OrderBy(x => ListOrder.Of(ChunkKeys.Document("", x))), listed);
         Assert.Equal("d005", (await manifests.GetAsync("", "d005", Ct))!.DocumentId);
     }
+
+    [Fact]
+    public void FromFile_takes_an_optional_title()
+    {
+        Assert.Equal("Handbook", DocumentSource.FromFile("handbook.md", title: "Handbook").Title);
+        Assert.Null(DocumentSource.FromFile("handbook.md").Title);
+    }
 }

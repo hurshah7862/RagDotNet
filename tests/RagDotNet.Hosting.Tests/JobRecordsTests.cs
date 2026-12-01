@@ -63,8 +63,7 @@ public sealed class JobRecordsTests
     [Fact]
     public async Task Stream_source_is_copied_and_rebuilt_fresh_each_time()
     {
-        var source = Stream("d", "content");
-        source.Title = "T";
+        var source = new DocumentSource("d", new MemoryStream(Encoding.UTF8.GetBytes("content")), "d.md") { Title = "T" };
         var row = await JobRecords.CaptureAsync(new IngestionJob("j", source, null), T0, Ct);
         await source.Stream!.DisposeAsync();
 
