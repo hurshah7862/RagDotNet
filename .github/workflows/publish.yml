@@ -24,6 +24,8 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: ./.github/actions/sqlite-vec
+
       # A published version can never be replaced, so only commits already on main are published.
       - name: Check the tag is on main
         run: |
@@ -108,6 +110,8 @@ jobs:
       SMOKE_REQUIRE_OCR: 1
     steps:
       - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/sqlite-vec
 
       - uses: actions/setup-dotnet@v4
         with:

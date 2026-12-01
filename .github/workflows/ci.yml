@@ -24,6 +24,8 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: ./.github/actions/sqlite-vec
+
       # The SDK comes from global.json; the 8.0 runtime is needed to run the net8.0 tests.
       - uses: actions/setup-dotnet@v4
         with:
@@ -87,6 +89,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: ./.github/actions/sqlite-vec
+
       # The SDK from global.json includes the 10.0 runtime.
       - uses: actions/setup-dotnet@v4
         with:
@@ -148,6 +152,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: ./.github/actions/sqlite-vec
+
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
@@ -180,6 +186,8 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: true
     steps:
       - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/sqlite-vec
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -243,6 +251,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: ./.github/actions/sqlite-vec
+
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
@@ -275,6 +285,8 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: true
     steps:
       - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/sqlite-vec
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -309,6 +321,8 @@ jobs:
       SMOKE_REQUIRE_OCR: 1
     steps:
       - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/sqlite-vec
 
       - uses: actions/setup-dotnet@v4
         with:
