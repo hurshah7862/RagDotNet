@@ -31,7 +31,13 @@ internal sealed class InMemoryIngestionJobStore : IIngestionJobStore
 
     public ValueTask InitializeAsync(CancellationToken cancellationToken = default)
     {
-        lock (_gate) _initialized = true;
+        lock (_gate)
+        {
+            if (SchemaVersion > 1) throw new RagDotNet.Storage.RagFormatException("The in-memory test job store", SchemaVersion.Value, 1);
+            SchemaVersion = 1;
+            _initialized = true;
+        }
+
         return default;
     }
 

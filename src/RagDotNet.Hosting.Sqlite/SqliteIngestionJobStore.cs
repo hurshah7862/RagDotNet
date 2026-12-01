@@ -1,4 +1,5 @@
 using Microsoft.Data.Sqlite;
+using RagDotNet.Storage;
 
 namespace RagDotNet.Hosting;
 
@@ -18,6 +19,9 @@ public sealed class SqliteIngestionJobStore : IIngestionJobStore
     private const string Columns =
         "sequence, job_id, document_key, document_id, file_name, content_type, title, metadata_json, content, file_path, scope_json, " +
         "state, attempts, result_json, error, updated_at, not_before, lease_owner, lease_expires_at, cancel_requested";
+
+    /// <summary>The table layout this build writes and the newest it reads.</summary>
+    private const int SchemaVersion = 1;
 
     private const int Queued = (int)IngestionJobState.Queued;
     private const int Running = (int)IngestionJobState.Running;
@@ -131,10 +135,29 @@ public sealed class SqliteIngestionJobStore : IIngestionJobStore
                         cancel_requested INTEGER NOT NULL DEFAULT 0);
                     CREATE INDEX IF NOT EXISTS {Jobs}_ready ON {Jobs} (state, not_before);
                     CREATE INDEX IF NOT EXISTS {Jobs}_document ON {Jobs} (document_key, state);
-                    CREATE TABLE IF NOT EXISTS {Queue} (id INTEGER PRIMARY KEY CHECK (id = 1), paused INTEGER NOT NULL);
+                    CREATE TABLE IF NOT EXISTS {Queue} (
+                        id INTEGER PRIMARY KEY CHECK (id = 1), paused INTEGER NOT NULL, schema_version INTEGER NOT NULL DEFAULT {SchemaVersion});
                     INSERT OR IGNORE INTO {Queue} (id, paused) VALUES (1, 0);
                     """);
                 await create.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+
+                // Tables from 1.0.0-preview.8 have no version, and their rows are already in format 1.
+                using (var hasVersion = Command(connection, transaction, $"SELECT COUNT(*) FROM pragma_table_info('{Queue}') WHERE name = 'schema_version';"))
+                {
+                    if (await ScalarAsync(hasVersion, cancellationToken).ConfigureAwait(false) == 0)
+                    {
+                        using var add = Command(connection, transaction, $"ALTER TABLE {Queue} ADD COLUMN schema_version INTEGER NOT NULL DEFAULT {SchemaVersion};");
+                        await add.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+                    }
+                }
+
+                using (var version = Command(connection, transaction, $"SELECT schema_version FROM {Queue} WHERE id = 1;"))
+                {
+                    var found = (int)await ScalarAsync(version, cancellationToken).ConfigureAwait(false);
+                    if (found > SchemaVersion)
+                        throw new RagFormatException($"The ingestion job tables in '{new SqliteConnectionStringBuilder(_connectionString).DataSource}'", found, SchemaVersion);
+                }
+
                 await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
             }
         }
