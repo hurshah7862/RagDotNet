@@ -84,6 +84,9 @@ internal sealed partial class Schema
 {
     internal const string Registry = "ragdotnet_collections";
 
+    /// <summary>The schema versions this database was written with (one row, <c>vector-store</c>).</summary>
+    internal const string Versions = "ragdotnet_schema";
+
     private Schema(string name, Column key, IReadOnlyList<Column> data, Column vector, int dimensions, string distance)
     {
         Name = name;
