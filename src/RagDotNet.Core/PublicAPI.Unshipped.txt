@@ -134,15 +134,15 @@ RagDotNet.Content.ContentStorageMode
 RagDotNet.Content.ContentStorageMode.External = 1 -> RagDotNet.Content.ContentStorageMode
 RagDotNet.Content.ContentStorageMode.VectorStore = 0 -> RagDotNet.Content.ContentStorageMode
 RagDotNet.Content.IChunkContentStore
-RagDotNet.Content.IChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
-RagDotNet.Content.IChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
-RagDotNet.Content.IChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+RagDotNet.Content.IChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Content.IChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+RagDotNet.Content.IChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
 RagDotNet.Content.InMemoryChunkContentStore
 RagDotNet.Content.InMemoryChunkContentStore.Count.get -> int
-RagDotNet.Content.InMemoryChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
-RagDotNet.Content.InMemoryChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+RagDotNet.Content.InMemoryChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Content.InMemoryChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
 RagDotNet.Content.InMemoryChunkContentStore.InMemoryChunkContentStore() -> void
-RagDotNet.Content.InMemoryChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+RagDotNet.Content.InMemoryChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
 RagDotNet.Diagnostics.RagTelemetry
 RagDotNet.Documents.BlockKind
 RagDotNet.Documents.BlockKind.Code = 4 -> RagDotNet.Documents.BlockKind
