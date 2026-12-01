@@ -88,6 +88,8 @@ public sealed partial class PostgreSqlIngestionJobStore : IIngestionJobStore
 
     private static DateTimeOffset Time(long ticks) => new(ticks, TimeSpan.Zero);
 
+    private static bool HasNul(string? value) => value is not null && value.Contains('\0', StringComparison.Ordinal);
+
     private async Task<T> RunAsync<T>(Func<NpgsqlConnection, Task<T>> body, CancellationToken ct)
     {
         var connection = await OpenAsync(ct).ConfigureAwait(false);
@@ -162,6 +164,19 @@ public sealed partial class PostgreSqlIngestionJobStore : IIngestionJobStore
     public async ValueTask<long> InsertAsync(StoredIngestionJob job, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(job);
+        // PostgreSQL text cannot hold NUL; say which value has one rather than fail with a database error.
+        foreach (var (name, value) in new[]
+                 {
+                     (nameof(job.JobId), job.JobId), (nameof(job.DocumentKey), job.DocumentKey), (nameof(job.DocumentId), job.DocumentId),
+                     (nameof(job.FileName), job.FileName), (nameof(job.ContentType), job.ContentType), (nameof(job.Title), job.Title),
+                     (nameof(job.MetadataJson), job.MetadataJson), (nameof(job.FilePath), job.FilePath), (nameof(job.ScopeJson), job.ScopeJson),
+                     (nameof(job.ResultJson), job.ResultJson), (nameof(job.Error), job.Error), (nameof(job.LeaseOwner), job.LeaseOwner),
+                 })
+        {
+            if (HasNul(value))
+                throw new ArgumentException($"The job's {name} contains a NUL character, which PostgreSQL text cannot store.", nameof(job));
+        }
+
         try
         {
             return await RunAsync(async c =>
@@ -227,6 +242,7 @@ public sealed partial class PostgreSqlIngestionJobStore : IIngestionJobStore
     public async ValueTask<StoredIngestionJob?> GetAsync(string jobId, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(jobId);
+        if (HasNul(jobId)) return null; // no stored id has one
         return await RunAsync(async c =>
         {
             using var select = Command(c, null, $"SELECT {Columns} FROM {_jobs} WHERE job_id = @id;", Text("@id", jobId));
@@ -313,8 +329,9 @@ public sealed partial class PostgreSqlIngestionJobStore : IIngestionJobStore
                     content = CASE WHEN @finished THEN NULL ELSE content END, lease_owner = NULL, lease_expires_at = NULL
                 WHERE job_id = @id AND state = {Running} AND lease_owner = @owner;
                 """,
+                // An error message is diagnostic text from an exception: a NUL in it is replaced rather than failing the job's update.
                 Text("@id", jobId), Text("@owner", owner), Int("@state", (int)update.State), Text("@result", update.ResultJson),
-                Text("@error", update.Error), Ticks("@updated", update.UpdatedAt), Ticks("@not_before", update.NotBefore),
+                Text("@error", update.Error?.Replace('\0', '�')), Ticks("@updated", update.UpdatedAt), Ticks("@not_before", update.NotBefore),
                 ("@finished", finished, NpgsqlDbType.Boolean));
             return await write.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false) == 1;
         }, cancellationToken).ConfigureAwait(false);
@@ -324,6 +341,7 @@ public sealed partial class PostgreSqlIngestionJobStore : IIngestionJobStore
     public async ValueTask<CancelRequestResult> RequestCancelAsync(string jobId, DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(jobId);
+        if (HasNul(jobId)) return CancelRequestResult.NotCancellable; // no stored id has one
         return await RunAsync(async c =>
         {
             // One statement, so a job moving between Queued and Running meanwhile is either cancelled or flagged, never missed.

@@ -12,11 +12,11 @@ public static class SqliteIngestionJobStoreBuilderExtensions
     /// <param name="builder">The RagDotNet builder.</param>
     /// <param name="connectionString">A Microsoft.Data.Sqlite connection string, such as <c>Data Source=jobs.db</c>.</param>
     /// <returns>The builder.</returns>
-    /// <exception cref="ArgumentException">The connection string is empty.</exception>
+    /// <exception cref="ArgumentException">The connection string is empty, or names an in-memory or temporary database.</exception>
     public static IRagBuilder UseSqliteIngestionJobStore(this IRagBuilder builder, string connectionString)
     {
         ArgumentNullException.ThrowIfNull(builder);
-        ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
-        return builder.UseIngestionJobStore(_ => new SqliteIngestionJobStore(connectionString));
+        var store = new SqliteIngestionJobStore(connectionString); // validates now, at registration
+        return builder.UseIngestionJobStore(_ => store);
     }
 }
