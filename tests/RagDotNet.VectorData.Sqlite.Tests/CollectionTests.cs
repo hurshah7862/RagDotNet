@@ -38,7 +38,7 @@ public sealed class CollectionTests
         ["Embedding"] = new ReadOnlyMemory<float>(vector ?? [1f, 0f, 0f, 0f]),
     };
 
-    private static Dictionary<string, object?> Full(object key) => new(Record(key, [0.1f, 0.2f, 0.3f, 0.4f]))
+    internal static Dictionary<string, object?> Full(object key) => new(Record(key, [0.1f, 0.2f, 0.3f, 0.4f]))
     {
         ["S"] = "text é",
         ["I"] = 42,
