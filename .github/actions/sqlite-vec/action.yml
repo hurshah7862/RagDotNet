@@ -1,0 +1,20 @@
+name: sqlite-vec natives
+description: >-
+  Restores the sqlite-vec natives that RagDotNet.VectorData.Sqlite downloads from GitHub releases, so a build downloads
+  them once per runner OS and csproj version instead of every run (GitHub's release downloads fail now and then).
+runs:
+  using: composite
+  steps:
+    - name: Cache sqlite-vec natives
+      uses: actions/cache@v4
+      with:
+        path: src/RagDotNet.VectorData.Sqlite/natives
+        key: sqlite-vec-${{ runner.os }}-${{ hashFiles('src/RagDotNet.VectorData.Sqlite/RagDotNet.VectorData.Sqlite.csproj') }}
+
+    # The fetch target is skipped only when a native is newer than the csproj, and the checkout makes the csproj newer
+    # than the restored files; touching them keeps the build from downloading again.
+    - name: Mark restored natives as up to date
+      shell: bash
+      run: |
+        dir=src/RagDotNet.VectorData.Sqlite/natives
+        if [ -d "$dir" ]; then find "$dir" -type f -exec touch {} +; fi
