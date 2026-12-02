@@ -32,10 +32,43 @@ public sealed class SqliteVectorStore : VectorStore
         if (IsFile(builder))
         {
             using var connection = Open();
-            using var command = connection.CreateCommand();
-            command.CommandText = "PRAGMA journal_mode=WAL;";
-            command.ExecuteNonQuery();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "PRAGMA journal_mode=WAL;";
+                command.ExecuteNonQuery();
+            }
+
+            CheckSchemaVersion(connection);
         }
+    }
+
+    /// <summary>The table layout this build writes and the newest it reads.</summary>
+    private const int SchemaVersion = 1;
+
+    /// <summary>
+    /// Records <see cref="SchemaVersion"/> in a new database (or one from a preview, which has none), and refuses a database whose
+    /// recorded version is newer, before anything else reads or writes it.
+    /// </summary>
+    private void CheckSchemaVersion(SqliteConnection connection)
+    {
+        using var transaction = connection.BeginTransaction(deferred: false);
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = $"""
+            CREATE TABLE IF NOT EXISTS {Schema.Versions} (name TEXT PRIMARY KEY NOT NULL, version INTEGER NOT NULL);
+            INSERT OR IGNORE INTO {Schema.Versions} (name, version) VALUES ('vector-store', {SchemaVersion});
+            SELECT version FROM {Schema.Versions} WHERE name = 'vector-store';
+            """;
+        var found = Convert.ToInt32(command.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture);
+        if (found > SchemaVersion)
+            throw new VectorStoreException(
+                $"The SQLite database '{_metadata.VectorStoreName}' was written by a newer version of RagDotNet (format {found}; this version reads up to {SchemaVersion}). Update the RagDotNet packages.")
+            {
+                VectorStoreSystemName = "sqlite",
+                VectorStoreName = _metadata.VectorStoreName,
+                OperationName = "Open",
+            };
+        transaction.Commit();
     }
 
     internal async Task<SqliteConnection> OpenAsync(CancellationToken ct)
