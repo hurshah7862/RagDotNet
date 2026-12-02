@@ -236,7 +236,7 @@ public sealed class StoredDataTests
         var builder = new RagPipelineBuilder()
             .UseEmbeddingGenerator(new HashEmbeddingGenerator())
             .UseVectorStore(OpenVectorStore(), Corpus.ChunksCollection, Corpus.Dimensions)
-            .Configure(o => Corpus.Configure(o, Corpus.ChunksCollection));
+            .Configure(o => Corpus.Configure(o, Corpus.ChunksCollection, _manifest.Store));
         return (builder.Build(), builder.BuildAdmin());
     }
 
@@ -247,7 +247,7 @@ public sealed class StoredDataTests
             .UseContentStore(new FileContentStore(Path.Combine(_dir, Corpus.ContentFile)))
             .Configure(o =>
             {
-                Corpus.Configure(o, Corpus.ExternalCollection);
+                Corpus.Configure(o, Corpus.ExternalCollection, _manifest.Store);
                 o.ContentStorage = ContentStorageMode.External;
             })
             .Build();
@@ -257,7 +257,7 @@ public sealed class StoredDataTests
         var builder = Host.CreateApplicationBuilder();
         builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(new HashEmbeddingGenerator());
         builder.Services.AddSingleton(OpenVectorStore());
-        var rag = builder.Services.AddRag(o => Corpus.Configure(o, Corpus.JobsCollection))
+        var rag = builder.Services.AddRag(o => Corpus.Configure(o, Corpus.JobsCollection, _manifest.Store))
             .AddIngestionQueue(o => o.PollInterval = TimeSpan.FromMilliseconds(100));
         _ = _manifest.Store switch
         {

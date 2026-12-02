@@ -58,7 +58,7 @@ var documents = new List<CorpusDocument>();
     var builder = new RagPipelineBuilder()
         .UseEmbeddingGenerator(embedder)
         .UseVectorStore(OpenVectorStore(), Corpus.ChunksCollection, Corpus.Dimensions)
-        .Configure(o => Corpus.Configure(o, Corpus.ChunksCollection));
+        .Configure(o => Corpus.Configure(o, Corpus.ChunksCollection, store));
     var rag = builder.Build();
     var admin = builder.BuildAdmin();
     foreach (var doc in Corpus.Documents().Where(d => d.Collection == Corpus.ChunksCollection))
@@ -79,7 +79,7 @@ var documents = new List<CorpusDocument>();
         .UseContentStore(new FileContentStore(Path.Combine(outDir, Corpus.ContentFile)))
         .Configure(o =>
         {
-            Corpus.Configure(o, Corpus.ExternalCollection);
+            Corpus.Configure(o, Corpus.ExternalCollection, store);
             o.ContentStorage = ContentStorageMode.External;
         })
         .Build();
@@ -100,7 +100,7 @@ var jobs = new List<CorpusJob>();
     builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(embedder);
     builder.Services.AddSingleton(OpenVectorStore());
     builder.Services.AddSingleton<IAccessScope>(scope);
-    var rag = builder.Services.AddRag(o => Corpus.Configure(o, Corpus.JobsCollection))
+    var rag = builder.Services.AddRag(o => Corpus.Configure(o, Corpus.JobsCollection, store))
         .AddIngestionQueue(o => o.PollInterval = TimeSpan.FromMilliseconds(100));
     _ = store switch
     {

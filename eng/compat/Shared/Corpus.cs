@@ -49,10 +49,14 @@ internal static class Corpus
         DefaultIgnoreCondition = JsonIgnoreCondition.Never,
     };
 
-    /// <summary>The options every collection of the corpus uses: one partition key and a field of every metadata type.</summary>
-    public static void Configure(RagOptions o, string collection)
+    /// <summary>
+    /// The options every collection of the corpus uses: one partition key and a field of every metadata type. SQL Server keys
+    /// chunks by Guid, because its full-text index cannot use a string key.
+    /// </summary>
+    public static void Configure(RagOptions o, string collection, string store)
     {
         o.CollectionName = collection;
+        if (store == "sqlserver") o.KeyType = RagDotNet.Storage.RagKeyType.Guid;
         o.EmbeddingDimensions = Dimensions;
         o.EmbeddingModelId = ModelId;
         o.Metadata
