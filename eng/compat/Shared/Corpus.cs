@@ -50,13 +50,17 @@ internal static class Corpus
     };
 
     /// <summary>
-    /// The options every collection of the corpus uses: one partition key and a field of every metadata type. SQL Server keys
-    /// chunks by Guid, because its full-text index cannot use a string key.
+    /// The options every collection of the corpus uses: one partition key and a field of every metadata type. SQL Server needs
+    /// Guid keys and cosine distance (docs/vector-stores.md).
     /// </summary>
     public static void Configure(RagOptions o, string collection, string store)
     {
         o.CollectionName = collection;
-        if (store == "sqlserver") o.KeyType = RagDotNet.Storage.RagKeyType.Guid;
+        if (store == "sqlserver")
+        {
+            o.KeyType = RagDotNet.Storage.RagKeyType.Guid;
+            o.DistanceFunction = Microsoft.Extensions.VectorData.DistanceFunction.CosineDistance;
+        }
         o.EmbeddingDimensions = Dimensions;
         o.EmbeddingModelId = ModelId;
         o.Metadata
