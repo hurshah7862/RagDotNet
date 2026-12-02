@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Npgsql;
 using NpgsqlTypes;
+using RagDotNet.Storage;
 
 namespace RagDotNet.Hosting;
 
@@ -18,6 +19,9 @@ public sealed partial class PostgreSqlIngestionJobStore : IIngestionJobStore
     private const string Columns =
         "sequence, job_id, document_key, document_id, file_name, content_type, title, metadata_json, content, file_path, scope_json, " +
         "state, attempts, result_json, error, updated_at, not_before, lease_owner, lease_expires_at, cancel_requested";
+
+    /// <summary>The table layout this build writes and the newest it reads.</summary>
+    private const int SchemaVersion = 1;
 
     private const int Queued = (int)IngestionJobState.Queued;
     private const int Running = (int)IngestionJobState.Running;
@@ -154,10 +158,31 @@ public sealed partial class PostgreSqlIngestionJobStore : IIngestionJobStore
                     cancel_requested boolean NOT NULL DEFAULT false);
                 CREATE INDEX IF NOT EXISTS ragdotnet_ingestion_jobs_ready ON {_jobs} (state, not_before);
                 CREATE INDEX IF NOT EXISTS ragdotnet_ingestion_jobs_document ON {_jobs} (document_key, state);
-                CREATE TABLE IF NOT EXISTS {_queue} (id integer PRIMARY KEY CHECK (id = 1), paused boolean NOT NULL);
+                CREATE TABLE IF NOT EXISTS {_queue} (
+                    id integer PRIMARY KEY CHECK (id = 1), paused boolean NOT NULL, schema_version integer NOT NULL DEFAULT {SchemaVersion});
                 INSERT INTO {_queue} (id, paused) VALUES (1, false) ON CONFLICT (id) DO NOTHING;
                 """);
-            return await create.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            await create.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+
+            // Tables from 1.0.0-preview.8 have no version, and their rows are already in format 1. ALTER runs only then, so an
+            // app that does not own the tables still starts.
+            using (var hasVersion = Command(c, t, """
+                SELECT EXISTS (SELECT 1 FROM information_schema.columns
+                               WHERE table_schema = @schema AND table_name = 'ragdotnet_ingestion_queue' AND column_name = 'schema_version');
+                """, Text("@schema", _schema)))
+            {
+                if (!(bool)(await hasVersion.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false))!)
+                {
+                    using var add = Command(c, t, $"ALTER TABLE {_queue} ADD COLUMN schema_version integer NOT NULL DEFAULT {SchemaVersion};");
+                    await add.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+                }
+            }
+
+            using var version = Command(c, t, $"SELECT schema_version FROM {_queue} WHERE id = 1;");
+            var found = (int)(await version.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false))!;
+            if (found > SchemaVersion)
+                throw new RagFormatException($"The ingestion job tables in schema '{_schema}'", found, SchemaVersion);
+            return found;
         }, cancellationToken).ConfigureAwait(false);
 
     /// <inheritdoc />

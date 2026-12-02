@@ -26,6 +26,29 @@ public sealed class SqliteIngestionJobStoreTests : IngestionJobStoreTests
 
     protected override ValueTask<IIngestionJobStore> OpenSecondHandleAsync() => new(new SqliteIngestionJobStore(_connectionString!));
 
+    private async Task<object?> ExecuteAsync(string sql)
+    {
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(Ct);
+        await using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        return await command.ExecuteScalarAsync(Ct);
+    }
+
+    protected override async ValueTask<int?> ReadSchemaVersionAsync()
+    {
+        var hasColumn = Convert.ToInt64(await ExecuteAsync(
+            "SELECT COUNT(*) FROM pragma_table_info('ragdotnet_ingestion_queue') WHERE name = 'schema_version';"), System.Globalization.CultureInfo.InvariantCulture) == 1;
+        return hasColumn
+            ? Convert.ToInt32(await ExecuteAsync("SELECT schema_version FROM ragdotnet_ingestion_queue WHERE id = 1;"), System.Globalization.CultureInfo.InvariantCulture)
+            : null;
+    }
+
+    protected override async ValueTask WriteSchemaVersionAsync(int? version) =>
+        await ExecuteAsync(version is { } v
+            ? $"UPDATE ragdotnet_ingestion_queue SET schema_version = {v} WHERE id = 1;"
+            : "ALTER TABLE ragdotnet_ingestion_queue DROP COLUMN schema_version;");
+
     public override async ValueTask DisposeAsync()
     {
         await base.DisposeAsync();

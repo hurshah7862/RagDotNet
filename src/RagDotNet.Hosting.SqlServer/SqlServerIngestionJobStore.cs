@@ -1,6 +1,7 @@
 using System.Data;
 using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
+using RagDotNet.Storage;
 
 namespace RagDotNet.Hosting;
 
@@ -31,6 +32,9 @@ public sealed partial class SqlServerIngestionJobStore : IIngestionJobStore
     private const string Binary = "COLLATE Latin1_General_100_BIN2";
 
     private const string JobIs = "job_hash = CAST(HASHBYTES('SHA2_256', @id) AS binary(32)) AND job_id = @id";
+
+    /// <summary>The table layout this build writes and the newest it reads.</summary>
+    private const int SchemaVersion = 1;
 
     private const int Queued = (int)IngestionJobState.Queued;
     private const int Running = (int)IngestionJobState.Running;
@@ -177,10 +181,23 @@ public sealed partial class SqlServerIngestionJobStore : IIngestionJobStore
                 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'{_jobs}') AND name = N'ragdotnet_ingestion_jobs_document')
                     CREATE INDEX ragdotnet_ingestion_jobs_document ON {_jobs} (document_hash, state);
                 IF OBJECT_ID(N'{_queue}', N'U') IS NULL
-                    CREATE TABLE {_queue} (id int NOT NULL PRIMARY KEY CHECK (id = 1), paused bit NOT NULL);
+                    CREATE TABLE {_queue} (
+                        id int NOT NULL PRIMARY KEY CHECK (id = 1), paused bit NOT NULL,
+                        schema_version int NOT NULL CONSTRAINT ragdotnet_ingestion_queue_schema_version DEFAULT {SchemaVersion});
                 """).ConfigureAwait(false);
             await ExecuteAsync($"IF NOT EXISTS (SELECT 1 FROM {_queue} WHERE id = 1) INSERT INTO {_queue} (id, paused) VALUES (1, 0);").ConfigureAwait(false);
-            return 0;
+
+            // Tables from 1.0.0-preview.8 have no version, and their rows are already in format 1.
+            await ExecuteAsync($"""
+                IF COL_LENGTH(N'{_queue}', N'schema_version') IS NULL
+                    ALTER TABLE {_queue} ADD schema_version int NOT NULL CONSTRAINT ragdotnet_ingestion_queue_schema_version DEFAULT {SchemaVersion};
+                """).ConfigureAwait(false);
+
+            using var version = Command(c, t, $"SELECT schema_version FROM {_queue} WHERE id = 1;");
+            var found = (int)(await version.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false))!;
+            if (found > SchemaVersion)
+                throw new RagFormatException($"The ingestion job tables in schema '{_schema}'", found, SchemaVersion);
+            return found;
         }, cancellationToken).ConfigureAwait(false);
 
     /// <inheritdoc />

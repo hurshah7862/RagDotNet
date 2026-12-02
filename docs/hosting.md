@@ -133,6 +133,8 @@ What changes from the default queue:
 
 A stored scope that cannot be read back fails its job with `InvalidScope: ...`; it never runs with full access.
 
+The job tables record a schema version. An instance that finds a newer version than it knows, written by a newer RagDotNet sharing the database, refuses to start with `RagFormatException` instead of writing rows it does not understand, so update every instance before the database is upgraded. Tables created by 1.0.0-preview.8 are upgraded in place when an instance starts; their jobs keep running.
+
 ## Writing a durable queue
 
 The simplest route to another database is `IIngestionJobStore` (above). To replace the queue itself, implement `IIngestionJobQueue` and register it before `AddIngestionQueue`, which then uses yours instead of the default. If your queue is an `IHostedService`, `AddIngestionQueue` starts and stops it with the host; don't also register it as a hosted service.
