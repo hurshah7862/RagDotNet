@@ -12,3 +12,7 @@
 - **`DocumentSource.Title` is init-only.** Set it when you create the source: `new DocumentSource(id, stream, fileName) { Title = "..." }`, or `DocumentSource.FromFile(path, title: "...")` with the new `title` parameter. Code that assigned `source.Title` afterwards moves the value into one of these.
 - **`IChunkContentStore`'s token parameter is named `cancellationToken`** (it was `ct`), like every other RagDotNet API. Only calls that pass it by name (`ct: token`) change; implementations may keep any parameter name.
 - **`RagDotNet.Storage.ChunkKeys` is internal.** Record keys are a storage detail. Use the keys RagDotNet returns (`RetrievedChunk.ChunkKey`, `ChunkContent.ChunkKey`) instead of computing them. If your app needs to compute them, say so in the release candidate's feedback.
+
+## Stored data
+
+- **Ingest your documents again into new collections.** Records now carry a format version, so that data written by any 1.x release stays readable by later ones. Collections created by a preview lack the field: on SQLite, PostgreSQL and SQL Server, reading or writing them fails with the store's missing-column error. Delete both collections (the collection name and `<name>_documents`), or point `CollectionName` at a new one, and ingest again. From rc.1 on, an update never requires this.

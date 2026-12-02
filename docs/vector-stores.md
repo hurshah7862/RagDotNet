@@ -159,6 +159,7 @@ RagDotNet's stored layout changed during stage 8, and collections created by an 
   - PostgreSQL does not add the column, so ingesting and listing fail with PostgreSQL's `column "ListOrder" does not exist`.
 - **Bool and date metadata** are now stored as numbers (see [Per-store settings](#per-store-settings)). A store whose columns were created with the old types rejects the new values or never matches them in filters.
 - **The common area** (documents ingested without a partition) is now stored with the partition value `~common` instead of an empty string, because Redis cannot query empty strings. Common-area documents written by an earlier build are no longer found.
+- **`FormatVersion`** (1.0.0-rc.1). Every chunk and document record carries an integer format version. From rc.1 on, a record written by a newer RagDotNet than the one reading it throws `RagFormatException` (in `RagDotNet.Storage`), which says to update the packages; it is never misread. Collections from previews lack the field: the SQL stores (SQLite, PostgreSQL, SQL Server) fail on the missing column, and the others read such records as format 0, the oldest.
 
 The in-memory store keeps nothing between runs, so it is not affected. For every other store, delete both collections and ingest the documents again.
 

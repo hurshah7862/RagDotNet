@@ -975,3 +975,7 @@ override RagDotNet.Retrieval.RagSearchTool.Description.get -> string!
 override RagDotNet.Retrieval.RagSearchTool.JsonSchema.get -> System.Text.Json.JsonElement
 override RagDotNet.Retrieval.RagSearchTool.Name.get -> string!
 static RagDotNet.Retrieval.RagSearchToolExtensions.AsSearchTool(this RagDotNet.Pipeline.IRagPipeline! pipeline, RagDotNet.Retrieval.RagSearchToolOptions? options = null) -> RagDotNet.Retrieval.RagSearchTool!
+RagDotNet.Storage.RagFormatException
+RagDotNet.Storage.RagFormatException.Found.get -> int
+RagDotNet.Storage.RagFormatException.Known.get -> int
+RagDotNet.Storage.RagFormatException.RagFormatException(string! what, int found, int known) -> void
