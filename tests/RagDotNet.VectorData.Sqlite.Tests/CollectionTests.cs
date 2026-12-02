@@ -255,6 +255,30 @@ public sealed class CollectionTests
     }
 
     [Fact]
+    public async Task Parallel_writes_on_one_file_wait_their_turn_instead_of_timing_out()
+    {
+        // A 1-second busy timeout and many writers: without an in-process write queue they compete for SQLite's write lock,
+        // whose busy wait is not fair, and a starved writer fails with "database is locked". Two stores share the file, as
+        // two pipelines in one app would.
+        using var db = new TempDatabase();
+        var connectionString = db.ConnectionString + ";Default Timeout=1";
+        using var first = new SqliteVectorStore(connectionString);
+        using var second = new SqliteVectorStore(connectionString);
+        await EnsuredAsync(first);
+
+        await Task.WhenAll(Enumerable.Range(0, 16).Select(t => Task.Run(async () =>
+        {
+            var c = (t % 2 == 0 ? first : second).GetDynamicCollection("c1", Definition(typeof(string)));
+            for (var i = 0; i < 20; i++)
+                await c.UpsertAsync(Enumerable.Range(0, 25).Select(j => Full($"t{t}-{i}-{j}")).ToList(), Ct);
+        }, Ct)));
+
+        var c = first.GetDynamicCollection("c1", Definition(typeof(string)));
+        var keys = Enumerable.Range(0, 16).SelectMany(t => Enumerable.Range(0, 20).SelectMany(i => Enumerable.Range(0, 25).Select(j => (object)$"t{t}-{i}-{j}"))).ToList();
+        Assert.Equal(8000, (await c.GetAsync(keys, cancellationToken: Ct).ToListAsync(Ct)).Count);
+    }
+
+    [Fact]
     public async Task Reopened_store_sees_existing_data()
     {
         using var db = new TempDatabase();

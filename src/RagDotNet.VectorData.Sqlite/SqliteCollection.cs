@@ -28,7 +28,7 @@ internal sealed partial class SqliteCollection
         _store.CollectionExistsAsync(Name, cancellationToken);
 
     public override Task EnsureCollectionExistsAsync(CancellationToken cancellationToken = default) =>
-        RunAsync("EnsureCollectionExists", async (connection, ct) =>
+        WriteAsync("EnsureCollectionExists", async (connection, ct) =>
         {
             using var tx = connection.BeginTransaction();
             await SqliteVectorStore.EnsureRegistryAsync(connection, ct).ConfigureAwait(false);
@@ -97,7 +97,7 @@ internal sealed partial class SqliteCollection
         ArgumentNullException.ThrowIfNull(keys);
         var batches = keys.Chunk(KeyBatch).ToList();
         if (batches.Count == 0) return Task.CompletedTask;
-        return RunAsync("Delete", async (connection, ct) =>
+        return WriteAsync("Delete", async (connection, ct) =>
         {
             using var tx = connection.BeginTransaction();
             foreach (var batch in batches)
@@ -126,7 +126,7 @@ internal sealed partial class SqliteCollection
         // Convert first, so a bad record fails with ArgumentException before anything is written.
         var rows = records.Select(ToRow).ToList();
         if (rows.Count == 0) return Task.CompletedTask;
-        return RunAsync("Upsert", async (connection, ct) =>
+        return WriteAsync("Upsert", async (connection, ct) =>
         {
             using var tx = connection.BeginTransaction();
             using var command = connection.CreateCommand();
@@ -441,4 +441,7 @@ internal sealed partial class SqliteCollection
 
     private Task<T> RunAsync<T>(string operation, Func<SqliteConnection, CancellationToken, Task<T>> body, CancellationToken ct) =>
         _store.RunAsync(operation, Name, body, ct);
+
+    private Task<T> WriteAsync<T>(string operation, Func<SqliteConnection, CancellationToken, Task<T>> body, CancellationToken ct) =>
+        _store.WriteAsync(operation, Name, body, ct);
 }

@@ -47,7 +47,7 @@ var rag = new RagPipelineBuilder()
 - Use a database file. Each pooled connection to `:memory:` opens its own empty database, so an in-memory connection string does not keep data between calls.
 - sqlite-vec is included for win-x64, linux-x64 and osx-arm64. On any other platform, set `SqliteVectorStoreOptions.VecExtensionPath` to a sqlite-vec loadable extension; without it the store fails at construction with an error naming that option.
 - No settings beyond the defaults are needed. Both key types work, and so do `CosineSimilarity` and `CosineDistance`.
-- Several threads, and processes on the same machine, can use the file at once: the store turns on write-ahead logging (WAL) and writes in short transactions. Keep the file on a local disk; WAL does not work over network file systems.
+- Several threads, and processes on the same machine, can use the file at once: the store turns on write-ahead logging (WAL) and writes in short transactions. Writes from one process take turns per file, so heavy parallel ingestion waits instead of failing with `database is locked`. Writes from different processes still wait for each other through SQLite's busy timeout (`Default Timeout` in the connection string, 30 seconds by default). Keep the file on a local disk; WAL does not work over network file systems.
 - The file records the store's schema version in a `ragdotnet_schema` table. A file written by a newer RagDotNet is refused when the store opens it, with a `VectorStoreException` saying to update the packages.
 
 Known differences:

@@ -14,6 +14,7 @@ public sealed class SqliteVectorStore : VectorStore
     private readonly string _connectionString;
     private readonly string _extensionPath;
     private readonly VectorStoreMetadata _metadata;
+    private readonly SemaphoreSlim _writeTurn;
 
     /// <summary>Creates a store on the database the connection string names.</summary>
     /// <param name="connectionString">A Microsoft.Data.Sqlite connection string, for example <c>Data Source=rag.db</c>.</param>
@@ -26,6 +27,7 @@ public sealed class SqliteVectorStore : VectorStore
         _extensionPath = VecExtension.Resolve(options ?? new SqliteVectorStoreOptions());
         _metadata = new VectorStoreMetadata { VectorStoreSystemName = "sqlite", VectorStoreName = builder.DataSource };
         ProbeExtension(_extensionPath);
+        _writeTurn = WriteQueue.For(builder, IsFile(builder));
 
         if (IsFile(builder))
         {
@@ -171,7 +173,7 @@ public sealed class SqliteVectorStore : VectorStore
     public override Task EnsureCollectionDeletedAsync(string name, CancellationToken cancellationToken = default)
     {
         Schema.ValidateName(name);
-        return RunAsync("EnsureCollectionDeleted", name, async (connection, ct) =>
+        return WriteAsync("EnsureCollectionDeleted", name, async (connection, ct) =>
         {
             using var tx = connection.BeginTransaction();
             await EnsureRegistryAsync(connection, ct).ConfigureAwait(false);
@@ -191,6 +193,20 @@ public sealed class SqliteVectorStore : VectorStore
 
     internal static Task EnsureRegistryAsync(SqliteConnection connection, CancellationToken ct) =>
         SqliteCollection.ExecAsync(connection, $"CREATE TABLE IF NOT EXISTS {Schema.Registry} (name TEXT PRIMARY KEY NOT NULL, definition TEXT NOT NULL)", ct);
+
+    /// <summary>Like <see cref="RunAsync{T}"/>, after waiting for this process's write turn on the database file.</summary>
+    internal async Task<T> WriteAsync<T>(string operation, string? collection, Func<SqliteConnection, CancellationToken, Task<T>> body, CancellationToken ct)
+    {
+        await _writeTurn.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            return await RunAsync(operation, collection, body, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            _writeTurn.Release();
+        }
+    }
 
     /// <summary>Runs <paramref name="body"/> on an open connection and reports SQLite failures as <see cref="VectorStoreException"/>.</summary>
     internal async Task<T> RunAsync<T>(string operation, string? collection, Func<SqliteConnection, CancellationToken, Task<T>> body, CancellationToken ct)

@@ -22,6 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: ./.github/actions/sqlite-vec
+
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
