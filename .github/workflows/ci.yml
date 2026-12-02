@@ -386,11 +386,6 @@ jobs:
           name: packages
           path: artifacts/packages
 
-      # TEMPORARY (removed before merge): break a stored field in the source the tests build, after the build job packed the
-      # writer's packages, to show that this job fails when the current source cannot read older data.
-      - name: Break a stored field (temporary)
-        run: grep -rl '"ContentHash"' src/RagDotNet.Core | xargs sed -i 's/"ContentHash"/"ContentDigest"/g'
-
       # The same images as the store tests: pgvector, and SQL Server 2025 with Full-Text Search (the connector needs it).
       - name: Start PostgreSQL and SQL Server
         run: |
