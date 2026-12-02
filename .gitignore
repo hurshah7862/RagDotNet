@@ -8,3 +8,5 @@ TestResults/
 src/RagDotNet.VectorData.Sqlite/natives/
 artifacts/
 eng/package-smoke/packages/
+eng/compat/packages/
+eng/compat/out/

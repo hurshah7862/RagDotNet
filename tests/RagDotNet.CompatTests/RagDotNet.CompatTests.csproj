@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reads data written by eng/compat/Writer (an older RagDotNet) with the current source. eng/compat/run.ps1 runs it; without
+       RAGDOTNET_COMPAT_DIR every test skips. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="CommunityToolkit.VectorData.PgVector" />
+    <PackageReference Include="CommunityToolkit.VectorData.SqlServer" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RagDotNet.Core\RagDotNet.Core.csproj" />
+    <ProjectReference Include="..\..\src\RagDotNet.VectorData.Sqlite\RagDotNet.VectorData.Sqlite.csproj" />
+    <ProjectReference Include="..\..\src\RagDotNet.Hosting.Sqlite\RagDotNet.Hosting.Sqlite.csproj" />
+    <ProjectReference Include="..\..\src\RagDotNet.Hosting.PostgreSql\RagDotNet.Hosting.PostgreSql.csproj" />
+    <ProjectReference Include="..\..\src\RagDotNet.Hosting.SqlServer\RagDotNet.Hosting.SqlServer.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The corpus the writer wrote, its embedding generator and its content store. -->
+    <Compile Include="..\..\eng\compat\Shared\Corpus.cs" Link="Corpus.cs" />
+  </ItemGroup>
+</Project>

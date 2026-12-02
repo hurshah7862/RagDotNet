@@ -21,6 +21,7 @@
     <Project Path="src/RagDotNet.VectorData.Sqlite/RagDotNet.VectorData.Sqlite.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/RagDotNet.CompatTests/RagDotNet.CompatTests.csproj" />
     <Project Path="tests/RagDotNet.Core.Tests/RagDotNet.Core.Tests.csproj" />
     <Project Path="tests/RagDotNet.Evaluation/RagDotNet.Evaluation.csproj" />
     <Project Path="tests/RagDotNet.Evaluation.Tests/RagDotNet.Evaluation.Tests.csproj" />

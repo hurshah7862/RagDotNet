@@ -1,0 +1,3 @@
+# RagDotNet versions whose stored data the current source must read. Only grows: every released 1.x stays listed.
+# "local" is the build under test, packed by the CI run.
+local
