@@ -289,7 +289,9 @@ public sealed class StoredDataTests
             var value = actual.GetValueOrDefault(field);
             if (!expected.TryGetValue(field, out var want))
             {
-                Assert.True(value is null, $"{doc.Id}.{field}: expected no value, got {value}");
+                // Ingest stores an omitted array as empty, so a Contains filter never meets null.
+                if (field == "tags") Assert.True(value is string[] { Length: 0 }, $"{doc.Id}.{field}: expected an empty array, got {value}");
+                else Assert.True(value is null, $"{doc.Id}.{field}: expected no value, got {value}");
                 continue;
             }
 
