@@ -41,7 +41,8 @@ jobs:
           git add -A src && git -c user.name=ci -c user.email=ci@example.com commit -q -m "shipped (CI only)"
 
           echo "== 4. A new public member without an Unshipped entry fails (RS0016)"
-          perl -0pi -e 's/(    public bool CanRead\()/    \/\/\/ <summary>Probe.<\/summary>\n    public int Probe => 1;\n\n$1/' "$html/HtmlReader.cs"
+          perl -0pi -e 's/(    \/\/\/ <inheritdoc \/>\r?\n    public bool CanRead\()/    \/\/\/ <summary>Probe.<\/summary>\n    public int Probe => 1;\n\n$1/' "$html/HtmlReader.cs"
+          grep -q "public int Probe" "$html/HtmlReader.cs" || fail "the probe member was not added"
           if build; then fail "an unrecorded public member built"; fi
           grep -q "RS0016" build.log || fail "the build failed, but not with RS0016"
           echo "failed with RS0016 as expected"
