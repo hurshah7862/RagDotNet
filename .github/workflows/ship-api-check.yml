@@ -21,7 +21,7 @@ jobs:
         run: |
           set -uo pipefail
           html=src/RagDotNet.Readers.Html
-          build() { dotnet build "$html" --configuration Release -p:MinVerSkip=true > build.log 2>&1; }
+          build() { dotnet build "$html" --configuration Release > build.log 2>&1; }
           fail() { echo "::error::$1"; tail -40 build.log; exit 1; }
 
           echo "== 1. Ship: every Unshipped entry moves to Shipped"
@@ -35,7 +35,7 @@ jobs:
           grep -q "Nothing to ship" again.log || fail "a second run changed something"
           echo "== 3. The shipped baseline builds (all of src)"
           for p in src/*/*.csproj; do
-            dotnet build "$p" --configuration Release -p:MinVerSkip=true > build.log 2>&1 || fail "$p does not build after shipping"
+            dotnet build "$p" --configuration Release > build.log 2>&1 || fail "$p does not build after shipping"
           done
           # Keep the shipped state, so the checks below restore to it (not to the unshipped files).
           git add -A src && git -c user.name=ci -c user.email=ci@example.com commit -q -m "shipped (CI only)"
