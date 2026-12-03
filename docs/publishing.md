@@ -18,6 +18,14 @@ The `RagDotNet.*` package names were free on nuget.org on 2026-11-24. The first 
 
 ## Releasing
 
+First, ship the public API. Each package records its public API in two files: `PublicAPI.Shipped.txt` holds what released versions have, and `PublicAPI.Unshipped.txt` holds what was added since. The build fails if a public member is missing from both (RS0016) or if a recorded member is gone (RS0017), so a shipped member cannot be removed or changed by accident ([compatibility](compatibility.md)). Before tagging a release or a release candidate, move the new entries into `Shipped`:
+
+```
+dotnet run eng/ship-api.cs
+```
+
+It moves every package's `Unshipped` entries into `Shipped`, keeping it sorted, and empties `Unshipped`. A `*REMOVED*` line in `Unshipped` removes that entry from `Shipped`. If any entry is already shipped, or a removal names an entry that is not, it changes nothing and names the package. Merge the result to `main` through a pull request, then tag that commit:
+
 ```
 git tag v1.0.0
 git push origin v1.0.0
