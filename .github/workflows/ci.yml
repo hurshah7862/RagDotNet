@@ -360,3 +360,59 @@ jobs:
       - name: Smoke test (net8.0, net10.0)
         shell: pwsh
         run: ./eng/package-smoke/run.ps1 -Packages artifacts/packages
+
+  compat:
+    name: Stored data compatibility
+    # Writes a corpus with each version in eng/compat/versions.txt ("local" is the packages the build job packed; then every
+    # released 1.x) and reads it with the current source: SQLite, then PostgreSQL and SQL Server in containers.
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      MSSQL_SA_PASSWORD: Compat_Passw0rd!
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/sqlite-vec
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: artifacts/packages
+
+      # The same images as the store tests: pgvector, and SQL Server 2025 with Full-Text Search (the connector needs it).
+      - name: Start PostgreSQL and SQL Server
+        run: |
+          docker run -d --name compat-pg -e POSTGRES_PASSWORD=compat -p 5432:5432 pgvector/pgvector:0.8.7-pg17
+          docker build --build-arg BASE_IMAGE=mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04 -t ragdotnet-mssql-fts tests/RagDotNet.StoreTests/Infrastructure/SqlServer
+          docker run -d --name compat-mssql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD -p 1433:1433 ragdotnet-mssql-fts
+
+      - name: SQLite
+        shell: pwsh
+        run: ./eng/compat/run.ps1 -Store sqlite -Packages artifacts/packages
+
+      - name: PostgreSQL
+        shell: pwsh
+        run: |
+          for ($i = 0; $i -lt 60; $i++) {
+            docker exec compat-pg pg_isready -U postgres -h localhost *> $null
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep 2
+          }
+          ./eng/compat/run.ps1 -Store postgres -Packages artifacts/packages -Connection "Host=localhost;Port=5432;Username=postgres;Password=compat;Database=compat"
+
+      - name: SQL Server
+        shell: pwsh
+        run: |
+          for ($i = 0; $i -lt 90; $i++) {
+            docker exec compat-mssql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P $env:MSSQL_SA_PASSWORD -Q 'SELECT 1' *> $null
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep 2
+          }
+          ./eng/compat/run.ps1 -Store sqlserver -Packages artifacts/packages -Connection "Server=localhost,1433;Database=compat;User Id=sa;Password=$env:MSSQL_SA_PASSWORD;TrustServerCertificate=True"
