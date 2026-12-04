@@ -7,7 +7,7 @@
 
 RagDotNet is a .NET library for retrieval-augmented generation (RAG). It ingests documents, chunks and embeds them into a vector store, and answers questions with cited sources, built on Microsoft.Extensions.AI and Microsoft.Extensions.VectorData.
 
-> **Preview.** RagDotNet is in preview on NuGet; the badge above shows the latest version, and [releases](https://github.com/hurshah7862/RagDotNet/releases) lists what changed in each one. The public API can still change before 1.0.0, and stored data may need re-ingesting after an update. Core ingestion, hybrid retrieval and reranking, cited answers, chat and query rewriting, three chunkers, PDF, DOCX and HTML readers, OCR, and six tested vector stores work today. Feedback and issues are welcome.
+> **Release candidate.** 1.0.0-rc.1 has the public API that 1.0.0 will ship, and data it stores stays readable by every later 1.x release; [compatibility](docs/compatibility.md) states what 1.x promises. Coming from a preview, [migrating to 1.0](docs/migrating-to-1.0.md) lists the changes, and documents stored by a preview must be ingested again. `RagDotNet.Keyword.Lucene` and `RagDotNet.DataIngestion` stay previews. The badge above shows the latest version, and [releases](https://github.com/hurshah7862/RagDotNet/releases) lists what changed in each one. Feedback and issues are welcome, especially before 1.0.0.
 
 ## Why this exists
 
@@ -33,7 +33,7 @@ RagDotNet is for .NET developers who want an application to answer questions fro
 | Background ingestion queue (`RagDotNet.Hosting`) | Works ([hosting](docs/hosting.md)) |
 | Durable background ingestion, restart- and crash-safe (`RagDotNet.Hosting.Sqlite`, `RagDotNet.Hosting.PostgreSql`, `RagDotNet.Hosting.SqlServer`) | Works ([durable jobs](docs/hosting.md#durable-jobs)) |
 | Microsoft.Extensions.DataIngestion adapters (`RagDotNet.DataIngestion`, preview) | Works ([dataingestion](docs/dataingestion.md)) |
-| NuGet packages | Previews published ([releases](https://github.com/hurshah7862/RagDotNet/releases)); released from tags ([publishing](docs/publishing.md)) |
+| NuGet packages | Release candidate; API and stored data compatible across 1.x ([compatibility](docs/compatibility.md)); released from tags ([publishing](docs/publishing.md)) |
 
 ## Install
 
