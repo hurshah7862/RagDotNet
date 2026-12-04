@@ -1,1 +1,190 @@
 #nullable enable
+Microsoft.Extensions.DependencyInjection.IngestionJobStoreBuilderExtensions
+Microsoft.Extensions.DependencyInjection.IngestionQueueBuilderExtensions
+RagDotNet.Hosting.AccessScopeJsonConverter
+RagDotNet.Hosting.AccessScopeJsonConverter.AccessScopeJsonConverter() -> void
+RagDotNet.Hosting.CancelRequestResult
+RagDotNet.Hosting.CancelRequestResult.Cancelled = 1 -> RagDotNet.Hosting.CancelRequestResult
+RagDotNet.Hosting.CancelRequestResult.NotCancellable = 0 -> RagDotNet.Hosting.CancelRequestResult
+RagDotNet.Hosting.CancelRequestResult.Requested = 2 -> RagDotNet.Hosting.CancelRequestResult
+RagDotNet.Hosting.IIngestionJobQueue
+RagDotNet.Hosting.IIngestionJobQueue.CancelAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RagDotNet.Hosting.IIngestionJobQueue.EnqueueAsync(RagDotNet.Hosting.IngestionJob! job, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.IIngestionJobQueue.GetStatusAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.IngestionJobStatus?>
+RagDotNet.Hosting.IIngestionJobQueue.PauseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.IIngestionJobQueue.ResumeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.IIngestionJobStore
+RagDotNet.Hosting.IIngestionJobStore.CountRunningAsync(System.DateTimeOffset now, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+RagDotNet.Hosting.IIngestionJobStore.CountUnfinishedAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+RagDotNet.Hosting.IIngestionJobStore.DeleteFinishedBeforeAsync(System.DateTimeOffset cutoff, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+RagDotNet.Hosting.IIngestionJobStore.FindNewerSucceededAsync(string! documentKey, long sequence, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<string?>
+RagDotNet.Hosting.IIngestionJobStore.GetAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.StoredIngestionJob?>
+RagDotNet.Hosting.IIngestionJobStore.InitializeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.IIngestionJobStore.InsertAsync(RagDotNet.Hosting.StoredIngestionJob! job, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<long>
+RagDotNet.Hosting.IIngestionJobStore.ReleaseAsync(string! jobId, string! owner, System.DateTimeOffset now, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RagDotNet.Hosting.IIngestionJobStore.RenewAsync(string! jobId, string! owner, System.DateTimeOffset now, System.DateTimeOffset leaseUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.LeaseRenewal>
+RagDotNet.Hosting.IIngestionJobStore.RequestCancelAsync(string! jobId, System.DateTimeOffset now, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.CancelRequestResult>
+RagDotNet.Hosting.IIngestionJobStore.SetPausedAsync(bool paused, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.IIngestionJobStore.TryClaimAsync(string! owner, System.DateTimeOffset now, System.DateTimeOffset leaseUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.StoredIngestionJob?>
+RagDotNet.Hosting.IIngestionJobStore.UpdateAsync(string! jobId, string! owner, RagDotNet.Hosting.IngestionJobUpdate! update, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RagDotNet.Hosting.IIngestionQueue
+RagDotNet.Hosting.IIngestionQueue.CancelAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RagDotNet.Hosting.IIngestionQueue.EnqueueAsync(RagDotNet.Documents.DocumentSource! source, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<string!>
+RagDotNet.Hosting.IIngestionQueue.GetStatusAsync(string! jobId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RagDotNet.Hosting.IngestionJobStatus?>
+RagDotNet.Hosting.IIngestionQueue.PauseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.IIngestionQueue.ResumeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RagDotNet.Hosting.IngestionJob
+RagDotNet.Hosting.IngestionJob.<Clone>$() -> RagDotNet.Hosting.IngestionJob!
+RagDotNet.Hosting.IngestionJob.Deconstruct(out string! JobId, out RagDotNet.Documents.DocumentSource! Source, out RagDotNet.Access.AccessScope? Scope) -> void
+RagDotNet.Hosting.IngestionJob.Equals(RagDotNet.Hosting.IngestionJob? other) -> bool
+RagDotNet.Hosting.IngestionJob.IngestionJob(string! JobId, RagDotNet.Documents.DocumentSource! Source, RagDotNet.Access.AccessScope? Scope) -> void
+RagDotNet.Hosting.IngestionJob.JobId.get -> string!
+RagDotNet.Hosting.IngestionJob.JobId.init -> void
+RagDotNet.Hosting.IngestionJob.Scope.get -> RagDotNet.Access.AccessScope?
+RagDotNet.Hosting.IngestionJob.Scope.init -> void
+RagDotNet.Hosting.IngestionJob.Source.get -> RagDotNet.Documents.DocumentSource!
+RagDotNet.Hosting.IngestionJob.Source.init -> void
+RagDotNet.Hosting.IngestionJobRunner
+RagDotNet.Hosting.IngestionJobRunner.IngestionJobRunner(RagDotNet.Pipeline.IRagAdmin! admin, Microsoft.Extensions.Options.IOptions<RagDotNet.Hosting.IngestionQueueOptions!>! options) -> void
+RagDotNet.Hosting.IngestionJobRunner.IsTransient(System.Exception! exception) -> bool
+RagDotNet.Hosting.IngestionJobRunner.RunAsync(RagDotNet.Hosting.IngestionJob! job, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Ingestion.IngestResult!>!
+RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobState.Cancelled = 4 -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobState.Failed = 3 -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobState.Queued = 0 -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobState.Running = 1 -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobState.Succeeded = 2 -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobStatus
+RagDotNet.Hosting.IngestionJobStatus.<Clone>$() -> RagDotNet.Hosting.IngestionJobStatus!
+RagDotNet.Hosting.IngestionJobStatus.Attempts.get -> int
+RagDotNet.Hosting.IngestionJobStatus.Attempts.init -> void
+RagDotNet.Hosting.IngestionJobStatus.Deconstruct(out string! JobId, out string! DocumentId, out RagDotNet.Hosting.IngestionJobState State, out int Attempts, out RagDotNet.Ingestion.IngestResult? Result, out string? Error, out System.DateTimeOffset UpdatedAt) -> void
+RagDotNet.Hosting.IngestionJobStatus.DocumentId.get -> string!
+RagDotNet.Hosting.IngestionJobStatus.DocumentId.init -> void
+RagDotNet.Hosting.IngestionJobStatus.Equals(RagDotNet.Hosting.IngestionJobStatus? other) -> bool
+RagDotNet.Hosting.IngestionJobStatus.Error.get -> string?
+RagDotNet.Hosting.IngestionJobStatus.Error.init -> void
+RagDotNet.Hosting.IngestionJobStatus.IngestionJobStatus(string! JobId, string! DocumentId, RagDotNet.Hosting.IngestionJobState State, int Attempts, RagDotNet.Ingestion.IngestResult? Result, string? Error, System.DateTimeOffset UpdatedAt) -> void
+RagDotNet.Hosting.IngestionJobStatus.JobId.get -> string!
+RagDotNet.Hosting.IngestionJobStatus.JobId.init -> void
+RagDotNet.Hosting.IngestionJobStatus.Result.get -> RagDotNet.Ingestion.IngestResult?
+RagDotNet.Hosting.IngestionJobStatus.Result.init -> void
+RagDotNet.Hosting.IngestionJobStatus.State.get -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobStatus.State.init -> void
+RagDotNet.Hosting.IngestionJobStatus.UpdatedAt.get -> System.DateTimeOffset
+RagDotNet.Hosting.IngestionJobStatus.UpdatedAt.init -> void
+RagDotNet.Hosting.IngestionJobUpdate
+RagDotNet.Hosting.IngestionJobUpdate.<Clone>$() -> RagDotNet.Hosting.IngestionJobUpdate!
+RagDotNet.Hosting.IngestionJobUpdate.Deconstruct(out RagDotNet.Hosting.IngestionJobState State, out string? ResultJson, out string? Error, out System.DateTimeOffset UpdatedAt, out System.DateTimeOffset NotBefore) -> void
+RagDotNet.Hosting.IngestionJobUpdate.Equals(RagDotNet.Hosting.IngestionJobUpdate? other) -> bool
+RagDotNet.Hosting.IngestionJobUpdate.Error.get -> string?
+RagDotNet.Hosting.IngestionJobUpdate.Error.init -> void
+RagDotNet.Hosting.IngestionJobUpdate.IngestionJobUpdate(RagDotNet.Hosting.IngestionJobState State, string? ResultJson, string? Error, System.DateTimeOffset UpdatedAt, System.DateTimeOffset NotBefore) -> void
+RagDotNet.Hosting.IngestionJobUpdate.NotBefore.get -> System.DateTimeOffset
+RagDotNet.Hosting.IngestionJobUpdate.NotBefore.init -> void
+RagDotNet.Hosting.IngestionJobUpdate.ResultJson.get -> string?
+RagDotNet.Hosting.IngestionJobUpdate.ResultJson.init -> void
+RagDotNet.Hosting.IngestionJobUpdate.State.get -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.IngestionJobUpdate.State.init -> void
+RagDotNet.Hosting.IngestionJobUpdate.UpdatedAt.get -> System.DateTimeOffset
+RagDotNet.Hosting.IngestionJobUpdate.UpdatedAt.init -> void
+RagDotNet.Hosting.IngestionQueueOptions
+RagDotNet.Hosting.IngestionQueueOptions.Capacity.get -> int
+RagDotNet.Hosting.IngestionQueueOptions.Capacity.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.Concurrency.get -> int
+RagDotNet.Hosting.IngestionQueueOptions.Concurrency.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.IngestionQueueOptions() -> void
+RagDotNet.Hosting.IngestionQueueOptions.InstanceId.get -> string!
+RagDotNet.Hosting.IngestionQueueOptions.InstanceId.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.IsTransient.get -> System.Func<System.Exception!, bool>?
+RagDotNet.Hosting.IngestionQueueOptions.IsTransient.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.get -> System.TimeSpan
+RagDotNet.Hosting.IngestionQueueOptions.LeaseDuration.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.MaxAttempts.get -> int
+RagDotNet.Hosting.IngestionQueueOptions.MaxAttempts.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.PollInterval.get -> System.TimeSpan
+RagDotNet.Hosting.IngestionQueueOptions.PollInterval.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.RetryDelay.get -> System.TimeSpan
+RagDotNet.Hosting.IngestionQueueOptions.RetryDelay.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.StatusRetention.get -> System.TimeSpan
+RagDotNet.Hosting.IngestionQueueOptions.StatusRetention.set -> void
+RagDotNet.Hosting.IngestionQueueOptions.TempDirectory.get -> string?
+RagDotNet.Hosting.IngestionQueueOptions.TempDirectory.set -> void
+RagDotNet.Hosting.LeaseRenewal
+RagDotNet.Hosting.LeaseRenewal.CancelRequested = 1 -> RagDotNet.Hosting.LeaseRenewal
+RagDotNet.Hosting.LeaseRenewal.Held = 0 -> RagDotNet.Hosting.LeaseRenewal
+RagDotNet.Hosting.LeaseRenewal.Lost = 2 -> RagDotNet.Hosting.LeaseRenewal
+RagDotNet.Hosting.RagFilterJsonConverter
+RagDotNet.Hosting.RagFilterJsonConverter.RagFilterJsonConverter() -> void
+RagDotNet.Hosting.RagJson
+RagDotNet.Hosting.StoredIngestionJob
+RagDotNet.Hosting.StoredIngestionJob.<Clone>$() -> RagDotNet.Hosting.StoredIngestionJob!
+RagDotNet.Hosting.StoredIngestionJob.Attempts.get -> int
+RagDotNet.Hosting.StoredIngestionJob.Attempts.init -> void
+RagDotNet.Hosting.StoredIngestionJob.CancelRequested.get -> bool
+RagDotNet.Hosting.StoredIngestionJob.CancelRequested.init -> void
+RagDotNet.Hosting.StoredIngestionJob.Content.get -> byte[]?
+RagDotNet.Hosting.StoredIngestionJob.Content.init -> void
+RagDotNet.Hosting.StoredIngestionJob.ContentType.get -> string?
+RagDotNet.Hosting.StoredIngestionJob.ContentType.init -> void
+RagDotNet.Hosting.StoredIngestionJob.DocumentId.get -> string!
+RagDotNet.Hosting.StoredIngestionJob.DocumentId.init -> void
+RagDotNet.Hosting.StoredIngestionJob.DocumentKey.get -> string!
+RagDotNet.Hosting.StoredIngestionJob.DocumentKey.init -> void
+RagDotNet.Hosting.StoredIngestionJob.Equals(RagDotNet.Hosting.StoredIngestionJob? other) -> bool
+RagDotNet.Hosting.StoredIngestionJob.Error.get -> string?
+RagDotNet.Hosting.StoredIngestionJob.Error.init -> void
+RagDotNet.Hosting.StoredIngestionJob.FileName.get -> string!
+RagDotNet.Hosting.StoredIngestionJob.FileName.init -> void
+RagDotNet.Hosting.StoredIngestionJob.FilePath.get -> string?
+RagDotNet.Hosting.StoredIngestionJob.FilePath.init -> void
+RagDotNet.Hosting.StoredIngestionJob.JobId.get -> string!
+RagDotNet.Hosting.StoredIngestionJob.JobId.init -> void
+RagDotNet.Hosting.StoredIngestionJob.LeaseExpiresAt.get -> System.DateTimeOffset?
+RagDotNet.Hosting.StoredIngestionJob.LeaseExpiresAt.init -> void
+RagDotNet.Hosting.StoredIngestionJob.LeaseOwner.get -> string?
+RagDotNet.Hosting.StoredIngestionJob.LeaseOwner.init -> void
+RagDotNet.Hosting.StoredIngestionJob.MetadataJson.get -> string!
+RagDotNet.Hosting.StoredIngestionJob.MetadataJson.init -> void
+RagDotNet.Hosting.StoredIngestionJob.NotBefore.get -> System.DateTimeOffset
+RagDotNet.Hosting.StoredIngestionJob.NotBefore.init -> void
+RagDotNet.Hosting.StoredIngestionJob.ResultJson.get -> string?
+RagDotNet.Hosting.StoredIngestionJob.ResultJson.init -> void
+RagDotNet.Hosting.StoredIngestionJob.ScopeJson.get -> string?
+RagDotNet.Hosting.StoredIngestionJob.ScopeJson.init -> void
+RagDotNet.Hosting.StoredIngestionJob.Sequence.get -> long
+RagDotNet.Hosting.StoredIngestionJob.Sequence.init -> void
+RagDotNet.Hosting.StoredIngestionJob.State.get -> RagDotNet.Hosting.IngestionJobState
+RagDotNet.Hosting.StoredIngestionJob.State.init -> void
+RagDotNet.Hosting.StoredIngestionJob.StoredIngestionJob() -> void
+RagDotNet.Hosting.StoredIngestionJob.Title.get -> string?
+RagDotNet.Hosting.StoredIngestionJob.Title.init -> void
+RagDotNet.Hosting.StoredIngestionJob.UpdatedAt.get -> System.DateTimeOffset
+RagDotNet.Hosting.StoredIngestionJob.UpdatedAt.init -> void
+override RagDotNet.Hosting.AccessScopeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> RagDotNet.Access.AccessScope!
+override RagDotNet.Hosting.AccessScopeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, RagDotNet.Access.AccessScope! value, System.Text.Json.JsonSerializerOptions! options) -> void
+override RagDotNet.Hosting.IngestionJob.Equals(object? obj) -> bool
+override RagDotNet.Hosting.IngestionJob.GetHashCode() -> int
+override RagDotNet.Hosting.IngestionJob.ToString() -> string!
+override RagDotNet.Hosting.IngestionJobStatus.Equals(object? obj) -> bool
+override RagDotNet.Hosting.IngestionJobStatus.GetHashCode() -> int
+override RagDotNet.Hosting.IngestionJobStatus.ToString() -> string!
+override RagDotNet.Hosting.IngestionJobUpdate.Equals(object? obj) -> bool
+override RagDotNet.Hosting.IngestionJobUpdate.GetHashCode() -> int
+override RagDotNet.Hosting.IngestionJobUpdate.ToString() -> string!
+override RagDotNet.Hosting.RagFilterJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> RagDotNet.Filtering.RagFilter!
+override RagDotNet.Hosting.RagFilterJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, RagDotNet.Filtering.RagFilter! value, System.Text.Json.JsonSerializerOptions! options) -> void
+override RagDotNet.Hosting.StoredIngestionJob.Equals(object? obj) -> bool
+override RagDotNet.Hosting.StoredIngestionJob.GetHashCode() -> int
+override RagDotNet.Hosting.StoredIngestionJob.ToString() -> string!
+static Microsoft.Extensions.DependencyInjection.IngestionJobStoreBuilderExtensions.UseIngestionJobStore(this RagDotNet.Configuration.IRagBuilder! builder, System.Func<System.IServiceProvider!, RagDotNet.Hosting.IIngestionJobStore!>! factory) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.IngestionQueueBuilderExtensions.AddIngestionQueue(this RagDotNet.Configuration.IRagBuilder! builder, System.Action<RagDotNet.Hosting.IngestionQueueOptions!>? configure = null) -> RagDotNet.Configuration.IRagBuilder!
+static RagDotNet.Hosting.IngestionJob.operator !=(RagDotNet.Hosting.IngestionJob? left, RagDotNet.Hosting.IngestionJob? right) -> bool
+static RagDotNet.Hosting.IngestionJob.operator ==(RagDotNet.Hosting.IngestionJob? left, RagDotNet.Hosting.IngestionJob? right) -> bool
+static RagDotNet.Hosting.IngestionJobStatus.operator !=(RagDotNet.Hosting.IngestionJobStatus? left, RagDotNet.Hosting.IngestionJobStatus? right) -> bool
+static RagDotNet.Hosting.IngestionJobStatus.operator ==(RagDotNet.Hosting.IngestionJobStatus? left, RagDotNet.Hosting.IngestionJobStatus? right) -> bool
+static RagDotNet.Hosting.IngestionJobUpdate.operator !=(RagDotNet.Hosting.IngestionJobUpdate? left, RagDotNet.Hosting.IngestionJobUpdate? right) -> bool
+static RagDotNet.Hosting.IngestionJobUpdate.operator ==(RagDotNet.Hosting.IngestionJobUpdate? left, RagDotNet.Hosting.IngestionJobUpdate? right) -> bool
+static RagDotNet.Hosting.RagJson.Options.get -> System.Text.Json.JsonSerializerOptions!
+static RagDotNet.Hosting.StoredIngestionJob.operator !=(RagDotNet.Hosting.StoredIngestionJob? left, RagDotNet.Hosting.StoredIngestionJob? right) -> bool
+static RagDotNet.Hosting.StoredIngestionJob.operator ==(RagDotNet.Hosting.StoredIngestionJob? left, RagDotNet.Hosting.StoredIngestionJob? right) -> bool
