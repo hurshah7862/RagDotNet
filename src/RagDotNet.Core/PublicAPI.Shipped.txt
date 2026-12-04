@@ -1,1 +1,981 @@
 #nullable enable
+Microsoft.Extensions.DependencyInjection.RagHybridBuilderExtensions
+Microsoft.Extensions.DependencyInjection.RagOcrBuilderExtensions
+Microsoft.Extensions.DependencyInjection.RagServiceCollectionExtensions
+RagDotNet.Access.AccessScope
+RagDotNet.Access.AccessScope.<Clone>$() -> RagDotNet.Access.AccessScope!
+RagDotNet.Access.AccessScope.AccessScope(System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Partition, RagDotNet.Filtering.RagFilter? Filter = null, RagDotNet.Access.RagPermissions Permissions = RagDotNet.Access.RagPermissions.All) -> void
+RagDotNet.Access.AccessScope.Deconstruct(out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Partition, out RagDotNet.Filtering.RagFilter? Filter, out RagDotNet.Access.RagPermissions Permissions) -> void
+RagDotNet.Access.AccessScope.Equals(RagDotNet.Access.AccessScope? other) -> bool
+RagDotNet.Access.AccessScope.Filter.get -> RagDotNet.Filtering.RagFilter?
+RagDotNet.Access.AccessScope.Filter.init -> void
+RagDotNet.Access.AccessScope.Partition.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RagDotNet.Access.AccessScope.Partition.init -> void
+RagDotNet.Access.AccessScope.Permissions.get -> RagDotNet.Access.RagPermissions
+RagDotNet.Access.AccessScope.Permissions.init -> void
+RagDotNet.Access.IAccessScope
+RagDotNet.Access.IAccessScope.GetScopeAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RagDotNet.Access.AccessScope?>
+RagDotNet.Access.RagAccessDeniedException
+RagDotNet.Access.RagAccessDeniedException.MissingPermission.get -> RagDotNet.Access.RagPermissions?
+RagDotNet.Access.RagAccessDeniedException.Operation.get -> string!
+RagDotNet.Access.RagAccessDeniedException.RagAccessDeniedException() -> void
+RagDotNet.Access.RagAccessDeniedException.RagAccessDeniedException(string! message) -> void
+RagDotNet.Access.RagAccessDeniedException.RagAccessDeniedException(string! message, System.Exception! innerException) -> void
+RagDotNet.Access.RagAccessDeniedException.RagAccessDeniedException(string! operation, RagDotNet.Access.RagPermissions? missingPermission, string! message) -> void
+RagDotNet.Access.RagPermissions
+RagDotNet.Access.RagPermissions.All = RagDotNet.Access.RagPermissions.Read | RagDotNet.Access.RagPermissions.Write | RagDotNet.Access.RagPermissions.Delete -> RagDotNet.Access.RagPermissions
+RagDotNet.Access.RagPermissions.Delete = 4 -> RagDotNet.Access.RagPermissions
+RagDotNet.Access.RagPermissions.None = 0 -> RagDotNet.Access.RagPermissions
+RagDotNet.Access.RagPermissions.Read = 1 -> RagDotNet.Access.RagPermissions
+RagDotNet.Access.RagPermissions.Write = 2 -> RagDotNet.Access.RagPermissions
+RagDotNet.Chunking.Chunk
+RagDotNet.Chunking.Chunk.<Clone>$() -> RagDotNet.Chunking.Chunk!
+RagDotNet.Chunking.Chunk.Chunk(int Index, string! Text, System.Collections.Generic.IReadOnlyList<string!>! HeadingPath, int? PageStart, int? PageEnd, int TokenCount) -> void
+RagDotNet.Chunking.Chunk.Deconstruct(out int Index, out string! Text, out System.Collections.Generic.IReadOnlyList<string!>! HeadingPath, out int? PageStart, out int? PageEnd, out int TokenCount) -> void
+RagDotNet.Chunking.Chunk.Equals(RagDotNet.Chunking.Chunk? other) -> bool
+RagDotNet.Chunking.Chunk.HeadingPath.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RagDotNet.Chunking.Chunk.HeadingPath.init -> void
+RagDotNet.Chunking.Chunk.Index.get -> int
+RagDotNet.Chunking.Chunk.Index.init -> void
+RagDotNet.Chunking.Chunk.PageEnd.get -> int?
+RagDotNet.Chunking.Chunk.PageEnd.init -> void
+RagDotNet.Chunking.Chunk.PageStart.get -> int?
+RagDotNet.Chunking.Chunk.PageStart.init -> void
+RagDotNet.Chunking.Chunk.Text.get -> string!
+RagDotNet.Chunking.Chunk.Text.init -> void
+RagDotNet.Chunking.Chunk.TokenCount.get -> int
+RagDotNet.Chunking.Chunk.TokenCount.init -> void
+RagDotNet.Chunking.Chunkers
+RagDotNet.Chunking.ChunkingOptions
+RagDotNet.Chunking.ChunkingOptions.<Clone>$() -> RagDotNet.Chunking.ChunkingOptions!
+RagDotNet.Chunking.ChunkingOptions.BreakpointPercentile.get -> double
+RagDotNet.Chunking.ChunkingOptions.BreakpointPercentile.init -> void
+RagDotNet.Chunking.ChunkingOptions.Chunker.get -> string!
+RagDotNet.Chunking.ChunkingOptions.Chunker.init -> void
+RagDotNet.Chunking.ChunkingOptions.ChunkingOptions() -> void
+RagDotNet.Chunking.ChunkingOptions.Equals(RagDotNet.Chunking.ChunkingOptions? other) -> bool
+RagDotNet.Chunking.ChunkingOptions.MaxTokens.get -> int
+RagDotNet.Chunking.ChunkingOptions.MaxTokens.init -> void
+RagDotNet.Chunking.ChunkingOptions.OverlapRatio.get -> double
+RagDotNet.Chunking.ChunkingOptions.OverlapRatio.init -> void
+RagDotNet.Chunking.FixedSizeChunker
+RagDotNet.Chunking.FixedSizeChunker.ChunkAsync(RagDotNet.Documents.ParsedDocument! document, RagDotNet.Chunking.ChunkingOptions! options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Chunking.Chunk!>!>!
+RagDotNet.Chunking.FixedSizeChunker.FixedSizeChunker(Microsoft.ML.Tokenizers.Tokenizer! tokenizer) -> void
+RagDotNet.Chunking.FixedSizeChunker.Name.get -> string!
+RagDotNet.Chunking.FixedSizeChunker.Version.get -> string!
+RagDotNet.Chunking.IChunker
+RagDotNet.Chunking.IChunker.ChunkAsync(RagDotNet.Documents.ParsedDocument! document, RagDotNet.Chunking.ChunkingOptions! options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Chunking.Chunk!>!>!
+RagDotNet.Chunking.IChunker.Name.get -> string!
+RagDotNet.Chunking.IChunker.Version.get -> string!
+RagDotNet.Chunking.SemanticChunker
+RagDotNet.Chunking.SemanticChunker.ChunkAsync(RagDotNet.Documents.ParsedDocument! document, RagDotNet.Chunking.ChunkingOptions! options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Chunking.Chunk!>!>!
+RagDotNet.Chunking.SemanticChunker.Name.get -> string!
+RagDotNet.Chunking.SemanticChunker.SemanticChunker(Microsoft.ML.Tokenizers.Tokenizer! tokenizer, Microsoft.Extensions.AI.IEmbeddingGenerator<string!, Microsoft.Extensions.AI.Embedding<float>!>! embedder, int batchSize = 32, int dimensions = 0) -> void
+RagDotNet.Chunking.SemanticChunker.Version.get -> string!
+RagDotNet.Chunking.StructureAwareChunker
+RagDotNet.Chunking.StructureAwareChunker.ChunkAsync(RagDotNet.Documents.ParsedDocument! document, RagDotNet.Chunking.ChunkingOptions! options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Chunking.Chunk!>!>!
+RagDotNet.Chunking.StructureAwareChunker.Name.get -> string!
+RagDotNet.Chunking.StructureAwareChunker.StructureAwareChunker(Microsoft.ML.Tokenizers.Tokenizer! tokenizer) -> void
+RagDotNet.Chunking.StructureAwareChunker.Version.get -> string!
+RagDotNet.Configuration.IRagBuilder
+RagDotNet.Configuration.IRagBuilder.AddAccessScope<TScope>() -> RagDotNet.Configuration.IRagBuilder!
+RagDotNet.Configuration.IRagBuilder.AddChunker<TChunker>() -> RagDotNet.Configuration.IRagBuilder!
+RagDotNet.Configuration.IRagBuilder.AddReader<TReader>() -> RagDotNet.Configuration.IRagBuilder!
+RagDotNet.Configuration.IRagBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RagDotNet.Configuration.IRagBuilder.UseExternalContent<TStore>() -> RagDotNet.Configuration.IRagBuilder!
+RagDotNet.Configuration.LlmRerankerBuilderExtensions
+RagDotNet.Configuration.RagOptions
+RagDotNet.Configuration.RagOptions.Chunking.get -> RagDotNet.Chunking.ChunkingOptions!
+RagDotNet.Configuration.RagOptions.Chunking.set -> void
+RagDotNet.Configuration.RagOptions.ChunkingByContentType.get -> System.Collections.Generic.IDictionary<string!, RagDotNet.Chunking.ChunkingOptions!>!
+RagDotNet.Configuration.RagOptions.ChunkingByContentType.set -> void
+RagDotNet.Configuration.RagOptions.CollectionName.get -> string!
+RagDotNet.Configuration.RagOptions.CollectionName.set -> void
+RagDotNet.Configuration.RagOptions.ContentStorage.get -> RagDotNet.Content.ContentStorageMode
+RagDotNet.Configuration.RagOptions.ContentStorage.set -> void
+RagDotNet.Configuration.RagOptions.DistanceFunction.get -> string!
+RagDotNet.Configuration.RagOptions.DistanceFunction.set -> void
+RagDotNet.Configuration.RagOptions.EmbeddingBatchSize.get -> int
+RagDotNet.Configuration.RagOptions.EmbeddingBatchSize.set -> void
+RagDotNet.Configuration.RagOptions.EmbeddingDimensions.get -> int
+RagDotNet.Configuration.RagOptions.EmbeddingDimensions.set -> void
+RagDotNet.Configuration.RagOptions.EmbeddingModelId.get -> string?
+RagDotNet.Configuration.RagOptions.EmbeddingModelId.set -> void
+RagDotNet.Configuration.RagOptions.EnableSensitiveData.get -> bool
+RagDotNet.Configuration.RagOptions.EnableSensitiveData.set -> void
+RagDotNet.Configuration.RagOptions.Hybrid.get -> RagDotNet.Retrieval.HybridMode
+RagDotNet.Configuration.RagOptions.Hybrid.set -> void
+RagDotNet.Configuration.RagOptions.HybridCandidates.get -> int
+RagDotNet.Configuration.RagOptions.HybridCandidates.set -> void
+RagDotNet.Configuration.RagOptions.IngestParallelism.get -> int
+RagDotNet.Configuration.RagOptions.IngestParallelism.set -> void
+RagDotNet.Configuration.RagOptions.KeyType.get -> RagDotNet.Storage.RagKeyType
+RagDotNet.Configuration.RagOptions.KeyType.set -> void
+RagDotNet.Configuration.RagOptions.MaxContextTokens.get -> int
+RagDotNet.Configuration.RagOptions.MaxContextTokens.set -> void
+RagDotNet.Configuration.RagOptions.MaxHistoryMessages.get -> int
+RagDotNet.Configuration.RagOptions.MaxHistoryMessages.set -> void
+RagDotNet.Configuration.RagOptions.Metadata.get -> RagDotNet.Filtering.MetadataSchema!
+RagDotNet.Configuration.RagOptions.Metadata.set -> void
+RagDotNet.Configuration.RagOptions.ModelCheckInterval.get -> System.TimeSpan
+RagDotNet.Configuration.RagOptions.ModelCheckInterval.set -> void
+RagDotNet.Configuration.RagOptions.Ocr.get -> RagDotNet.Ocr.OcrOptions!
+RagDotNet.Configuration.RagOptions.Ocr.set -> void
+RagDotNet.Configuration.RagOptions.PartitionKeys.get -> System.Collections.Generic.IList<string!>!
+RagDotNet.Configuration.RagOptions.PartitionKeys.set -> void
+RagDotNet.Configuration.RagOptions.Prompt.get -> RagDotNet.Generation.IRagPromptBuilder?
+RagDotNet.Configuration.RagOptions.Prompt.set -> void
+RagDotNet.Configuration.RagOptions.QueryTransformers.get -> System.Collections.Generic.IList<RagDotNet.Retrieval.IQueryTransformer!>!
+RagDotNet.Configuration.RagOptions.QueryTransformers.set -> void
+RagDotNet.Configuration.RagOptions.RagOptions() -> void
+RagDotNet.Configuration.RagOptions.RerankCandidates.get -> int
+RagDotNet.Configuration.RagOptions.RerankCandidates.set -> void
+RagDotNet.Configuration.RagOptions.Tokenizer.get -> Microsoft.ML.Tokenizers.Tokenizer?
+RagDotNet.Configuration.RagOptions.Tokenizer.set -> void
+RagDotNet.Configuration.RagPipelineBuilder
+RagDotNet.Configuration.RagPipelineBuilder.AddChunker(RagDotNet.Chunking.IChunker! chunker) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.AddPageRenderer(RagDotNet.Ocr.IPageRenderer! renderer) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.AddReader(RagDotNet.Documents.IDocumentReader! reader) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.Build() -> RagDotNet.Pipeline.IRagPipeline!
+RagDotNet.Configuration.RagPipelineBuilder.BuildAdmin() -> RagDotNet.Pipeline.IRagAdmin!
+RagDotNet.Configuration.RagPipelineBuilder.Configure(System.Action<RagDotNet.Configuration.RagOptions!>! configure) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.RagPipelineBuilder() -> void
+RagDotNet.Configuration.RagPipelineBuilder.UseAccessScope(RagDotNet.Access.IAccessScope! scope) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseChatClient(Microsoft.Extensions.AI.IChatClient! client) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseContentStore(RagDotNet.Content.IChunkContentStore! store) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseDocumentOcrProvider(RagDotNet.Ocr.IDocumentOcrProvider! provider) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseEmbeddingGenerator(Microsoft.Extensions.AI.IEmbeddingGenerator<string!, Microsoft.Extensions.AI.Embedding<float>!>! generator) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseKeywordIndex(RagDotNet.Keyword.IKeywordIndex! index) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseLoggerFactory(Microsoft.Extensions.Logging.ILoggerFactory! loggerFactory) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseOcrProvider(RagDotNet.Ocr.IOcrProvider! provider) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseReranker(RagDotNet.Retrieval.IReranker! reranker) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Configuration.RagPipelineBuilder.UseVectorStore(Microsoft.Extensions.VectorData.VectorStore! store, string! collectionName, int dimensions) -> RagDotNet.Configuration.RagPipelineBuilder!
+RagDotNet.Content.ChunkContent
+RagDotNet.Content.ChunkContent.<Clone>$() -> RagDotNet.Content.ChunkContent!
+RagDotNet.Content.ChunkContent.ChunkContent(string! ChunkKey, string! DocumentId, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Partition, int ChunkIndex, string! Text, int? PageStart, int? PageEnd, System.Collections.Generic.IReadOnlyList<string!>! HeadingPath) -> void
+RagDotNet.Content.ChunkContent.ChunkIndex.get -> int
+RagDotNet.Content.ChunkContent.ChunkIndex.init -> void
+RagDotNet.Content.ChunkContent.ChunkKey.get -> string!
+RagDotNet.Content.ChunkContent.ChunkKey.init -> void
+RagDotNet.Content.ChunkContent.Deconstruct(out string! ChunkKey, out string! DocumentId, out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Partition, out int ChunkIndex, out string! Text, out int? PageStart, out int? PageEnd, out System.Collections.Generic.IReadOnlyList<string!>! HeadingPath) -> void
+RagDotNet.Content.ChunkContent.DocumentId.get -> string!
+RagDotNet.Content.ChunkContent.DocumentId.init -> void
+RagDotNet.Content.ChunkContent.Equals(RagDotNet.Content.ChunkContent? other) -> bool
+RagDotNet.Content.ChunkContent.HeadingPath.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RagDotNet.Content.ChunkContent.HeadingPath.init -> void
+RagDotNet.Content.ChunkContent.PageEnd.get -> int?
+RagDotNet.Content.ChunkContent.PageEnd.init -> void
+RagDotNet.Content.ChunkContent.PageStart.get -> int?
+RagDotNet.Content.ChunkContent.PageStart.init -> void
+RagDotNet.Content.ChunkContent.Partition.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RagDotNet.Content.ChunkContent.Partition.init -> void
+RagDotNet.Content.ChunkContent.Text.get -> string!
+RagDotNet.Content.ChunkContent.Text.init -> void
+RagDotNet.Content.ContentStorageMode
+RagDotNet.Content.ContentStorageMode.External = 1 -> RagDotNet.Content.ContentStorageMode
+RagDotNet.Content.ContentStorageMode.VectorStore = 0 -> RagDotNet.Content.ContentStorageMode
+RagDotNet.Content.IChunkContentStore
+RagDotNet.Content.IChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Content.IChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+RagDotNet.Content.IChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Content.InMemoryChunkContentStore
+RagDotNet.Content.InMemoryChunkContentStore.Count.get -> int
+RagDotNet.Content.InMemoryChunkContentStore.DeleteAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Content.InMemoryChunkContentStore.GetAsync(System.Collections.Generic.IReadOnlyList<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+RagDotNet.Content.InMemoryChunkContentStore.InMemoryChunkContentStore() -> void
+RagDotNet.Content.InMemoryChunkContentStore.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Content.ChunkContent!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Diagnostics.RagTelemetry
+RagDotNet.Documents.BlockKind
+RagDotNet.Documents.BlockKind.Code = 4 -> RagDotNet.Documents.BlockKind
+RagDotNet.Documents.BlockKind.Heading = 0 -> RagDotNet.Documents.BlockKind
+RagDotNet.Documents.BlockKind.List = 2 -> RagDotNet.Documents.BlockKind
+RagDotNet.Documents.BlockKind.Paragraph = 1 -> RagDotNet.Documents.BlockKind
+RagDotNet.Documents.BlockKind.Table = 3 -> RagDotNet.Documents.BlockKind
+RagDotNet.Documents.DocumentBlock
+RagDotNet.Documents.DocumentBlock.<Clone>$() -> RagDotNet.Documents.DocumentBlock!
+RagDotNet.Documents.DocumentBlock.Deconstruct(out RagDotNet.Documents.BlockKind Kind, out string! Text, out System.Collections.Generic.IReadOnlyList<string!>! HeadingPath, out int? PageNumber) -> void
+RagDotNet.Documents.DocumentBlock.DocumentBlock(RagDotNet.Documents.BlockKind Kind, string! Text, System.Collections.Generic.IReadOnlyList<string!>! HeadingPath, int? PageNumber = null) -> void
+RagDotNet.Documents.DocumentBlock.Equals(RagDotNet.Documents.DocumentBlock? other) -> bool
+RagDotNet.Documents.DocumentBlock.HeadingPath.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RagDotNet.Documents.DocumentBlock.HeadingPath.init -> void
+RagDotNet.Documents.DocumentBlock.Kind.get -> RagDotNet.Documents.BlockKind
+RagDotNet.Documents.DocumentBlock.Kind.init -> void
+RagDotNet.Documents.DocumentBlock.PageNumber.get -> int?
+RagDotNet.Documents.DocumentBlock.PageNumber.init -> void
+RagDotNet.Documents.DocumentBlock.Text.get -> string!
+RagDotNet.Documents.DocumentBlock.Text.init -> void
+RagDotNet.Documents.DocumentReadContext
+RagDotNet.Documents.DocumentReadContext.<Clone>$() -> RagDotNet.Documents.DocumentReadContext!
+RagDotNet.Documents.DocumentReadContext.ContentType.get -> string?
+RagDotNet.Documents.DocumentReadContext.ContentType.init -> void
+RagDotNet.Documents.DocumentReadContext.Deconstruct(out string! FileName, out string? ContentType) -> void
+RagDotNet.Documents.DocumentReadContext.DocumentReadContext(string! FileName, string? ContentType) -> void
+RagDotNet.Documents.DocumentReadContext.Equals(RagDotNet.Documents.DocumentReadContext? other) -> bool
+RagDotNet.Documents.DocumentReadContext.ExtractImages.get -> bool
+RagDotNet.Documents.DocumentReadContext.ExtractImages.init -> void
+RagDotNet.Documents.DocumentReadContext.FileName.get -> string!
+RagDotNet.Documents.DocumentReadContext.FileName.init -> void
+RagDotNet.Documents.DocumentReadException
+RagDotNet.Documents.DocumentReadException.DocumentReadException(string! fileName, string! reason, System.Exception? inner = null) -> void
+RagDotNet.Documents.DocumentReadException.FileName.get -> string!
+RagDotNet.Documents.DocumentReadException.Reason.get -> string!
+RagDotNet.Documents.DocumentSource
+RagDotNet.Documents.DocumentSource.ContentType.get -> string?
+RagDotNet.Documents.DocumentSource.DocumentId.get -> string!
+RagDotNet.Documents.DocumentSource.DocumentSource(string! documentId, System.IO.Stream! stream, string! fileName, string? contentType = null) -> void
+RagDotNet.Documents.DocumentSource.FileName.get -> string!
+RagDotNet.Documents.DocumentSource.FilePath.get -> string?
+RagDotNet.Documents.DocumentSource.Metadata.get -> System.Collections.Generic.IDictionary<string!, object?>!
+RagDotNet.Documents.DocumentSource.Metadata.init -> void
+RagDotNet.Documents.DocumentSource.Stream.get -> System.IO.Stream?
+RagDotNet.Documents.DocumentSource.Title.get -> string?
+RagDotNet.Documents.DocumentSource.Title.init -> void
+RagDotNet.Documents.IDocumentReader
+RagDotNet.Documents.IDocumentReader.CanRead(string? contentType, string! fileName) -> bool
+RagDotNet.Documents.IDocumentReader.ReadAsync(System.IO.Stream! stream, RagDotNet.Documents.DocumentReadContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Documents.ParsedDocument!>!
+RagDotNet.Documents.IngestWarning
+RagDotNet.Documents.IngestWarning.<Clone>$() -> RagDotNet.Documents.IngestWarning!
+RagDotNet.Documents.IngestWarning.Code.get -> string!
+RagDotNet.Documents.IngestWarning.Code.init -> void
+RagDotNet.Documents.IngestWarning.Deconstruct(out string! Code, out string! Message, out int? PageNumber) -> void
+RagDotNet.Documents.IngestWarning.Equals(RagDotNet.Documents.IngestWarning? other) -> bool
+RagDotNet.Documents.IngestWarning.IngestWarning(string! Code, string! Message, int? PageNumber = null) -> void
+RagDotNet.Documents.IngestWarning.Message.get -> string!
+RagDotNet.Documents.IngestWarning.Message.init -> void
+RagDotNet.Documents.IngestWarning.PageNumber.get -> int?
+RagDotNet.Documents.IngestWarning.PageNumber.init -> void
+RagDotNet.Documents.IngestWarningCodes
+RagDotNet.Documents.OcrCandidate
+RagDotNet.Documents.OcrCandidate.<Clone>$() -> RagDotNet.Documents.OcrCandidate!
+RagDotNet.Documents.OcrCandidate.Deconstruct(out RagDotNet.Documents.OcrCandidateKind Kind, out int InsertAt, out int? PageNumber, out RagDotNet.Ocr.ImageInput? Image) -> void
+RagDotNet.Documents.OcrCandidate.Equals(RagDotNet.Documents.OcrCandidate? other) -> bool
+RagDotNet.Documents.OcrCandidate.HasTextLayer.get -> bool
+RagDotNet.Documents.OcrCandidate.HasTextLayer.init -> void
+RagDotNet.Documents.OcrCandidate.Image.get -> RagDotNet.Ocr.ImageInput?
+RagDotNet.Documents.OcrCandidate.Image.init -> void
+RagDotNet.Documents.OcrCandidate.InsertAt.get -> int
+RagDotNet.Documents.OcrCandidate.InsertAt.init -> void
+RagDotNet.Documents.OcrCandidate.IsPageBackground.get -> bool
+RagDotNet.Documents.OcrCandidate.IsPageBackground.init -> void
+RagDotNet.Documents.OcrCandidate.Kind.get -> RagDotNet.Documents.OcrCandidateKind
+RagDotNet.Documents.OcrCandidate.Kind.init -> void
+RagDotNet.Documents.OcrCandidate.OcrCandidate(RagDotNet.Documents.OcrCandidateKind Kind, int InsertAt, int? PageNumber, RagDotNet.Ocr.ImageInput? Image = null) -> void
+RagDotNet.Documents.OcrCandidate.PageNumber.get -> int?
+RagDotNet.Documents.OcrCandidate.PageNumber.init -> void
+RagDotNet.Documents.OcrCandidateKind
+RagDotNet.Documents.OcrCandidateKind.Image = 1 -> RagDotNet.Documents.OcrCandidateKind
+RagDotNet.Documents.OcrCandidateKind.ScannedPage = 0 -> RagDotNet.Documents.OcrCandidateKind
+RagDotNet.Documents.ParsedDocument
+RagDotNet.Documents.ParsedDocument.<Clone>$() -> RagDotNet.Documents.ParsedDocument!
+RagDotNet.Documents.ParsedDocument.Blocks.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.DocumentBlock!>!
+RagDotNet.Documents.ParsedDocument.Blocks.init -> void
+RagDotNet.Documents.ParsedDocument.Deconstruct(out System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.DocumentBlock!>! Blocks, out string? Title) -> void
+RagDotNet.Documents.ParsedDocument.Equals(RagDotNet.Documents.ParsedDocument? other) -> bool
+RagDotNet.Documents.ParsedDocument.OcrCandidates.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.OcrCandidate!>!
+RagDotNet.Documents.ParsedDocument.OcrCandidates.init -> void
+RagDotNet.Documents.ParsedDocument.ParsedDocument(System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.DocumentBlock!>! Blocks, string? Title = null) -> void
+RagDotNet.Documents.ParsedDocument.Title.get -> string?
+RagDotNet.Documents.ParsedDocument.Title.init -> void
+RagDotNet.Documents.ParsedDocument.Warnings.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.IngestWarning!>!
+RagDotNet.Documents.ParsedDocument.Warnings.init -> void
+RagDotNet.Documents.UnsupportedDocumentException
+RagDotNet.Documents.UnsupportedDocumentException.ContentType.get -> string?
+RagDotNet.Documents.UnsupportedDocumentException.FileName.get -> string!
+RagDotNet.Documents.UnsupportedDocumentException.UnsupportedDocumentException(string! fileName, string? contentType) -> void
+RagDotNet.Embedding.EmbeddingModelMismatchException
+RagDotNet.Embedding.EmbeddingModelMismatchException.ConfiguredModelId.get -> string!
+RagDotNet.Embedding.EmbeddingModelMismatchException.EmbeddingModelMismatchException(string! storedModelId, string! configuredModelId) -> void
+RagDotNet.Embedding.EmbeddingModelMismatchException.StoredModelId.get -> string!
+RagDotNet.Filtering.MetadataSchema
+RagDotNet.Filtering.MetadataSchema.Add<T>(string! name) -> RagDotNet.Filtering.MetadataSchema!
+RagDotNet.Filtering.MetadataSchema.Fields.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Type!>!
+RagDotNet.Filtering.MetadataSchema.MetadataSchema() -> void
+RagDotNet.Filtering.RagFilter
+RagDotNet.Filtering.RagFilter.AndFilter
+RagDotNet.Filtering.RagFilter.AndFilter.AndFilter(System.Collections.Generic.IReadOnlyList<RagDotNet.Filtering.RagFilter!>! Filters) -> void
+RagDotNet.Filtering.RagFilter.AndFilter.Deconstruct(out System.Collections.Generic.IReadOnlyList<RagDotNet.Filtering.RagFilter!>! Filters) -> void
+RagDotNet.Filtering.RagFilter.AndFilter.Equals(RagDotNet.Filtering.RagFilter.AndFilter? other) -> bool
+RagDotNet.Filtering.RagFilter.AndFilter.Filters.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Filtering.RagFilter!>!
+RagDotNet.Filtering.RagFilter.AndFilter.Filters.init -> void
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter.ContainsAnyFilter(string! Field, System.Collections.Generic.IReadOnlyList<string!>! Values) -> void
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Deconstruct(out string! Field, out System.Collections.Generic.IReadOnlyList<string!>! Values) -> void
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Equals(RagDotNet.Filtering.RagFilter.ContainsAnyFilter? other) -> bool
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Field.get -> string!
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Field.init -> void
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Values.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Values.init -> void
+RagDotNet.Filtering.RagFilter.ContainsFilter
+RagDotNet.Filtering.RagFilter.ContainsFilter.ContainsFilter(string! Field, string! Value) -> void
+RagDotNet.Filtering.RagFilter.ContainsFilter.Deconstruct(out string! Field, out string! Value) -> void
+RagDotNet.Filtering.RagFilter.ContainsFilter.Equals(RagDotNet.Filtering.RagFilter.ContainsFilter? other) -> bool
+RagDotNet.Filtering.RagFilter.ContainsFilter.Field.get -> string!
+RagDotNet.Filtering.RagFilter.ContainsFilter.Field.init -> void
+RagDotNet.Filtering.RagFilter.ContainsFilter.Value.get -> string!
+RagDotNet.Filtering.RagFilter.ContainsFilter.Value.init -> void
+RagDotNet.Filtering.RagFilter.EqFilter
+RagDotNet.Filtering.RagFilter.EqFilter.Deconstruct(out string! Field, out object! Value) -> void
+RagDotNet.Filtering.RagFilter.EqFilter.EqFilter(string! Field, object! Value) -> void
+RagDotNet.Filtering.RagFilter.EqFilter.Equals(RagDotNet.Filtering.RagFilter.EqFilter? other) -> bool
+RagDotNet.Filtering.RagFilter.EqFilter.Field.get -> string!
+RagDotNet.Filtering.RagFilter.EqFilter.Field.init -> void
+RagDotNet.Filtering.RagFilter.EqFilter.Value.get -> object!
+RagDotNet.Filtering.RagFilter.EqFilter.Value.init -> void
+RagDotNet.Filtering.RagFilter.InFilter
+RagDotNet.Filtering.RagFilter.InFilter.Deconstruct(out string! Field, out System.Collections.Generic.IReadOnlyList<object!>! Values) -> void
+RagDotNet.Filtering.RagFilter.InFilter.Equals(RagDotNet.Filtering.RagFilter.InFilter? other) -> bool
+RagDotNet.Filtering.RagFilter.InFilter.Field.get -> string!
+RagDotNet.Filtering.RagFilter.InFilter.Field.init -> void
+RagDotNet.Filtering.RagFilter.InFilter.InFilter(string! Field, System.Collections.Generic.IReadOnlyList<object!>! Values) -> void
+RagDotNet.Filtering.RagFilter.InFilter.Values.get -> System.Collections.Generic.IReadOnlyList<object!>!
+RagDotNet.Filtering.RagFilter.InFilter.Values.init -> void
+RagDotNet.Filtering.RagFilter.OrFilter
+RagDotNet.Filtering.RagFilter.OrFilter.Deconstruct(out System.Collections.Generic.IReadOnlyList<RagDotNet.Filtering.RagFilter!>! Filters) -> void
+RagDotNet.Filtering.RagFilter.OrFilter.Equals(RagDotNet.Filtering.RagFilter.OrFilter? other) -> bool
+RagDotNet.Filtering.RagFilter.OrFilter.Filters.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Filtering.RagFilter!>!
+RagDotNet.Filtering.RagFilter.OrFilter.Filters.init -> void
+RagDotNet.Filtering.RagFilter.OrFilter.OrFilter(System.Collections.Generic.IReadOnlyList<RagDotNet.Filtering.RagFilter!>! Filters) -> void
+RagDotNet.Filtering.RagFilter.RagFilter(RagDotNet.Filtering.RagFilter! original) -> void
+RagDotNet.Generation.AskOptions
+RagDotNet.Generation.AskOptions.<Clone>$() -> RagDotNet.Generation.AskOptions!
+RagDotNet.Generation.AskOptions.AskOptions() -> void
+RagDotNet.Generation.AskOptions.ChatOptions.get -> Microsoft.Extensions.AI.ChatOptions?
+RagDotNet.Generation.AskOptions.ChatOptions.init -> void
+RagDotNet.Generation.AskOptions.Equals(RagDotNet.Generation.AskOptions? other) -> bool
+RagDotNet.Generation.AskOptions.MaxContextTokens.get -> int?
+RagDotNet.Generation.AskOptions.MaxContextTokens.init -> void
+RagDotNet.Generation.AskOptions.Retrieval.get -> RagDotNet.Retrieval.RetrievalOptions?
+RagDotNet.Generation.AskOptions.Retrieval.init -> void
+RagDotNet.Generation.Citation
+RagDotNet.Generation.Citation.<Clone>$() -> RagDotNet.Generation.Citation!
+RagDotNet.Generation.Citation.Chunk.get -> RagDotNet.Retrieval.RetrievedChunk!
+RagDotNet.Generation.Citation.Chunk.init -> void
+RagDotNet.Generation.Citation.Citation(int Number, RagDotNet.Retrieval.RetrievedChunk! Chunk, string! Location) -> void
+RagDotNet.Generation.Citation.Deconstruct(out int Number, out RagDotNet.Retrieval.RetrievedChunk! Chunk, out string! Location) -> void
+RagDotNet.Generation.Citation.Equals(RagDotNet.Generation.Citation? other) -> bool
+RagDotNet.Generation.Citation.Location.get -> string!
+RagDotNet.Generation.Citation.Location.init -> void
+RagDotNet.Generation.Citation.Number.get -> int
+RagDotNet.Generation.Citation.Number.init -> void
+RagDotNet.Generation.DefaultRagPromptBuilder
+RagDotNet.Generation.DefaultRagPromptBuilder.Build(RagDotNet.Generation.RagPromptContext! context) -> System.Collections.Generic.IList<Microsoft.Extensions.AI.ChatMessage!>!
+RagDotNet.Generation.DefaultRagPromptBuilder.DefaultRagPromptBuilder() -> void
+RagDotNet.Generation.DefaultRagPromptBuilder.IsUnanswered(string! answerText) -> bool
+RagDotNet.Generation.IRagPromptBuilder
+RagDotNet.Generation.IRagPromptBuilder.Build(RagDotNet.Generation.RagPromptContext! context) -> System.Collections.Generic.IList<Microsoft.Extensions.AI.ChatMessage!>!
+RagDotNet.Generation.IRagPromptBuilder.IsUnanswered(string! answerText) -> bool
+RagDotNet.Generation.RagAnswer
+RagDotNet.Generation.RagAnswer.<Clone>$() -> RagDotNet.Generation.RagAnswer!
+RagDotNet.Generation.RagAnswer.Citations.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Generation.Citation!>!
+RagDotNet.Generation.RagAnswer.Citations.init -> void
+RagDotNet.Generation.RagAnswer.Deconstruct(out string! Text, out System.Collections.Generic.IReadOnlyList<RagDotNet.Generation.Citation!>! Citations, out System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>! RetrievedChunks, out Microsoft.Extensions.AI.UsageDetails? Usage, out bool IsAnswered) -> void
+RagDotNet.Generation.RagAnswer.Equals(RagDotNet.Generation.RagAnswer? other) -> bool
+RagDotNet.Generation.RagAnswer.IsAnswered.get -> bool
+RagDotNet.Generation.RagAnswer.IsAnswered.init -> void
+RagDotNet.Generation.RagAnswer.RagAnswer(string! Text, System.Collections.Generic.IReadOnlyList<RagDotNet.Generation.Citation!>! Citations, System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>! RetrievedChunks, Microsoft.Extensions.AI.UsageDetails? Usage, bool IsAnswered) -> void
+RagDotNet.Generation.RagAnswer.RetrievedChunks.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>!
+RagDotNet.Generation.RagAnswer.RetrievedChunks.init -> void
+RagDotNet.Generation.RagAnswer.Text.get -> string!
+RagDotNet.Generation.RagAnswer.Text.init -> void
+RagDotNet.Generation.RagAnswer.Usage.get -> Microsoft.Extensions.AI.UsageDetails?
+RagDotNet.Generation.RagAnswer.Usage.init -> void
+RagDotNet.Generation.RagAnswerUpdate
+RagDotNet.Generation.RagAnswerUpdate.<Clone>$() -> RagDotNet.Generation.RagAnswerUpdate!
+RagDotNet.Generation.RagAnswerUpdate.Deconstruct(out string? Text, out RagDotNet.Generation.RagAnswer? Final) -> void
+RagDotNet.Generation.RagAnswerUpdate.Equals(RagDotNet.Generation.RagAnswerUpdate? other) -> bool
+RagDotNet.Generation.RagAnswerUpdate.Final.get -> RagDotNet.Generation.RagAnswer?
+RagDotNet.Generation.RagAnswerUpdate.Final.init -> void
+RagDotNet.Generation.RagAnswerUpdate.RagAnswerUpdate(string? Text, RagDotNet.Generation.RagAnswer? Final) -> void
+RagDotNet.Generation.RagAnswerUpdate.Text.get -> string?
+RagDotNet.Generation.RagAnswerUpdate.Text.init -> void
+RagDotNet.Generation.RagPromptContext
+RagDotNet.Generation.RagPromptContext.<Clone>$() -> RagDotNet.Generation.RagPromptContext!
+RagDotNet.Generation.RagPromptContext.ContextChunks.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>!
+RagDotNet.Generation.RagPromptContext.ContextChunks.init -> void
+RagDotNet.Generation.RagPromptContext.Deconstruct(out string! Question, out System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>! ContextChunks) -> void
+RagDotNet.Generation.RagPromptContext.Equals(RagDotNet.Generation.RagPromptContext? other) -> bool
+RagDotNet.Generation.RagPromptContext.History.get -> System.Collections.Generic.IReadOnlyList<Microsoft.Extensions.AI.ChatMessage!>!
+RagDotNet.Generation.RagPromptContext.History.init -> void
+RagDotNet.Generation.RagPromptContext.Question.get -> string!
+RagDotNet.Generation.RagPromptContext.Question.init -> void
+RagDotNet.Generation.RagPromptContext.RagPromptContext(string! Question, System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>! ContextChunks) -> void
+RagDotNet.Ingestion.IngestOptions
+RagDotNet.Ingestion.IngestOptions.<Clone>$() -> RagDotNet.Ingestion.IngestOptions!
+RagDotNet.Ingestion.IngestOptions.Chunking.get -> RagDotNet.Chunking.ChunkingOptions?
+RagDotNet.Ingestion.IngestOptions.Chunking.init -> void
+RagDotNet.Ingestion.IngestOptions.Equals(RagDotNet.Ingestion.IngestOptions? other) -> bool
+RagDotNet.Ingestion.IngestOptions.IngestOptions() -> void
+RagDotNet.Ingestion.IngestProgress
+RagDotNet.Ingestion.IngestProgress.<Clone>$() -> RagDotNet.Ingestion.IngestProgress!
+RagDotNet.Ingestion.IngestProgress.ChunksEmbedded.get -> int
+RagDotNet.Ingestion.IngestProgress.ChunksEmbedded.init -> void
+RagDotNet.Ingestion.IngestProgress.Deconstruct(out string! DocumentId, out RagDotNet.Ingestion.IngestStage Stage, out int ChunksEmbedded, out int TotalChunks) -> void
+RagDotNet.Ingestion.IngestProgress.DocumentId.get -> string!
+RagDotNet.Ingestion.IngestProgress.DocumentId.init -> void
+RagDotNet.Ingestion.IngestProgress.Equals(RagDotNet.Ingestion.IngestProgress? other) -> bool
+RagDotNet.Ingestion.IngestProgress.IngestProgress(string! DocumentId, RagDotNet.Ingestion.IngestStage Stage, int ChunksEmbedded, int TotalChunks) -> void
+RagDotNet.Ingestion.IngestProgress.Stage.get -> RagDotNet.Ingestion.IngestStage
+RagDotNet.Ingestion.IngestProgress.Stage.init -> void
+RagDotNet.Ingestion.IngestProgress.TotalChunks.get -> int
+RagDotNet.Ingestion.IngestProgress.TotalChunks.init -> void
+RagDotNet.Ingestion.IngestResult
+RagDotNet.Ingestion.IngestResult.<Clone>$() -> RagDotNet.Ingestion.IngestResult!
+RagDotNet.Ingestion.IngestResult.ChunkCount.get -> int
+RagDotNet.Ingestion.IngestResult.ChunkCount.init -> void
+RagDotNet.Ingestion.IngestResult.Deconstruct(out string! DocumentId, out RagDotNet.Ingestion.IngestStatus Status, out int ChunkCount, out System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.IngestWarning!>! Warnings) -> void
+RagDotNet.Ingestion.IngestResult.DocumentId.get -> string!
+RagDotNet.Ingestion.IngestResult.DocumentId.init -> void
+RagDotNet.Ingestion.IngestResult.Equals(RagDotNet.Ingestion.IngestResult? other) -> bool
+RagDotNet.Ingestion.IngestResult.IngestResult(string! DocumentId, RagDotNet.Ingestion.IngestStatus Status, int ChunkCount, System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.IngestWarning!>! Warnings) -> void
+RagDotNet.Ingestion.IngestResult.Status.get -> RagDotNet.Ingestion.IngestStatus
+RagDotNet.Ingestion.IngestResult.Status.init -> void
+RagDotNet.Ingestion.IngestResult.Warnings.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.IngestWarning!>!
+RagDotNet.Ingestion.IngestResult.Warnings.init -> void
+RagDotNet.Ingestion.IngestStage
+RagDotNet.Ingestion.IngestStage.Chunking = 1 -> RagDotNet.Ingestion.IngestStage
+RagDotNet.Ingestion.IngestStage.Completed = 4 -> RagDotNet.Ingestion.IngestStage
+RagDotNet.Ingestion.IngestStage.Embedding = 2 -> RagDotNet.Ingestion.IngestStage
+RagDotNet.Ingestion.IngestStage.Reading = 0 -> RagDotNet.Ingestion.IngestStage
+RagDotNet.Ingestion.IngestStage.Storing = 3 -> RagDotNet.Ingestion.IngestStage
+RagDotNet.Ingestion.IngestStatus
+RagDotNet.Ingestion.IngestStatus.Created = 0 -> RagDotNet.Ingestion.IngestStatus
+RagDotNet.Ingestion.IngestStatus.Unchanged = 2 -> RagDotNet.Ingestion.IngestStatus
+RagDotNet.Ingestion.IngestStatus.Updated = 1 -> RagDotNet.Ingestion.IngestStatus
+RagDotNet.Keyword.IKeywordIndex
+RagDotNet.Keyword.IKeywordIndex.CountAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<long>!
+RagDotNet.Keyword.IKeywordIndex.DeleteAsync(System.Collections.Generic.IReadOnlyCollection<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Keyword.IKeywordIndex.Name.get -> string!
+RagDotNet.Keyword.IKeywordIndex.RebuildAsync(System.Collections.Generic.IAsyncEnumerable<RagDotNet.Keyword.KeywordChunk!>! source, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Keyword.IKeywordIndex.SearchAsync(string! query, RagDotNet.Keyword.KeywordFilter! filter, int top, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Keyword.KeywordHit!>!>!
+RagDotNet.Keyword.IKeywordIndex.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Keyword.KeywordChunk!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Keyword.InMemoryKeywordIndex
+RagDotNet.Keyword.InMemoryKeywordIndex.CountAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<long>!
+RagDotNet.Keyword.InMemoryKeywordIndex.DeleteAsync(System.Collections.Generic.IReadOnlyCollection<string!>! chunkKeys, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Keyword.InMemoryKeywordIndex.InMemoryKeywordIndex() -> void
+RagDotNet.Keyword.InMemoryKeywordIndex.Name.get -> string!
+RagDotNet.Keyword.InMemoryKeywordIndex.RebuildAsync(System.Collections.Generic.IAsyncEnumerable<RagDotNet.Keyword.KeywordChunk!>! source, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Keyword.InMemoryKeywordIndex.SearchAsync(string! query, RagDotNet.Keyword.KeywordFilter! filter, int top, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Keyword.KeywordHit!>!>!
+RagDotNet.Keyword.InMemoryKeywordIndex.UpsertAsync(System.Collections.Generic.IReadOnlyList<RagDotNet.Keyword.KeywordChunk!>! chunks, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RagDotNet.Keyword.KeywordChunk
+RagDotNet.Keyword.KeywordChunk.<Clone>$() -> RagDotNet.Keyword.KeywordChunk!
+RagDotNet.Keyword.KeywordChunk.ChunkKey.get -> string!
+RagDotNet.Keyword.KeywordChunk.ChunkKey.init -> void
+RagDotNet.Keyword.KeywordChunk.Deconstruct(out string! ChunkKey, out string! DocumentId, out string! Partition, out string! Text, out System.Collections.Generic.IReadOnlyDictionary<string!, object?>! Metadata) -> void
+RagDotNet.Keyword.KeywordChunk.DocumentId.get -> string!
+RagDotNet.Keyword.KeywordChunk.DocumentId.init -> void
+RagDotNet.Keyword.KeywordChunk.Equals(RagDotNet.Keyword.KeywordChunk? other) -> bool
+RagDotNet.Keyword.KeywordChunk.KeywordChunk(string! ChunkKey, string! DocumentId, string! Partition, string! Text, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! Metadata) -> void
+RagDotNet.Keyword.KeywordChunk.Metadata.get -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+RagDotNet.Keyword.KeywordChunk.Metadata.init -> void
+RagDotNet.Keyword.KeywordChunk.Partition.get -> string!
+RagDotNet.Keyword.KeywordChunk.Partition.init -> void
+RagDotNet.Keyword.KeywordChunk.Text.get -> string!
+RagDotNet.Keyword.KeywordChunk.Text.init -> void
+RagDotNet.Keyword.KeywordFilter
+RagDotNet.Keyword.KeywordFilter.<Clone>$() -> RagDotNet.Keyword.KeywordFilter!
+RagDotNet.Keyword.KeywordFilter.Deconstruct(out System.Collections.Generic.IReadOnlyList<string!>? Partitions, out bool ExcludeCommon, out RagDotNet.Filtering.RagFilter? Metadata) -> void
+RagDotNet.Keyword.KeywordFilter.Equals(RagDotNet.Keyword.KeywordFilter? other) -> bool
+RagDotNet.Keyword.KeywordFilter.ExcludeCommon.get -> bool
+RagDotNet.Keyword.KeywordFilter.ExcludeCommon.init -> void
+RagDotNet.Keyword.KeywordFilter.KeywordFilter(System.Collections.Generic.IReadOnlyList<string!>? Partitions, bool ExcludeCommon, RagDotNet.Filtering.RagFilter? Metadata) -> void
+RagDotNet.Keyword.KeywordFilter.Metadata.get -> RagDotNet.Filtering.RagFilter?
+RagDotNet.Keyword.KeywordFilter.Metadata.init -> void
+RagDotNet.Keyword.KeywordFilter.Partitions.get -> System.Collections.Generic.IReadOnlyList<string!>?
+RagDotNet.Keyword.KeywordFilter.Partitions.init -> void
+RagDotNet.Keyword.KeywordHit
+RagDotNet.Keyword.KeywordHit.<Clone>$() -> RagDotNet.Keyword.KeywordHit!
+RagDotNet.Keyword.KeywordHit.ChunkKey.get -> string!
+RagDotNet.Keyword.KeywordHit.ChunkKey.init -> void
+RagDotNet.Keyword.KeywordHit.Deconstruct(out string! ChunkKey, out double Score) -> void
+RagDotNet.Keyword.KeywordHit.Equals(RagDotNet.Keyword.KeywordHit? other) -> bool
+RagDotNet.Keyword.KeywordHit.KeywordHit(string! ChunkKey, double Score) -> void
+RagDotNet.Keyword.KeywordHit.Score.get -> double
+RagDotNet.Keyword.KeywordHit.Score.init -> void
+RagDotNet.Ocr.DocumentOcrMode
+RagDotNet.Ocr.DocumentOcrMode.FillMissingPages = 0 -> RagDotNet.Ocr.DocumentOcrMode
+RagDotNet.Ocr.DocumentOcrMode.ReplaceReader = 1 -> RagDotNet.Ocr.DocumentOcrMode
+RagDotNet.Ocr.DocumentOcrResult
+RagDotNet.Ocr.DocumentOcrResult.<Clone>$() -> RagDotNet.Ocr.DocumentOcrResult!
+RagDotNet.Ocr.DocumentOcrResult.Blocks.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.DocumentBlock!>!
+RagDotNet.Ocr.DocumentOcrResult.Blocks.init -> void
+RagDotNet.Ocr.DocumentOcrResult.Deconstruct(out System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.DocumentBlock!>! Blocks) -> void
+RagDotNet.Ocr.DocumentOcrResult.DocumentOcrResult(System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.DocumentBlock!>! Blocks) -> void
+RagDotNet.Ocr.DocumentOcrResult.Equals(RagDotNet.Ocr.DocumentOcrResult? other) -> bool
+RagDotNet.Ocr.DocumentOcrResult.Warnings.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Documents.IngestWarning!>!
+RagDotNet.Ocr.DocumentOcrResult.Warnings.init -> void
+RagDotNet.Ocr.IDocumentOcrProvider
+RagDotNet.Ocr.IDocumentOcrProvider.CanProcess(string? contentType, string! fileName) -> bool
+RagDotNet.Ocr.IDocumentOcrProvider.Id.get -> string!
+RagDotNet.Ocr.IDocumentOcrProvider.ProcessAsync(System.ReadOnlyMemory<byte> document, RagDotNet.Documents.DocumentReadContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Ocr.DocumentOcrResult!>!
+RagDotNet.Ocr.IOcrProvider
+RagDotNet.Ocr.IOcrProvider.Id.get -> string!
+RagDotNet.Ocr.IOcrProvider.RecognizeAsync(RagDotNet.Ocr.ImageInput! image, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Ocr.OcrResult!>!
+RagDotNet.Ocr.IPageRenderer
+RagDotNet.Ocr.IPageRenderer.CanRender(string? contentType, string! fileName) -> bool
+RagDotNet.Ocr.IPageRenderer.RenderPageAsync(System.ReadOnlyMemory<byte> document, int pageNumber, int dpi, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Ocr.ImageInput!>!
+RagDotNet.Ocr.ImageInput
+RagDotNet.Ocr.ImageInput.<Clone>$() -> RagDotNet.Ocr.ImageInput!
+RagDotNet.Ocr.ImageInput.Bytes.get -> System.ReadOnlyMemory<byte>
+RagDotNet.Ocr.ImageInput.Bytes.init -> void
+RagDotNet.Ocr.ImageInput.Deconstruct(out System.ReadOnlyMemory<byte> Bytes, out string! MediaType, out int? Width, out int? Height) -> void
+RagDotNet.Ocr.ImageInput.Equals(RagDotNet.Ocr.ImageInput? other) -> bool
+RagDotNet.Ocr.ImageInput.Height.get -> int?
+RagDotNet.Ocr.ImageInput.Height.init -> void
+RagDotNet.Ocr.ImageInput.ImageInput(System.ReadOnlyMemory<byte> Bytes, string! MediaType, int? Width = null, int? Height = null) -> void
+RagDotNet.Ocr.ImageInput.MediaType.get -> string!
+RagDotNet.Ocr.ImageInput.MediaType.init -> void
+RagDotNet.Ocr.ImageInput.Width.get -> int?
+RagDotNet.Ocr.ImageInput.Width.init -> void
+RagDotNet.Ocr.OcrOptions
+RagDotNet.Ocr.OcrOptions.ChunkMaxTokens.get -> int?
+RagDotNet.Ocr.OcrOptions.ChunkMaxTokens.set -> void
+RagDotNet.Ocr.OcrOptions.DocumentProviderMode.get -> RagDotNet.Ocr.DocumentOcrMode
+RagDotNet.Ocr.OcrOptions.DocumentProviderMode.set -> void
+RagDotNet.Ocr.OcrOptions.MinConfidence.get -> double
+RagDotNet.Ocr.OcrOptions.MinConfidence.set -> void
+RagDotNet.Ocr.OcrOptions.MinImageSize.get -> int
+RagDotNet.Ocr.OcrOptions.MinImageSize.set -> void
+RagDotNet.Ocr.OcrOptions.OcrEmbeddedImages.get -> bool
+RagDotNet.Ocr.OcrOptions.OcrEmbeddedImages.set -> void
+RagDotNet.Ocr.OcrOptions.OcrOptions() -> void
+RagDotNet.Ocr.OcrOptions.PageDpi.get -> int
+RagDotNet.Ocr.OcrOptions.PageDpi.set -> void
+RagDotNet.Ocr.OcrResult
+RagDotNet.Ocr.OcrResult.<Clone>$() -> RagDotNet.Ocr.OcrResult!
+RagDotNet.Ocr.OcrResult.Confidence.get -> double
+RagDotNet.Ocr.OcrResult.Confidence.init -> void
+RagDotNet.Ocr.OcrResult.Deconstruct(out string! Text, out double Confidence) -> void
+RagDotNet.Ocr.OcrResult.Equals(RagDotNet.Ocr.OcrResult? other) -> bool
+RagDotNet.Ocr.OcrResult.OcrResult(string! Text, double Confidence) -> void
+RagDotNet.Ocr.OcrResult.Text.get -> string!
+RagDotNet.Ocr.OcrResult.Text.init -> void
+RagDotNet.Ocr.OcrUnavailableException
+RagDotNet.Ocr.OcrUnavailableException.OcrUnavailableException(string! message, System.Exception? innerException = null) -> void
+RagDotNet.Pipeline.IRagAdmin
+RagDotNet.Pipeline.IRagAdmin.DeleteDocumentAsync(string! documentId, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? partition, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+RagDotNet.Pipeline.IRagAdmin.ForScope(RagDotNet.Access.AccessScope? scope) -> RagDotNet.Pipeline.IRagPipeline!
+RagDotNet.Pipeline.IRagAdmin.GetStatsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RagDotNet.Pipeline.RagStats!>!
+RagDotNet.Pipeline.IRagAdmin.RebuildKeywordIndexAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RagDotNet.Pipeline.IRagAdmin.ReindexAsync(System.IProgress<RagDotNet.Pipeline.ReindexProgress!>? progress = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RagDotNet.Pipeline.ReindexResult!>!
+RagDotNet.Pipeline.IRagPipeline
+RagDotNet.Pipeline.IRagPipeline.AskAsync(System.Collections.Generic.IList<Microsoft.Extensions.AI.ChatMessage!>! conversation, RagDotNet.Generation.AskOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RagDotNet.Generation.RagAnswer!>!
+RagDotNet.Pipeline.IRagPipeline.AskAsync(string! question, RagDotNet.Generation.AskOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RagDotNet.Generation.RagAnswer!>!
+RagDotNet.Pipeline.IRagPipeline.AskStreamingAsync(System.Collections.Generic.IList<Microsoft.Extensions.AI.ChatMessage!>! conversation, RagDotNet.Generation.AskOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RagDotNet.Generation.RagAnswerUpdate!>!
+RagDotNet.Pipeline.IRagPipeline.AskStreamingAsync(string! question, RagDotNet.Generation.AskOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RagDotNet.Generation.RagAnswerUpdate!>!
+RagDotNet.Pipeline.IRagPipeline.DeleteDocumentAsync(string! documentId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+RagDotNet.Pipeline.IRagPipeline.IngestAsync(RagDotNet.Documents.DocumentSource! source, RagDotNet.Ingestion.IngestOptions? options = null, System.IProgress<RagDotNet.Ingestion.IngestProgress!>? progress = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RagDotNet.Ingestion.IngestResult!>!
+RagDotNet.Pipeline.IRagPipeline.IngestManyAsync(System.Collections.Generic.IEnumerable<RagDotNet.Documents.DocumentSource!>! sources, RagDotNet.Ingestion.IngestOptions? options = null, System.IProgress<RagDotNet.Ingestion.IngestProgress!>? progress = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Ingestion.IngestResult!>!>!
+RagDotNet.Pipeline.IRagPipeline.RetrieveAsync(System.Collections.Generic.IList<Microsoft.Extensions.AI.ChatMessage!>! conversation, RagDotNet.Retrieval.RetrievalOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>!>!
+RagDotNet.Pipeline.IRagPipeline.RetrieveAsync(string! query, RagDotNet.Retrieval.RetrievalOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>!>!
+RagDotNet.Pipeline.PartitionStats
+RagDotNet.Pipeline.PartitionStats.<Clone>$() -> RagDotNet.Pipeline.PartitionStats!
+RagDotNet.Pipeline.PartitionStats.ChunkCount.get -> int
+RagDotNet.Pipeline.PartitionStats.ChunkCount.init -> void
+RagDotNet.Pipeline.PartitionStats.Deconstruct(out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Partition, out int DocumentCount, out int ChunkCount) -> void
+RagDotNet.Pipeline.PartitionStats.DocumentCount.get -> int
+RagDotNet.Pipeline.PartitionStats.DocumentCount.init -> void
+RagDotNet.Pipeline.PartitionStats.Equals(RagDotNet.Pipeline.PartitionStats? other) -> bool
+RagDotNet.Pipeline.PartitionStats.Partition.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RagDotNet.Pipeline.PartitionStats.Partition.init -> void
+RagDotNet.Pipeline.PartitionStats.PartitionStats(System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Partition, int DocumentCount, int ChunkCount) -> void
+RagDotNet.Pipeline.RagStats
+RagDotNet.Pipeline.RagStats.<Clone>$() -> RagDotNet.Pipeline.RagStats!
+RagDotNet.Pipeline.RagStats.Deconstruct(out System.Collections.Generic.IReadOnlyList<RagDotNet.Pipeline.PartitionStats!>! Partitions, out System.Collections.Generic.IReadOnlyList<string!>! EmbeddingModelIds) -> void
+RagDotNet.Pipeline.RagStats.EmbeddingModelIds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RagDotNet.Pipeline.RagStats.EmbeddingModelIds.init -> void
+RagDotNet.Pipeline.RagStats.Equals(RagDotNet.Pipeline.RagStats? other) -> bool
+RagDotNet.Pipeline.RagStats.Partitions.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Pipeline.PartitionStats!>!
+RagDotNet.Pipeline.RagStats.Partitions.init -> void
+RagDotNet.Pipeline.RagStats.RagStats(System.Collections.Generic.IReadOnlyList<RagDotNet.Pipeline.PartitionStats!>! Partitions, System.Collections.Generic.IReadOnlyList<string!>! EmbeddingModelIds) -> void
+RagDotNet.Pipeline.ReindexProgress
+RagDotNet.Pipeline.ReindexProgress.<Clone>$() -> RagDotNet.Pipeline.ReindexProgress!
+RagDotNet.Pipeline.ReindexProgress.CurrentDocumentId.get -> string?
+RagDotNet.Pipeline.ReindexProgress.CurrentDocumentId.init -> void
+RagDotNet.Pipeline.ReindexProgress.Deconstruct(out int DocumentsDone, out string? CurrentDocumentId) -> void
+RagDotNet.Pipeline.ReindexProgress.DocumentsDone.get -> int
+RagDotNet.Pipeline.ReindexProgress.DocumentsDone.init -> void
+RagDotNet.Pipeline.ReindexProgress.Equals(RagDotNet.Pipeline.ReindexProgress? other) -> bool
+RagDotNet.Pipeline.ReindexProgress.ReindexProgress(int DocumentsDone, string? CurrentDocumentId) -> void
+RagDotNet.Pipeline.ReindexResult
+RagDotNet.Pipeline.ReindexResult.<Clone>$() -> RagDotNet.Pipeline.ReindexResult!
+RagDotNet.Pipeline.ReindexResult.ChunksReindexed.get -> int
+RagDotNet.Pipeline.ReindexResult.ChunksReindexed.init -> void
+RagDotNet.Pipeline.ReindexResult.Deconstruct(out int DocumentsReindexed, out int DocumentsSkipped, out int ChunksReindexed) -> void
+RagDotNet.Pipeline.ReindexResult.DocumentsReindexed.get -> int
+RagDotNet.Pipeline.ReindexResult.DocumentsReindexed.init -> void
+RagDotNet.Pipeline.ReindexResult.DocumentsSkipped.get -> int
+RagDotNet.Pipeline.ReindexResult.DocumentsSkipped.init -> void
+RagDotNet.Pipeline.ReindexResult.Equals(RagDotNet.Pipeline.ReindexResult? other) -> bool
+RagDotNet.Pipeline.ReindexResult.ReindexResult(int DocumentsReindexed, int DocumentsSkipped, int ChunksReindexed) -> void
+RagDotNet.Readers.MarkdownReader
+RagDotNet.Readers.MarkdownReader.CanRead(string? contentType, string! fileName) -> bool
+RagDotNet.Readers.MarkdownReader.MarkdownReader() -> void
+RagDotNet.Readers.MarkdownReader.ReadAsync(System.IO.Stream! stream, RagDotNet.Documents.DocumentReadContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Documents.ParsedDocument!>!
+RagDotNet.Readers.PlainTextReader
+RagDotNet.Readers.PlainTextReader.CanRead(string? contentType, string! fileName) -> bool
+RagDotNet.Readers.PlainTextReader.PlainTextReader() -> void
+RagDotNet.Readers.PlainTextReader.ReadAsync(System.IO.Stream! stream, RagDotNet.Documents.DocumentReadContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RagDotNet.Documents.ParsedDocument!>!
+RagDotNet.Retrieval.HybridMode
+RagDotNet.Retrieval.HybridMode.Auto = 0 -> RagDotNet.Retrieval.HybridMode
+RagDotNet.Retrieval.HybridMode.Off = 2 -> RagDotNet.Retrieval.HybridMode
+RagDotNet.Retrieval.HybridMode.On = 1 -> RagDotNet.Retrieval.HybridMode
+RagDotNet.Retrieval.HybridSearchUnavailableException
+RagDotNet.Retrieval.HybridSearchUnavailableException.HybridSearchUnavailableException(string! message) -> void
+RagDotNet.Retrieval.HydeQueryTransformer
+RagDotNet.Retrieval.HydeQueryTransformer.HydeQueryTransformer() -> void
+RagDotNet.Retrieval.HydeQueryTransformer.TransformAsync(RagDotNet.Retrieval.QueryContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
+RagDotNet.Retrieval.IQueryTransformer
+RagDotNet.Retrieval.IQueryTransformer.TransformAsync(RagDotNet.Retrieval.QueryContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
+RagDotNet.Retrieval.IReranker
+RagDotNet.Retrieval.IReranker.RerankAsync(string! query, System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>! candidates, int top, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RerankResult!>!>!
+RagDotNet.Retrieval.LlmReranker
+RagDotNet.Retrieval.LlmReranker.LlmReranker(Microsoft.Extensions.AI.IChatClient! chat, RagDotNet.Retrieval.LlmRerankerOptions? options = null, Microsoft.ML.Tokenizers.Tokenizer? tokenizer = null, Microsoft.Extensions.Logging.ILogger? logger = null) -> void
+RagDotNet.Retrieval.LlmReranker.RerankAsync(string! query, System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>! candidates, int top, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RerankResult!>!>!
+RagDotNet.Retrieval.LlmRerankerOptions
+RagDotNet.Retrieval.LlmRerankerOptions.BatchSize.get -> int
+RagDotNet.Retrieval.LlmRerankerOptions.BatchSize.set -> void
+RagDotNet.Retrieval.LlmRerankerOptions.Instructions.get -> string?
+RagDotNet.Retrieval.LlmRerankerOptions.Instructions.set -> void
+RagDotNet.Retrieval.LlmRerankerOptions.LlmRerankerOptions() -> void
+RagDotNet.Retrieval.LlmRerankerOptions.MaxCandidateTokens.get -> int
+RagDotNet.Retrieval.LlmRerankerOptions.MaxCandidateTokens.set -> void
+RagDotNet.Retrieval.LlmRerankerOptions.MaxConcurrency.get -> int
+RagDotNet.Retrieval.LlmRerankerOptions.MaxConcurrency.set -> void
+RagDotNet.Retrieval.LlmRerankerOptions.MaxOutputTokens.get -> int
+RagDotNet.Retrieval.LlmRerankerOptions.MaxOutputTokens.set -> void
+RagDotNet.Retrieval.MultiQueryTransformer
+RagDotNet.Retrieval.MultiQueryTransformer.MultiQueryTransformer(int count = 3) -> void
+RagDotNet.Retrieval.MultiQueryTransformer.TransformAsync(RagDotNet.Retrieval.QueryContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<string!>!>!
+RagDotNet.Retrieval.QueryContext
+RagDotNet.Retrieval.QueryContext.<Clone>$() -> RagDotNet.Retrieval.QueryContext!
+RagDotNet.Retrieval.QueryContext.ChatClient.get -> Microsoft.Extensions.AI.IChatClient?
+RagDotNet.Retrieval.QueryContext.ChatClient.init -> void
+RagDotNet.Retrieval.QueryContext.Deconstruct(out string! Question, out System.Collections.Generic.IReadOnlyList<Microsoft.Extensions.AI.ChatMessage!>! History, out System.Collections.Generic.IReadOnlyList<string!>! Queries, out Microsoft.Extensions.AI.IChatClient? ChatClient) -> void
+RagDotNet.Retrieval.QueryContext.Equals(RagDotNet.Retrieval.QueryContext? other) -> bool
+RagDotNet.Retrieval.QueryContext.History.get -> System.Collections.Generic.IReadOnlyList<Microsoft.Extensions.AI.ChatMessage!>!
+RagDotNet.Retrieval.QueryContext.History.init -> void
+RagDotNet.Retrieval.QueryContext.Queries.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RagDotNet.Retrieval.QueryContext.Queries.init -> void
+RagDotNet.Retrieval.QueryContext.QueryContext(string! Question, System.Collections.Generic.IReadOnlyList<Microsoft.Extensions.AI.ChatMessage!>! History, System.Collections.Generic.IReadOnlyList<string!>! Queries, Microsoft.Extensions.AI.IChatClient? ChatClient) -> void
+RagDotNet.Retrieval.QueryContext.Question.get -> string!
+RagDotNet.Retrieval.QueryContext.Question.init -> void
+RagDotNet.Retrieval.RagSearchTool
+RagDotNet.Retrieval.RagSearchTool.GetCitations(string! answerText) -> System.Collections.Generic.IReadOnlyList<RagDotNet.Generation.Citation!>!
+RagDotNet.Retrieval.RagSearchTool.Sources.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.RetrievedChunk!>!
+RagDotNet.Retrieval.RagSearchToolExtensions
+RagDotNet.Retrieval.RagSearchToolOptions
+RagDotNet.Retrieval.RagSearchToolOptions.Description.get -> string!
+RagDotNet.Retrieval.RagSearchToolOptions.Description.set -> void
+RagDotNet.Retrieval.RagSearchToolOptions.Name.get -> string!
+RagDotNet.Retrieval.RagSearchToolOptions.Name.set -> void
+RagDotNet.Retrieval.RagSearchToolOptions.RagSearchToolOptions() -> void
+RagDotNet.Retrieval.RagSearchToolOptions.Retrieval.get -> RagDotNet.Retrieval.RetrievalOptions?
+RagDotNet.Retrieval.RagSearchToolOptions.Retrieval.set -> void
+RagDotNet.Retrieval.RerankResult
+RagDotNet.Retrieval.RerankResult.<Clone>$() -> RagDotNet.Retrieval.RerankResult!
+RagDotNet.Retrieval.RerankResult.Deconstruct(out int Index, out double Score) -> void
+RagDotNet.Retrieval.RerankResult.Equals(RagDotNet.Retrieval.RerankResult? other) -> bool
+RagDotNet.Retrieval.RerankResult.Index.get -> int
+RagDotNet.Retrieval.RerankResult.Index.init -> void
+RagDotNet.Retrieval.RerankResult.RerankResult(int Index, double Score) -> void
+RagDotNet.Retrieval.RerankResult.Score.get -> double
+RagDotNet.Retrieval.RerankResult.Score.init -> void
+RagDotNet.Retrieval.RetrievalOptions
+RagDotNet.Retrieval.RetrievalOptions.<Clone>$() -> RagDotNet.Retrieval.RetrievalOptions!
+RagDotNet.Retrieval.RetrievalOptions.Equals(RagDotNet.Retrieval.RetrievalOptions? other) -> bool
+RagDotNet.Retrieval.RetrievalOptions.Filter.get -> RagDotNet.Filtering.RagFilter?
+RagDotNet.Retrieval.RetrievalOptions.Filter.init -> void
+RagDotNet.Retrieval.RetrievalOptions.Hybrid.get -> RagDotNet.Retrieval.HybridMode?
+RagDotNet.Retrieval.RetrievalOptions.Hybrid.init -> void
+RagDotNet.Retrieval.RetrievalOptions.IncludeCommon.get -> bool
+RagDotNet.Retrieval.RetrievalOptions.IncludeCommon.init -> void
+RagDotNet.Retrieval.RetrievalOptions.MinScore.get -> double?
+RagDotNet.Retrieval.RetrievalOptions.MinScore.init -> void
+RagDotNet.Retrieval.RetrievalOptions.QueryTransformers.get -> System.Collections.Generic.IReadOnlyList<RagDotNet.Retrieval.IQueryTransformer!>?
+RagDotNet.Retrieval.RetrievalOptions.QueryTransformers.init -> void
+RagDotNet.Retrieval.RetrievalOptions.RetrievalOptions() -> void
+RagDotNet.Retrieval.RetrievalOptions.TopK.get -> int
+RagDotNet.Retrieval.RetrievalOptions.TopK.init -> void
+RagDotNet.Retrieval.RetrievalOptions.UseReranker.get -> bool?
+RagDotNet.Retrieval.RetrievalOptions.UseReranker.init -> void
+RagDotNet.Retrieval.RetrievedChunk
+RagDotNet.Retrieval.RetrievedChunk.<Clone>$() -> RagDotNet.Retrieval.RetrievedChunk!
+RagDotNet.Retrieval.RetrievedChunk.ChunkIndex.get -> int
+RagDotNet.Retrieval.RetrievedChunk.ChunkIndex.init -> void
+RagDotNet.Retrieval.RetrievedChunk.ChunkKey.get -> string!
+RagDotNet.Retrieval.RetrievedChunk.ChunkKey.init -> void
+RagDotNet.Retrieval.RetrievedChunk.Deconstruct(out string! ChunkKey, out string! DocumentId, out int ChunkIndex, out string! Text, out double Score, out RagDotNet.Retrieval.ScoreKind ScoreKind, out int? PageStart, out int? PageEnd, out System.Collections.Generic.IReadOnlyList<string!>! HeadingPath, out string! SourceName, out System.Collections.Generic.IReadOnlyDictionary<string!, object?>! Metadata) -> void
+RagDotNet.Retrieval.RetrievedChunk.DocumentId.get -> string!
+RagDotNet.Retrieval.RetrievedChunk.DocumentId.init -> void
+RagDotNet.Retrieval.RetrievedChunk.Equals(RagDotNet.Retrieval.RetrievedChunk? other) -> bool
+RagDotNet.Retrieval.RetrievedChunk.HeadingPath.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RagDotNet.Retrieval.RetrievedChunk.HeadingPath.init -> void
+RagDotNet.Retrieval.RetrievedChunk.Metadata.get -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+RagDotNet.Retrieval.RetrievedChunk.Metadata.init -> void
+RagDotNet.Retrieval.RetrievedChunk.PageEnd.get -> int?
+RagDotNet.Retrieval.RetrievedChunk.PageEnd.init -> void
+RagDotNet.Retrieval.RetrievedChunk.PageStart.get -> int?
+RagDotNet.Retrieval.RetrievedChunk.PageStart.init -> void
+RagDotNet.Retrieval.RetrievedChunk.RetrievedChunk(string! ChunkKey, string! DocumentId, int ChunkIndex, string! Text, double Score, RagDotNet.Retrieval.ScoreKind ScoreKind, int? PageStart, int? PageEnd, System.Collections.Generic.IReadOnlyList<string!>! HeadingPath, string! SourceName, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! Metadata) -> void
+RagDotNet.Retrieval.RetrievedChunk.Score.get -> double
+RagDotNet.Retrieval.RetrievedChunk.Score.init -> void
+RagDotNet.Retrieval.RetrievedChunk.ScoreKind.get -> RagDotNet.Retrieval.ScoreKind
+RagDotNet.Retrieval.RetrievedChunk.ScoreKind.init -> void
+RagDotNet.Retrieval.RetrievedChunk.SourceName.get -> string!
+RagDotNet.Retrieval.RetrievedChunk.SourceName.init -> void
+RagDotNet.Retrieval.RetrievedChunk.Text.get -> string!
+RagDotNet.Retrieval.RetrievedChunk.Text.init -> void
+RagDotNet.Retrieval.ScoreKind
+RagDotNet.Retrieval.ScoreKind.Fused = 1 -> RagDotNet.Retrieval.ScoreKind
+RagDotNet.Retrieval.ScoreKind.Rerank = 2 -> RagDotNet.Retrieval.ScoreKind
+RagDotNet.Retrieval.ScoreKind.Similarity = 0 -> RagDotNet.Retrieval.ScoreKind
+RagDotNet.Storage.RagFormatException
+RagDotNet.Storage.RagFormatException.Found.get -> int
+RagDotNet.Storage.RagFormatException.Known.get -> int
+RagDotNet.Storage.RagFormatException.RagFormatException(string! what, int found, int known) -> void
+RagDotNet.Storage.RagKeyType
+RagDotNet.Storage.RagKeyType.Guid = 1 -> RagDotNet.Storage.RagKeyType
+RagDotNet.Storage.RagKeyType.String = 0 -> RagDotNet.Storage.RagKeyType
+abstract RagDotNet.Filtering.RagFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter!
+const RagDotNet.Chunking.Chunkers.FixedSize = "fixed-size" -> string!
+const RagDotNet.Chunking.Chunkers.Semantic = "semantic" -> string!
+const RagDotNet.Chunking.Chunkers.StructureAware = "structure-aware" -> string!
+const RagDotNet.Diagnostics.RagTelemetry.ActivitySourceName = "RagDotNet" -> string!
+const RagDotNet.Diagnostics.RagTelemetry.MeterName = "RagDotNet" -> string!
+const RagDotNet.Documents.IngestWarningCodes.EmptyDocument = "EmptyDocument" -> string!
+const RagDotNet.Documents.IngestWarningCodes.ImageNotRead = "ImageNotRead" -> string!
+const RagDotNet.Documents.IngestWarningCodes.OcrFailed = "OcrFailed" -> string!
+const RagDotNet.Documents.IngestWarningCodes.OcrLowConfidence = "OcrLowConfidence" -> string!
+const RagDotNet.Documents.IngestWarningCodes.PageWithoutText = "PageWithoutText" -> string!
+const RagDotNet.Retrieval.RagSearchToolOptions.DefaultName = "search_documents" -> string!
+override RagDotNet.Access.AccessScope.Equals(object? obj) -> bool
+override RagDotNet.Access.AccessScope.GetHashCode() -> int
+override RagDotNet.Access.AccessScope.ToString() -> string!
+override RagDotNet.Chunking.Chunk.Equals(object? obj) -> bool
+override RagDotNet.Chunking.Chunk.GetHashCode() -> int
+override RagDotNet.Chunking.Chunk.ToString() -> string!
+override RagDotNet.Chunking.ChunkingOptions.Equals(object? obj) -> bool
+override RagDotNet.Chunking.ChunkingOptions.GetHashCode() -> int
+override RagDotNet.Chunking.ChunkingOptions.ToString() -> string!
+override RagDotNet.Content.ChunkContent.Equals(object? obj) -> bool
+override RagDotNet.Content.ChunkContent.GetHashCode() -> int
+override RagDotNet.Content.ChunkContent.ToString() -> string!
+override RagDotNet.Documents.DocumentBlock.Equals(object? obj) -> bool
+override RagDotNet.Documents.DocumentBlock.GetHashCode() -> int
+override RagDotNet.Documents.DocumentBlock.ToString() -> string!
+override RagDotNet.Documents.DocumentReadContext.Equals(object? obj) -> bool
+override RagDotNet.Documents.DocumentReadContext.GetHashCode() -> int
+override RagDotNet.Documents.DocumentReadContext.ToString() -> string!
+override RagDotNet.Documents.IngestWarning.Equals(object? obj) -> bool
+override RagDotNet.Documents.IngestWarning.GetHashCode() -> int
+override RagDotNet.Documents.IngestWarning.ToString() -> string!
+override RagDotNet.Documents.OcrCandidate.Equals(object? obj) -> bool
+override RagDotNet.Documents.OcrCandidate.GetHashCode() -> int
+override RagDotNet.Documents.OcrCandidate.ToString() -> string!
+override RagDotNet.Documents.ParsedDocument.Equals(object? obj) -> bool
+override RagDotNet.Documents.ParsedDocument.GetHashCode() -> int
+override RagDotNet.Documents.ParsedDocument.ToString() -> string!
+override RagDotNet.Filtering.RagFilter.AndFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter.AndFilter!
+override RagDotNet.Filtering.RagFilter.AndFilter.Equals(object? obj) -> bool
+override RagDotNet.Filtering.RagFilter.AndFilter.GetHashCode() -> int
+override RagDotNet.Filtering.RagFilter.AndFilter.ToString() -> string!
+override RagDotNet.Filtering.RagFilter.ContainsAnyFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter.ContainsAnyFilter!
+override RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Equals(object? obj) -> bool
+override RagDotNet.Filtering.RagFilter.ContainsAnyFilter.GetHashCode() -> int
+override RagDotNet.Filtering.RagFilter.ContainsAnyFilter.ToString() -> string!
+override RagDotNet.Filtering.RagFilter.ContainsFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter.ContainsFilter!
+override RagDotNet.Filtering.RagFilter.ContainsFilter.Equals(object? obj) -> bool
+override RagDotNet.Filtering.RagFilter.ContainsFilter.GetHashCode() -> int
+override RagDotNet.Filtering.RagFilter.ContainsFilter.ToString() -> string!
+override RagDotNet.Filtering.RagFilter.EqFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter.EqFilter!
+override RagDotNet.Filtering.RagFilter.EqFilter.Equals(object? obj) -> bool
+override RagDotNet.Filtering.RagFilter.EqFilter.GetHashCode() -> int
+override RagDotNet.Filtering.RagFilter.EqFilter.ToString() -> string!
+override RagDotNet.Filtering.RagFilter.Equals(object? obj) -> bool
+override RagDotNet.Filtering.RagFilter.GetHashCode() -> int
+override RagDotNet.Filtering.RagFilter.InFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter.InFilter!
+override RagDotNet.Filtering.RagFilter.InFilter.Equals(object? obj) -> bool
+override RagDotNet.Filtering.RagFilter.InFilter.GetHashCode() -> int
+override RagDotNet.Filtering.RagFilter.InFilter.ToString() -> string!
+override RagDotNet.Filtering.RagFilter.OrFilter.<Clone>$() -> RagDotNet.Filtering.RagFilter.OrFilter!
+override RagDotNet.Filtering.RagFilter.OrFilter.Equals(object? obj) -> bool
+override RagDotNet.Filtering.RagFilter.OrFilter.GetHashCode() -> int
+override RagDotNet.Filtering.RagFilter.OrFilter.ToString() -> string!
+override RagDotNet.Filtering.RagFilter.ToString() -> string!
+override RagDotNet.Generation.AskOptions.Equals(object? obj) -> bool
+override RagDotNet.Generation.AskOptions.GetHashCode() -> int
+override RagDotNet.Generation.AskOptions.ToString() -> string!
+override RagDotNet.Generation.Citation.Equals(object? obj) -> bool
+override RagDotNet.Generation.Citation.GetHashCode() -> int
+override RagDotNet.Generation.Citation.ToString() -> string!
+override RagDotNet.Generation.RagAnswer.Equals(object? obj) -> bool
+override RagDotNet.Generation.RagAnswer.GetHashCode() -> int
+override RagDotNet.Generation.RagAnswer.ToString() -> string!
+override RagDotNet.Generation.RagAnswerUpdate.Equals(object? obj) -> bool
+override RagDotNet.Generation.RagAnswerUpdate.GetHashCode() -> int
+override RagDotNet.Generation.RagAnswerUpdate.ToString() -> string!
+override RagDotNet.Generation.RagPromptContext.Equals(object? obj) -> bool
+override RagDotNet.Generation.RagPromptContext.GetHashCode() -> int
+override RagDotNet.Generation.RagPromptContext.ToString() -> string!
+override RagDotNet.Ingestion.IngestOptions.Equals(object? obj) -> bool
+override RagDotNet.Ingestion.IngestOptions.GetHashCode() -> int
+override RagDotNet.Ingestion.IngestOptions.ToString() -> string!
+override RagDotNet.Ingestion.IngestProgress.Equals(object? obj) -> bool
+override RagDotNet.Ingestion.IngestProgress.GetHashCode() -> int
+override RagDotNet.Ingestion.IngestProgress.ToString() -> string!
+override RagDotNet.Ingestion.IngestResult.Equals(object? obj) -> bool
+override RagDotNet.Ingestion.IngestResult.GetHashCode() -> int
+override RagDotNet.Ingestion.IngestResult.ToString() -> string!
+override RagDotNet.Keyword.KeywordChunk.Equals(object? obj) -> bool
+override RagDotNet.Keyword.KeywordChunk.GetHashCode() -> int
+override RagDotNet.Keyword.KeywordChunk.ToString() -> string!
+override RagDotNet.Keyword.KeywordFilter.Equals(object? obj) -> bool
+override RagDotNet.Keyword.KeywordFilter.GetHashCode() -> int
+override RagDotNet.Keyword.KeywordFilter.ToString() -> string!
+override RagDotNet.Keyword.KeywordHit.Equals(object? obj) -> bool
+override RagDotNet.Keyword.KeywordHit.GetHashCode() -> int
+override RagDotNet.Keyword.KeywordHit.ToString() -> string!
+override RagDotNet.Ocr.DocumentOcrResult.Equals(object? obj) -> bool
+override RagDotNet.Ocr.DocumentOcrResult.GetHashCode() -> int
+override RagDotNet.Ocr.DocumentOcrResult.ToString() -> string!
+override RagDotNet.Ocr.ImageInput.Equals(object? obj) -> bool
+override RagDotNet.Ocr.ImageInput.GetHashCode() -> int
+override RagDotNet.Ocr.ImageInput.ToString() -> string!
+override RagDotNet.Ocr.OcrResult.Equals(object? obj) -> bool
+override RagDotNet.Ocr.OcrResult.GetHashCode() -> int
+override RagDotNet.Ocr.OcrResult.ToString() -> string!
+override RagDotNet.Pipeline.PartitionStats.Equals(object? obj) -> bool
+override RagDotNet.Pipeline.PartitionStats.GetHashCode() -> int
+override RagDotNet.Pipeline.PartitionStats.ToString() -> string!
+override RagDotNet.Pipeline.RagStats.Equals(object? obj) -> bool
+override RagDotNet.Pipeline.RagStats.GetHashCode() -> int
+override RagDotNet.Pipeline.RagStats.ToString() -> string!
+override RagDotNet.Pipeline.ReindexProgress.Equals(object? obj) -> bool
+override RagDotNet.Pipeline.ReindexProgress.GetHashCode() -> int
+override RagDotNet.Pipeline.ReindexProgress.ToString() -> string!
+override RagDotNet.Pipeline.ReindexResult.Equals(object? obj) -> bool
+override RagDotNet.Pipeline.ReindexResult.GetHashCode() -> int
+override RagDotNet.Pipeline.ReindexResult.ToString() -> string!
+override RagDotNet.Retrieval.QueryContext.Equals(object? obj) -> bool
+override RagDotNet.Retrieval.QueryContext.GetHashCode() -> int
+override RagDotNet.Retrieval.QueryContext.ToString() -> string!
+override RagDotNet.Retrieval.RagSearchTool.Description.get -> string!
+override RagDotNet.Retrieval.RagSearchTool.JsonSchema.get -> System.Text.Json.JsonElement
+override RagDotNet.Retrieval.RagSearchTool.Name.get -> string!
+override RagDotNet.Retrieval.RerankResult.Equals(object? obj) -> bool
+override RagDotNet.Retrieval.RerankResult.GetHashCode() -> int
+override RagDotNet.Retrieval.RerankResult.ToString() -> string!
+override RagDotNet.Retrieval.RetrievalOptions.Equals(object? obj) -> bool
+override RagDotNet.Retrieval.RetrievalOptions.GetHashCode() -> int
+override RagDotNet.Retrieval.RetrievalOptions.ToString() -> string!
+override RagDotNet.Retrieval.RetrievedChunk.Equals(object? obj) -> bool
+override RagDotNet.Retrieval.RetrievedChunk.GetHashCode() -> int
+override RagDotNet.Retrieval.RetrievedChunk.ToString() -> string!
+override sealed RagDotNet.Filtering.RagFilter.AndFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
+override sealed RagDotNet.Filtering.RagFilter.ContainsAnyFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
+override sealed RagDotNet.Filtering.RagFilter.ContainsFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
+override sealed RagDotNet.Filtering.RagFilter.EqFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
+override sealed RagDotNet.Filtering.RagFilter.InFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
+override sealed RagDotNet.Filtering.RagFilter.OrFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
+static Microsoft.Extensions.DependencyInjection.RagHybridBuilderExtensions.AddInMemoryKeywordIndex(this RagDotNet.Configuration.IRagBuilder! builder) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.RagHybridBuilderExtensions.AddKeywordIndex<TIndex>(this RagDotNet.Configuration.IRagBuilder! builder) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.RagHybridBuilderExtensions.AddLlmReranker(this RagDotNet.Configuration.IRagBuilder! builder, System.Action<RagDotNet.Retrieval.LlmRerankerOptions!>? configure = null) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.RagHybridBuilderExtensions.AddReranker<TReranker>(this RagDotNet.Configuration.IRagBuilder! builder) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.RagOcrBuilderExtensions.AddDocumentOcrProvider<TProvider>(this RagDotNet.Configuration.IRagBuilder! builder) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.RagOcrBuilderExtensions.AddOcrProvider<TProvider>(this RagDotNet.Configuration.IRagBuilder! builder) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.RagOcrBuilderExtensions.AddPageRenderer<TRenderer>(this RagDotNet.Configuration.IRagBuilder! builder) -> RagDotNet.Configuration.IRagBuilder!
+static Microsoft.Extensions.DependencyInjection.RagServiceCollectionExtensions.AddRag(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<RagDotNet.Configuration.RagOptions!>? configure = null) -> RagDotNet.Configuration.IRagBuilder!
+static RagDotNet.Access.AccessScope.Unpartitioned(RagDotNet.Filtering.RagFilter? filter = null, RagDotNet.Access.RagPermissions permissions = RagDotNet.Access.RagPermissions.All) -> RagDotNet.Access.AccessScope!
+static RagDotNet.Access.AccessScope.operator !=(RagDotNet.Access.AccessScope? left, RagDotNet.Access.AccessScope? right) -> bool
+static RagDotNet.Access.AccessScope.operator ==(RagDotNet.Access.AccessScope? left, RagDotNet.Access.AccessScope? right) -> bool
+static RagDotNet.Chunking.Chunk.operator !=(RagDotNet.Chunking.Chunk? left, RagDotNet.Chunking.Chunk? right) -> bool
+static RagDotNet.Chunking.Chunk.operator ==(RagDotNet.Chunking.Chunk? left, RagDotNet.Chunking.Chunk? right) -> bool
+static RagDotNet.Chunking.ChunkingOptions.operator !=(RagDotNet.Chunking.ChunkingOptions? left, RagDotNet.Chunking.ChunkingOptions? right) -> bool
+static RagDotNet.Chunking.ChunkingOptions.operator ==(RagDotNet.Chunking.ChunkingOptions? left, RagDotNet.Chunking.ChunkingOptions? right) -> bool
+static RagDotNet.Configuration.LlmRerankerBuilderExtensions.AddLlmReranker(this RagDotNet.Configuration.RagPipelineBuilder! builder, System.Action<RagDotNet.Retrieval.LlmRerankerOptions!>? configure = null) -> RagDotNet.Configuration.RagPipelineBuilder!
+static RagDotNet.Content.ChunkContent.operator !=(RagDotNet.Content.ChunkContent? left, RagDotNet.Content.ChunkContent? right) -> bool
+static RagDotNet.Content.ChunkContent.operator ==(RagDotNet.Content.ChunkContent? left, RagDotNet.Content.ChunkContent? right) -> bool
+static RagDotNet.Documents.DocumentBlock.operator !=(RagDotNet.Documents.DocumentBlock? left, RagDotNet.Documents.DocumentBlock? right) -> bool
+static RagDotNet.Documents.DocumentBlock.operator ==(RagDotNet.Documents.DocumentBlock? left, RagDotNet.Documents.DocumentBlock? right) -> bool
+static RagDotNet.Documents.DocumentReadContext.operator !=(RagDotNet.Documents.DocumentReadContext? left, RagDotNet.Documents.DocumentReadContext? right) -> bool
+static RagDotNet.Documents.DocumentReadContext.operator ==(RagDotNet.Documents.DocumentReadContext? left, RagDotNet.Documents.DocumentReadContext? right) -> bool
+static RagDotNet.Documents.DocumentSource.FromFile(string! path, string? documentId = null, string? title = null) -> RagDotNet.Documents.DocumentSource!
+static RagDotNet.Documents.IngestWarning.operator !=(RagDotNet.Documents.IngestWarning? left, RagDotNet.Documents.IngestWarning? right) -> bool
+static RagDotNet.Documents.IngestWarning.operator ==(RagDotNet.Documents.IngestWarning? left, RagDotNet.Documents.IngestWarning? right) -> bool
+static RagDotNet.Documents.OcrCandidate.operator !=(RagDotNet.Documents.OcrCandidate? left, RagDotNet.Documents.OcrCandidate? right) -> bool
+static RagDotNet.Documents.OcrCandidate.operator ==(RagDotNet.Documents.OcrCandidate? left, RagDotNet.Documents.OcrCandidate? right) -> bool
+static RagDotNet.Documents.ParsedDocument.operator !=(RagDotNet.Documents.ParsedDocument? left, RagDotNet.Documents.ParsedDocument? right) -> bool
+static RagDotNet.Documents.ParsedDocument.operator ==(RagDotNet.Documents.ParsedDocument? left, RagDotNet.Documents.ParsedDocument? right) -> bool
+static RagDotNet.Filtering.RagFilter.And(params RagDotNet.Filtering.RagFilter![]! filters) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Filtering.RagFilter.AndFilter.operator !=(RagDotNet.Filtering.RagFilter.AndFilter? left, RagDotNet.Filtering.RagFilter.AndFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.AndFilter.operator ==(RagDotNet.Filtering.RagFilter.AndFilter? left, RagDotNet.Filtering.RagFilter.AndFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.Contains(string! field, string! value) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Filtering.RagFilter.ContainsAny(string! field, System.Collections.Generic.IEnumerable<string!>! values) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Filtering.RagFilter.ContainsAnyFilter.operator !=(RagDotNet.Filtering.RagFilter.ContainsAnyFilter? left, RagDotNet.Filtering.RagFilter.ContainsAnyFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.ContainsAnyFilter.operator ==(RagDotNet.Filtering.RagFilter.ContainsAnyFilter? left, RagDotNet.Filtering.RagFilter.ContainsAnyFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.ContainsFilter.operator !=(RagDotNet.Filtering.RagFilter.ContainsFilter? left, RagDotNet.Filtering.RagFilter.ContainsFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.ContainsFilter.operator ==(RagDotNet.Filtering.RagFilter.ContainsFilter? left, RagDotNet.Filtering.RagFilter.ContainsFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.Eq(string! field, object! value) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Filtering.RagFilter.EqFilter.operator !=(RagDotNet.Filtering.RagFilter.EqFilter? left, RagDotNet.Filtering.RagFilter.EqFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.EqFilter.operator ==(RagDotNet.Filtering.RagFilter.EqFilter? left, RagDotNet.Filtering.RagFilter.EqFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.In(string! field, System.Collections.Generic.IEnumerable<object!>! values) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Filtering.RagFilter.InFilter.operator !=(RagDotNet.Filtering.RagFilter.InFilter? left, RagDotNet.Filtering.RagFilter.InFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.InFilter.operator ==(RagDotNet.Filtering.RagFilter.InFilter? left, RagDotNet.Filtering.RagFilter.InFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.Or(params RagDotNet.Filtering.RagFilter![]! filters) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Filtering.RagFilter.OrFilter.operator !=(RagDotNet.Filtering.RagFilter.OrFilter? left, RagDotNet.Filtering.RagFilter.OrFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.OrFilter.operator ==(RagDotNet.Filtering.RagFilter.OrFilter? left, RagDotNet.Filtering.RagFilter.OrFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.operator !=(RagDotNet.Filtering.RagFilter? left, RagDotNet.Filtering.RagFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.operator &(RagDotNet.Filtering.RagFilter! left, RagDotNet.Filtering.RagFilter! right) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Filtering.RagFilter.operator ==(RagDotNet.Filtering.RagFilter? left, RagDotNet.Filtering.RagFilter? right) -> bool
+static RagDotNet.Filtering.RagFilter.operator |(RagDotNet.Filtering.RagFilter! left, RagDotNet.Filtering.RagFilter! right) -> RagDotNet.Filtering.RagFilter!
+static RagDotNet.Generation.AskOptions.operator !=(RagDotNet.Generation.AskOptions? left, RagDotNet.Generation.AskOptions? right) -> bool
+static RagDotNet.Generation.AskOptions.operator ==(RagDotNet.Generation.AskOptions? left, RagDotNet.Generation.AskOptions? right) -> bool
+static RagDotNet.Generation.Citation.operator !=(RagDotNet.Generation.Citation? left, RagDotNet.Generation.Citation? right) -> bool
+static RagDotNet.Generation.Citation.operator ==(RagDotNet.Generation.Citation? left, RagDotNet.Generation.Citation? right) -> bool
+static RagDotNet.Generation.DefaultRagPromptBuilder.NotAnsweredText.get -> string!
+static RagDotNet.Generation.RagAnswer.operator !=(RagDotNet.Generation.RagAnswer? left, RagDotNet.Generation.RagAnswer? right) -> bool
+static RagDotNet.Generation.RagAnswer.operator ==(RagDotNet.Generation.RagAnswer? left, RagDotNet.Generation.RagAnswer? right) -> bool
+static RagDotNet.Generation.RagAnswerUpdate.operator !=(RagDotNet.Generation.RagAnswerUpdate? left, RagDotNet.Generation.RagAnswerUpdate? right) -> bool
+static RagDotNet.Generation.RagAnswerUpdate.operator ==(RagDotNet.Generation.RagAnswerUpdate? left, RagDotNet.Generation.RagAnswerUpdate? right) -> bool
+static RagDotNet.Generation.RagPromptContext.operator !=(RagDotNet.Generation.RagPromptContext? left, RagDotNet.Generation.RagPromptContext? right) -> bool
+static RagDotNet.Generation.RagPromptContext.operator ==(RagDotNet.Generation.RagPromptContext? left, RagDotNet.Generation.RagPromptContext? right) -> bool
+static RagDotNet.Ingestion.IngestOptions.operator !=(RagDotNet.Ingestion.IngestOptions? left, RagDotNet.Ingestion.IngestOptions? right) -> bool
+static RagDotNet.Ingestion.IngestOptions.operator ==(RagDotNet.Ingestion.IngestOptions? left, RagDotNet.Ingestion.IngestOptions? right) -> bool
+static RagDotNet.Ingestion.IngestProgress.operator !=(RagDotNet.Ingestion.IngestProgress? left, RagDotNet.Ingestion.IngestProgress? right) -> bool
+static RagDotNet.Ingestion.IngestProgress.operator ==(RagDotNet.Ingestion.IngestProgress? left, RagDotNet.Ingestion.IngestProgress? right) -> bool
+static RagDotNet.Ingestion.IngestResult.operator !=(RagDotNet.Ingestion.IngestResult? left, RagDotNet.Ingestion.IngestResult? right) -> bool
+static RagDotNet.Ingestion.IngestResult.operator ==(RagDotNet.Ingestion.IngestResult? left, RagDotNet.Ingestion.IngestResult? right) -> bool
+static RagDotNet.Keyword.KeywordChunk.operator !=(RagDotNet.Keyword.KeywordChunk? left, RagDotNet.Keyword.KeywordChunk? right) -> bool
+static RagDotNet.Keyword.KeywordChunk.operator ==(RagDotNet.Keyword.KeywordChunk? left, RagDotNet.Keyword.KeywordChunk? right) -> bool
+static RagDotNet.Keyword.KeywordFilter.All.get -> RagDotNet.Keyword.KeywordFilter!
+static RagDotNet.Keyword.KeywordFilter.operator !=(RagDotNet.Keyword.KeywordFilter? left, RagDotNet.Keyword.KeywordFilter? right) -> bool
+static RagDotNet.Keyword.KeywordFilter.operator ==(RagDotNet.Keyword.KeywordFilter? left, RagDotNet.Keyword.KeywordFilter? right) -> bool
+static RagDotNet.Keyword.KeywordHit.operator !=(RagDotNet.Keyword.KeywordHit? left, RagDotNet.Keyword.KeywordHit? right) -> bool
+static RagDotNet.Keyword.KeywordHit.operator ==(RagDotNet.Keyword.KeywordHit? left, RagDotNet.Keyword.KeywordHit? right) -> bool
+static RagDotNet.Ocr.DocumentOcrResult.operator !=(RagDotNet.Ocr.DocumentOcrResult? left, RagDotNet.Ocr.DocumentOcrResult? right) -> bool
+static RagDotNet.Ocr.DocumentOcrResult.operator ==(RagDotNet.Ocr.DocumentOcrResult? left, RagDotNet.Ocr.DocumentOcrResult? right) -> bool
+static RagDotNet.Ocr.ImageInput.operator !=(RagDotNet.Ocr.ImageInput? left, RagDotNet.Ocr.ImageInput? right) -> bool
+static RagDotNet.Ocr.ImageInput.operator ==(RagDotNet.Ocr.ImageInput? left, RagDotNet.Ocr.ImageInput? right) -> bool
+static RagDotNet.Ocr.OcrResult.operator !=(RagDotNet.Ocr.OcrResult? left, RagDotNet.Ocr.OcrResult? right) -> bool
+static RagDotNet.Ocr.OcrResult.operator ==(RagDotNet.Ocr.OcrResult? left, RagDotNet.Ocr.OcrResult? right) -> bool
+static RagDotNet.Pipeline.PartitionStats.operator !=(RagDotNet.Pipeline.PartitionStats? left, RagDotNet.Pipeline.PartitionStats? right) -> bool
+static RagDotNet.Pipeline.PartitionStats.operator ==(RagDotNet.Pipeline.PartitionStats? left, RagDotNet.Pipeline.PartitionStats? right) -> bool
+static RagDotNet.Pipeline.RagStats.operator !=(RagDotNet.Pipeline.RagStats? left, RagDotNet.Pipeline.RagStats? right) -> bool
+static RagDotNet.Pipeline.RagStats.operator ==(RagDotNet.Pipeline.RagStats? left, RagDotNet.Pipeline.RagStats? right) -> bool
+static RagDotNet.Pipeline.ReindexProgress.operator !=(RagDotNet.Pipeline.ReindexProgress? left, RagDotNet.Pipeline.ReindexProgress? right) -> bool
+static RagDotNet.Pipeline.ReindexProgress.operator ==(RagDotNet.Pipeline.ReindexProgress? left, RagDotNet.Pipeline.ReindexProgress? right) -> bool
+static RagDotNet.Pipeline.ReindexResult.operator !=(RagDotNet.Pipeline.ReindexResult? left, RagDotNet.Pipeline.ReindexResult? right) -> bool
+static RagDotNet.Pipeline.ReindexResult.operator ==(RagDotNet.Pipeline.ReindexResult? left, RagDotNet.Pipeline.ReindexResult? right) -> bool
+static RagDotNet.Retrieval.QueryContext.operator !=(RagDotNet.Retrieval.QueryContext? left, RagDotNet.Retrieval.QueryContext? right) -> bool
+static RagDotNet.Retrieval.QueryContext.operator ==(RagDotNet.Retrieval.QueryContext? left, RagDotNet.Retrieval.QueryContext? right) -> bool
+static RagDotNet.Retrieval.RagSearchTool.NoResultsText.get -> string!
+static RagDotNet.Retrieval.RagSearchToolExtensions.AsSearchTool(this RagDotNet.Pipeline.IRagPipeline! pipeline, RagDotNet.Retrieval.RagSearchToolOptions? options = null) -> RagDotNet.Retrieval.RagSearchTool!
+static RagDotNet.Retrieval.RerankResult.operator !=(RagDotNet.Retrieval.RerankResult? left, RagDotNet.Retrieval.RerankResult? right) -> bool
+static RagDotNet.Retrieval.RerankResult.operator ==(RagDotNet.Retrieval.RerankResult? left, RagDotNet.Retrieval.RerankResult? right) -> bool
+static RagDotNet.Retrieval.RetrievalOptions.operator !=(RagDotNet.Retrieval.RetrievalOptions? left, RagDotNet.Retrieval.RetrievalOptions? right) -> bool
+static RagDotNet.Retrieval.RetrievalOptions.operator ==(RagDotNet.Retrieval.RetrievalOptions? left, RagDotNet.Retrieval.RetrievalOptions? right) -> bool
+static RagDotNet.Retrieval.RetrievedChunk.operator !=(RagDotNet.Retrieval.RetrievedChunk? left, RagDotNet.Retrieval.RetrievedChunk? right) -> bool
+static RagDotNet.Retrieval.RetrievedChunk.operator ==(RagDotNet.Retrieval.RetrievedChunk? left, RagDotNet.Retrieval.RetrievedChunk? right) -> bool
+virtual RagDotNet.Filtering.RagFilter.EqualityContract.get -> System.Type!
+virtual RagDotNet.Filtering.RagFilter.Equals(RagDotNet.Filtering.RagFilter? other) -> bool
+virtual RagDotNet.Filtering.RagFilter.PrintMembers(System.Text.StringBuilder! builder) -> bool
