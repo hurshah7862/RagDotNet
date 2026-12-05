@@ -93,15 +93,30 @@ internal sealed class InMemoryIngestionJobStore : IIngestionJobStore
         }
     }
 
+    /// <summary>
+    /// Real time a renewal takes to return after its write is visible, as a database round trip does; zero by default. A test
+    /// sets it to make sure it does not race the engine, which starts waiting for the next renewal only once this returns.
+    /// </summary>
+    public TimeSpan RenewLatency { get; set; }
+
     public ValueTask<LeaseRenewal> RenewAsync(string jobId, string owner, DateTimeOffset now, DateTimeOffset leaseUntil, CancellationToken cancellationToken = default)
     {
+        LeaseRenewal result;
         lock (_gate)
         {
             Check();
             if (!_rows.TryGetValue(jobId, out var row) || row.LeaseOwner != owner || !IsLive(row, now)) return new(LeaseRenewal.Lost);
             _rows[jobId] = row with { LeaseExpiresAt = leaseUntil };
-            return new(row.CancelRequested ? LeaseRenewal.CancelRequested : LeaseRenewal.Held);
+            result = row.CancelRequested ? LeaseRenewal.CancelRequested : LeaseRenewal.Held;
         }
+
+        return RenewLatency <= TimeSpan.Zero ? new(result) : AfterLatencyAsync(result, cancellationToken);
+    }
+
+    private async ValueTask<LeaseRenewal> AfterLatencyAsync(LeaseRenewal result, CancellationToken cancellationToken)
+    {
+        await Task.Delay(RenewLatency, cancellationToken);
+        return result;
     }
 
     public ValueTask<bool> UpdateAsync(string jobId, string owner, IngestionJobUpdate update, CancellationToken cancellationToken = default)

@@ -41,10 +41,13 @@ public sealed partial class DurableIngestionJobQueueTests : IAsyncLifetime
 
     private readonly string _dir = Path.Combine(Path.GetTempPath(), "ragdotnet-durable-tests-" + Guid.NewGuid().ToString("N"));
     private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
+    private readonly TimerCountingTimeProvider _timers;
     private readonly InMemoryIngestionJobStore _store = new();
     private readonly InMemoryVectorStore _vectors = new();
     private readonly List<DurableIngestionJobQueue> _queues = [];
     private readonly List<ListLogger<DurableIngestionJobQueue>> _logs = [];
+
+    public DurableIngestionJobQueueTests() => _timers = new(_time);
 
     public ValueTask InitializeAsync() => default;
 
@@ -83,7 +86,7 @@ public sealed partial class DurableIngestionJobQueueTests : IAsyncLifetime
         var wrapped = Options.Create(options);
         var log = new ListLogger<DurableIngestionJobQueue>();
         _logs.Add(log);
-        var queue = new DurableIngestionJobQueue(_store, new IngestionJobRunner(admin, wrapped), wrapped, _time, log);
+        var queue = new DurableIngestionJobQueue(_store, new IngestionJobRunner(admin, wrapped), wrapped, _timers, log);
         _queues.Add(queue);
         if (start) await queue.StartAsync(Ct);
         return new Engine(queue, admin, log);
