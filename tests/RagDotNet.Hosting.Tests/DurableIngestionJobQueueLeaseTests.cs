@@ -130,8 +130,17 @@ public sealed partial class DurableIngestionJobQueueTests
 
         for (var i = 0; i < 6; i++)
         {
-            _time.Advance(Renewal);
+            // Advance only once the engine waits for renewal i + 1; advancing earlier would schedule that wait from the
+            // later time, and this advance would not end it.
             var deadline = DateTime.UtcNow.AddSeconds(10);
+            while (_timers.Created(Renewal) <= i)
+            {
+                Assert.True(DateTime.UtcNow < deadline, $"The engine did not wait for renewal {i + 1}. " + await DiagnosticsAsync("j1"));
+                await Task.Delay(10, Ct);
+            }
+
+            _time.Advance(Renewal);
+            deadline = DateTime.UtcNow.AddSeconds(10);
             while ((await _store.GetAsync("j1", Ct))!.LeaseExpiresAt <= _time.GetUtcNow() + Lease - Renewal)
             {
                 Assert.True(DateTime.UtcNow < deadline, "The lease was not renewed. " + await DiagnosticsAsync("j1"));
