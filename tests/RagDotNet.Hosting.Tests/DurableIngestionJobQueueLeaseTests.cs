@@ -120,6 +120,7 @@ public sealed partial class DurableIngestionJobQueueTests
     [Fact]
     public async Task Lease_is_renewed_while_an_attempt_runs()
     {
+        _store.RenewLatency = TimeSpan.FromMilliseconds(100);
         var gated = Gated();
         var a = await EngineAsync(gated);
         var b = await EngineAsync(start: false);
