@@ -20,7 +20,7 @@ jobs:
       RAGDOTNET_TESSDATA: /usr/share/tesseract-ocr/5/tessdata
     steps:
       # Full history: MinVer needs the tag and its history to version the packages.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -34,7 +34,7 @@ jobs:
             exit 1
           }
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
           dotnet-version: 8.0.x
@@ -87,7 +87,7 @@ jobs:
       - name: Check packages
         run: dotnet run eng/check-packages.cs -- artifacts/packages --version "${GITHUB_REF_NAME#v}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages
           path: artifacts/packages/*
@@ -109,16 +109,16 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: true
       SMOKE_REQUIRE_OCR: 1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: ./.github/actions/sqlite-vec
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
           dotnet-version: 8.0.x
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: packages
           path: artifacts/packages
@@ -163,11 +163,11 @@ jobs:
       id-token: write # trusted publishing: nuget.org exchanges this job's OIDC token for a short-lived API key
     steps:
       # Only for `dotnet nuget push`: nothing is built here, so the repository is not checked out.
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: packages
           path: artifacts/packages

@@ -6,7 +6,7 @@ runs:
   using: composite
   steps:
     - name: Cache sqlite-vec natives
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: src/RagDotNet.VectorData.Sqlite/natives
         key: sqlite-vec-${{ runner.os }}-${{ hashFiles('src/RagDotNet.VectorData.Sqlite/RagDotNet.VectorData.Sqlite.csproj') }}
