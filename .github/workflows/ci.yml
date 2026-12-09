@@ -242,6 +242,9 @@ jobs:
     # The only job that loads the osx-arm64 sqlite-vec native (macos-latest is Apple Silicon).
     runs-on: macos-latest
     timeout-minutes: 20
+    # Non-blocking: hosted macOS arm64 runners are often unavailable, and a job that never
+    # gets a runner fails. Not a required check in the main ruleset either; watch it by hand.
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
