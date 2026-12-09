@@ -237,92 +237,16 @@ jobs:
           RAGDOTNET_STORES_REQUIRED: 1
         run: dotnet test --project tests/RagDotNet.StoreTests --no-build --configuration Release --framework ${{ matrix.framework }} --filter-class "RagDotNet.StoreTests.Stores.Sqlite*" --minimum-expected-tests 78
 
-  macos:
-    name: macOS SQLite tests (${{ matrix.framework }})
-    # The only job that loads the osx-arm64 sqlite-vec native (macos-latest is Apple Silicon).
-    runs-on: macos-latest
-    timeout-minutes: 20
-    # Non-blocking: hosted macOS arm64 runners are often unavailable, and a job that never gets a
-    # runner fails. No macOS check is required in the main ruleset either; watch them by hand.
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        framework: [net8.0, net10.0]
-    env:
-      DOTNET_NOLOGO: true
-      DOTNET_CLI_TELEMETRY_OPTOUT: true
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: ./.github/actions/sqlite-vec
-
-      - uses: actions/setup-dotnet@v6
-        with:
-          global-json-file: global.json
-          dotnet-version: 8.0.x
-
-      - name: Build
-        run: |
-          dotnet build tests/RagDotNet.VectorData.Sqlite.Tests --configuration Release
-          dotnet build tests/RagDotNet.StoreTests --configuration Release
-
-      - name: Test SQLite connector (${{ matrix.framework }})
-        run: dotnet test --project tests/RagDotNet.VectorData.Sqlite.Tests --no-build --configuration Release --framework ${{ matrix.framework }}
-
-      - name: Test store suite on SQLite (${{ matrix.framework }})
-        env:
-          RAGDOTNET_STORES_REQUIRED: 1
-        run: dotnet test --project tests/RagDotNet.StoreTests --no-build --configuration Release --framework ${{ matrix.framework }} --filter-class "RagDotNet.StoreTests.Stores.Sqlite*" --minimum-expected-tests 78
-
-  macos-ocr:
-    name: macOS OCR tests (${{ matrix.framework }})
-    # Tesseract from Homebrew, found by RagDotNet.Ocr.Tesseract in /opt/homebrew/lib (macos-latest is Apple Silicon).
-    runs-on: macos-latest
-    timeout-minutes: 20
-    # Non-blocking, like the macOS SQLite job above.
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        framework: [net8.0, net10.0]
-    env:
-      DOTNET_NOLOGO: true
-      DOTNET_CLI_TELEMETRY_OPTOUT: true
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: ./.github/actions/sqlite-vec
-
-      - uses: actions/setup-dotnet@v6
-        with:
-          global-json-file: global.json
-          dotnet-version: 8.0.x
-
-      # Homebrew's tesseract formula includes the English language data.
-      - name: Install Tesseract
-        run: |
-          brew install tesseract
-          echo "RAGDOTNET_TESSDATA=$(brew --prefix)/share/tessdata" >> "$GITHUB_ENV"
-
-      - name: Build
-        run: dotnet build tests/RagDotNet.Ocr.Tests --configuration Release
-
-      - name: Test OCR (${{ matrix.framework }})
-        run: dotnet test --project tests/RagDotNet.Ocr.Tests --no-build --configuration Release --framework ${{ matrix.framework }}
-
   package-smoke:
     name: Package smoke test (${{ matrix.os }})
     # Installs the packages the build job packed into a fresh app and uses every one of them, on net8.0 and net10.0.
     needs: build-and-test
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
-    # The macOS leg is non-blocking, like the macOS SQLite job above; Linux and Windows still block.
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]  # macOS: macos.yml
     env:
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -347,12 +271,6 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
           echo "RAGDOTNET_TESSDATA=/usr/share/tesseract-ocr/5/tessdata" >> "$GITHUB_ENV"
-
-      - name: Install Tesseract (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          brew install tesseract
-          echo "RAGDOTNET_TESSDATA=$(brew --prefix)/share/tessdata" >> "$GITHUB_ENV"
 
       # Tesseract itself is included in the package on Windows; only the language data is downloaded.
       - name: Download English language data (Windows)
