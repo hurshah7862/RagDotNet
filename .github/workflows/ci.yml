@@ -242,8 +242,8 @@ jobs:
     # The only job that loads the osx-arm64 sqlite-vec native (macos-latest is Apple Silicon).
     runs-on: macos-latest
     timeout-minutes: 20
-    # Non-blocking: hosted macOS arm64 runners are often unavailable, and a job that never
-    # gets a runner fails. Not a required check in the main ruleset either; watch it by hand.
+    # Non-blocking: hosted macOS arm64 runners are often unavailable, and a job that never gets a
+    # runner fails. No macOS check is required in the main ruleset either; watch them by hand.
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -280,6 +280,8 @@ jobs:
     # Tesseract from Homebrew, found by RagDotNet.Ocr.Tesseract in /opt/homebrew/lib (macos-latest is Apple Silicon).
     runs-on: macos-latest
     timeout-minutes: 20
+    # Non-blocking, like the macOS SQLite job above.
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
@@ -315,6 +317,8 @@ jobs:
     needs: build-and-test
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    # The macOS leg is non-blocking, like the macOS SQLite job above; Linux and Windows still block.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
