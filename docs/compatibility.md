@@ -51,7 +51,9 @@ The text RagDotNet embeds for a chunk (its heading path and its text) follows th
 
 ## Frameworks
 
-Every package targets net8.0 and net10.0. A minor release may add a target framework.
+Every package targets net8.0 and net10.0, and keeps both for all of 1.x: an app on .NET 8 can take every 1.x update. Removing a target framework is a breaking change, so it waits for 2.0. A minor release may add one.
+
+Microsoft ended support for .NET 8 in November 2026. RagDotNet keeps building and testing on it so that apps still on .NET 8 are not stranded, but security fixes for the runtime itself come only from moving to a supported .NET version.
 
 ## How the promises are checked
 
