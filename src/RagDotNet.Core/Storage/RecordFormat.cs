@@ -23,7 +23,7 @@ internal static class RecordFormat
     public static Dictionary<string, object?> Check(Dictionary<string, object?> record, string collection)
     {
         var found = record.TryGetValue(Field, out var v) && v is not null ? Convert.ToInt32(v, CultureInfo.InvariantCulture) : 0;
-        if (found > Current) throw new RagFormatException($"A record in collection '{collection}'", found, Current);
+        if (found > Current || found == 0) throw new RagFormatException($"A record in collection '{collection}'", found, Current);
         return record;
     }
 }
