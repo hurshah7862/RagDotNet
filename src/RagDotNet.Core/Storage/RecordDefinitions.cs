@@ -16,7 +16,6 @@ internal static class RecordDefinitions
             new VectorStoreDataProperty("DocumentId", typeof(string)) { IsIndexed = true },
             new VectorStoreDataProperty("Partition", typeof(string)) { IsIndexed = true },
             new VectorStoreDataProperty("ChunkIndex", typeof(int)),
-            new VectorStoreDataProperty(RecordFormat.Field, typeof(int)),
         };
         if (o.ContentStorage != ContentStorageMode.External)
             props.Add(new VectorStoreDataProperty("Text", typeof(string)) { IsFullTextIndexed = true });
@@ -44,7 +43,6 @@ internal static class RecordDefinitions
             new VectorStoreKeyProperty("Key", KeyClrType(o.KeyType)),
             new VectorStoreDataProperty("DocumentId", typeof(string)) { IsIndexed = true },
             new VectorStoreDataProperty("Partition", typeof(string)) { IsIndexed = true },
-            new VectorStoreDataProperty(RecordFormat.Field, typeof(int)),
         };
         foreach (var (name, type) in o.Metadata.Fields)
             props.Add(new VectorStoreDataProperty(MetaName(name), StoredType(type)) { IsIndexed = true });
