@@ -32,6 +32,8 @@ jobs:
           global-json-file: global.json
           dotnet-version: 8.0.x
 
+      - uses: ./.github/actions/apt-ubuntu-archive
+
       - name: Install Tesseract
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
 
@@ -95,6 +97,8 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
+      - uses: ./.github/actions/apt-ubuntu-archive
 
       - name: Install Tesseract
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
@@ -265,6 +269,9 @@ jobs:
         with:
           name: packages
           path: artifacts/packages
+
+      - uses: ./.github/actions/apt-ubuntu-archive
+        if: runner.os == 'Linux'
 
       - name: Install Tesseract (Linux)
         if: runner.os == 'Linux'

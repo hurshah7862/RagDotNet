@@ -1,0 +1,27 @@
+name: Ubuntu archive for apt
+description: >-
+  Makes sure apt can install from the Ubuntu archive. Some hosted ubuntu-26.04 images (20261207) ship with only
+  packages.microsoft.com configured, so apt-get can't find tesseract-ocr; on those, this adds the archive (main and
+  universe, with updates and security). Elsewhere it changes nothing. Run it before apt-get update.
+runs:
+  using: composite
+  steps:
+    - name: Add the Ubuntu archive if apt has none
+      shell: bash
+      run: |
+        if grep -rqsE 'archive\.ubuntu\.com|ports\.ubuntu\.com|security\.ubuntu\.com|apt-mirrors\.txt' \
+            /etc/apt/sources.list /etc/apt/sources.list.d/; then
+          echo "apt already has an Ubuntu archive source."
+          exit 0
+        fi
+        . /etc/os-release
+        if [ "$(dpkg --print-architecture)" = amd64 ]; then uri=http://archive.ubuntu.com/ubuntu; else uri=http://ports.ubuntu.com/ubuntu-ports; fi
+        keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+        echo "::warning::No Ubuntu archive in apt's sources on this runner image; adding $uri ($VERSION_CODENAME)."
+        {
+          echo "Types: deb"
+          echo "URIs: $uri"
+          echo "Suites: $VERSION_CODENAME $VERSION_CODENAME-updates $VERSION_CODENAME-security"
+          echo "Components: main universe"
+          if [ -f "$keyring" ]; then echo "Signed-By: $keyring"; fi
+        } | sudo tee /etc/apt/sources.list.d/ubuntu-archive.sources
