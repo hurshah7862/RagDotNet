@@ -1,0 +1,152 @@
+name: CI (macOS)
+
+# The macOS jobs, apart from CI so that a shortage of hosted macOS arm64 runners (a job that never gets one is cancelled,
+# which fails its run) leaves CI's own status green. None of these checks is required in the main ruleset; watch them by
+# hand. publish.yml still tests macOS before every release.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS SQLite tests (${{ matrix.framework }})
+    # The only job that loads the osx-arm64 sqlite-vec native (macos-latest is Apple Silicon).
+    runs-on: macos-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [net8.0, net10.0]
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/sqlite-vec
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 8.0.x
+
+      - name: Build
+        run: |
+          dotnet build tests/RagDotNet.VectorData.Sqlite.Tests --configuration Release
+          dotnet build tests/RagDotNet.StoreTests --configuration Release
+
+      - name: Test SQLite connector (${{ matrix.framework }})
+        run: dotnet test --project tests/RagDotNet.VectorData.Sqlite.Tests --no-build --configuration Release --framework ${{ matrix.framework }}
+
+      - name: Test store suite on SQLite (${{ matrix.framework }})
+        env:
+          RAGDOTNET_STORES_REQUIRED: 1
+        run: dotnet test --project tests/RagDotNet.StoreTests --no-build --configuration Release --framework ${{ matrix.framework }} --filter-class "RagDotNet.StoreTests.Stores.Sqlite*" --minimum-expected-tests 78
+
+  macos-ocr:
+    name: macOS OCR tests (${{ matrix.framework }})
+    # Tesseract from Homebrew, found by RagDotNet.Ocr.Tesseract in /opt/homebrew/lib (macos-latest is Apple Silicon).
+    runs-on: macos-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [net8.0, net10.0]
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/sqlite-vec
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 8.0.x
+
+      # Homebrew's tesseract formula includes the English language data.
+      - name: Install Tesseract
+        run: |
+          brew install tesseract
+          echo "RAGDOTNET_TESSDATA=$(brew --prefix)/share/tessdata" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: dotnet build tests/RagDotNet.Ocr.Tests --configuration Release
+
+      - name: Test OCR (${{ matrix.framework }})
+        run: dotnet test --project tests/RagDotNet.Ocr.Tests --no-build --configuration Release --framework ${{ matrix.framework }}
+
+  # The smoke test installs packed packages, and a job can't use another workflow's artifacts, so this packs them the
+  # same way CI's build job does.
+  pack:
+    name: Pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      # Full history, so MinVer versions the packages from the latest v* tag.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/sqlite-vec
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 8.0.x
+
+      - name: Build
+        run: dotnet build --configuration Release
+
+      - name: Pack
+        run: dotnet pack --no-build --configuration Release --output artifacts/packages
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: artifacts/packages/*
+          retention-days: 7
+
+  package-smoke:
+    name: Package smoke test (macos-latest)
+    # Installs the packed packages into a fresh app and uses every one of them, on net8.0 and net10.0.
+    needs: pack
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      SMOKE_REQUIRE_OCR: 1
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/sqlite-vec
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 8.0.x
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: artifacts/packages
+
+      - name: Install Tesseract
+        run: |
+          brew install tesseract
+          echo "RAGDOTNET_TESSDATA=$(brew --prefix)/share/tessdata" >> "$GITHUB_ENV"
+
+      - name: Smoke test (net8.0, net10.0)
+        shell: pwsh
+        run: ./eng/package-smoke/run.ps1 -Packages artifacts/packages
