@@ -16,6 +16,8 @@ public sealed class SqliteFixture : StoreFixture
 
     public override bool NativeHybrid => true;
 
+    public override bool FixedSchema => true;
+
     public override ValueTask InitializeAsync()
     {
         Directory.CreateDirectory(_dir);
