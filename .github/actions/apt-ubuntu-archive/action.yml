@@ -9,7 +9,7 @@ runs:
     - name: Add the Ubuntu archive if apt has none
       shell: bash
       run: |
-        if false && grep -rqsE 'archive\.ubuntu\.com|ports\.ubuntu\.com|security\.ubuntu\.com|apt-mirrors\.txt' \
+        if grep -rqsE 'archive\.ubuntu\.com|ports\.ubuntu\.com|security\.ubuntu\.com|apt-mirrors\.txt' \
             /etc/apt/sources.list /etc/apt/sources.list.d/; then
           echo "apt already has an Ubuntu archive source."
           exit 0
