@@ -16,6 +16,8 @@ public sealed class PgVectorFixture : StoreFixture
     // PostgresCollection implements IKeywordHybridSearchable (PostgreSQL full-text search).
     public override bool NativeHybrid => true;
 
+    public override bool FixedSchema => true;
+
     public override async ValueTask InitializeAsync()
     {
         (_connectionString, UnavailableReason) = await Containers.Postgres.GetAsync();

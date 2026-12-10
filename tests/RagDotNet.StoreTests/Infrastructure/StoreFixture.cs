@@ -15,6 +15,12 @@ public abstract class StoreFixture : IAsyncLifetime
     /// <summary>True when the store offers native hybrid search, so retrieval reports the "native" hybrid path instead of "index".</summary>
     public virtual bool NativeHybrid => false;
 
+    /// <summary>
+    /// True when a collection's fields are fixed when it is created (a SQL table), so a field RagDotNet added later is missing
+    /// from a collection an older version created. False when records carry whatever fields they were written with.
+    /// </summary>
+    public virtual bool FixedSchema => false;
+
     /// <summary>Why the store could not start, or null when it is available.</summary>
     public string? UnavailableReason { get; protected set; }
 

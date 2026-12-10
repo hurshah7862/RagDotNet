@@ -43,11 +43,14 @@ public abstract partial class StoreSuite<TFixture> : IClassFixture<TFixture>, IA
 
     protected static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    protected RagPipelineBuilder Builder(Action<RagOptions>? configure = null, IEmbeddingGenerator<string, Embedding<float>>? embedder = null) =>
+    protected RagPipelineBuilder Builder(
+        Action<RagOptions>? configure = null,
+        IEmbeddingGenerator<string, Embedding<float>>? embedder = null,
+        VectorStore? store = null) =>
         new RagPipelineBuilder()
             .UseEmbeddingGenerator(embedder ?? new FakeEmbeddingGenerator(Dimensions))
             .UseChatClient(new FakeChatClient())
-            .UseVectorStore(Store, Collection, Dimensions)
+            .UseVectorStore(store ?? Store, Collection, Dimensions)
             .Configure(o =>
             {
                 o.KeyType = KeyType;

@@ -19,6 +19,8 @@ public sealed class SqlServerFixture : StoreFixture
     // SqlServerCollection implements IKeywordHybridSearchable (FREETEXTTABLE over the full-text index, fused with the vector search).
     public override bool NativeHybrid => true;
 
+    public override bool FixedSchema => true;
+
     public override async ValueTask InitializeAsync()
     {
         (_connectionString, UnavailableReason) = await Containers.SqlServer.GetAsync();
