@@ -2,6 +2,8 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <Description>Lucene.NET keyword index for RagDotNet hybrid search: a persisted BM25 index on disk, for large corpora or when the in-memory index's startup build is too slow. Built on Lucene.NET 4.8 (prerelease), so this package is a preview.</Description>
+    <!-- A preview is outside the 1.x API promise, and its versions are 1.0.0-preview, so there is no 1.0.0 to compare with. -->
+    <EnablePackageValidation>false</EnablePackageValidation>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Lucene.Net" />

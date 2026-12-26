@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-ragdotnet-v1-release-design.md`
 
-**Status (2026-12-09):** Tasks 1–9 done (PRs #39–#50); `v1.0.0-rc.1` published 2026-12-04. Task 10 waits for two weeks of feedback, so 2026-12-18 at the earliest. Since rc.1, `main` has only test, CI and docs changes.
+**Status (2026-12-26):** Done. Tasks 1–9 shipped as `v1.0.0-rc.1` on 2026-12-04 (PRs #39–#50). Task 10: no issues were filed in the feedback period; after rc.1, `main` changed only tests, CI, docs and dependencies (#60: .NET 10.0.16 for CVE-2026-128145), so `v1.0.0` was tagged on 2026-12-26 from the rc.1 API. The follow-ups (package validation, `versions.txt`, README) are in the PR that merges once 1.0.0 is on nuget.org.
 
 ## Global Constraints
 
@@ -98,5 +98,5 @@
 
 ### Task 10: Release 1.0.0 (after at least two weeks of feedback; owner approval)
 
-- [ ] Fixes only; an API change means an rc.2 instead.
-- [ ] Tag `v1.0.0`; release; then turn on package validation with `PackageValidationBaselineVersion` 1.0.0 for the 11 stable packages, add `1.0.0` to `versions.txt`, and update README to 1.0.
+- [x] Fixes only; an API change means an rc.2 instead.
+- [x] Tag `v1.0.0`; release; then turn on package validation with `PackageValidationBaselineVersion` 1.0.0 for the 11 stable packages, add `1.0.0` to `versions.txt`, and update README to 1.0.
