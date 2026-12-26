@@ -148,8 +148,8 @@ jobs:
         shell: pwsh
         run: ./eng/package-smoke/run.ps1 -Packages artifacts/packages
 
-  # Its own job so that the publish job can tell its result apart. Hosted macOS arm64 runners are often short, and a job
-  # that never gets one is cancelled; a release then goes ahead on Linux and Windows. A failure still stops it.
+  # Its own job so that macos-gate can judge its result. Hosted macOS arm64 runners are often short, and a job that never
+  # gets one is cancelled; a release then goes ahead on Linux and Windows. A test failure still stops it.
   smoke-macos:
     name: Package smoke test (macos-latest)
     needs: pack
@@ -183,16 +183,49 @@ jobs:
         shell: pwsh
         run: ./eng/package-smoke/run.ps1 -Packages artifacts/packages
 
+  # Decides whether the macOS smoke test lets the release go ahead: it must pass, or never have started because no macOS
+  # runner came free. GitHub reports both a test failure and a job that never got a runner as a failed dependency, so
+  # this tells them apart by the steps the job ran. It fails closed: a job it can't find stops the release.
+  macos-gate:
+    name: macOS smoke test gate
+    needs: smoke-macos
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.smoke-macos.result }}
+          JOB: Package smoke test (macos-latest)
+        run: |
+          if [ "$RESULT" = success ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          steps=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" --paginate --jq ".jobs[] | select(.name == \"$JOB\") | .steps | length")
+          if [ -z "$steps" ]; then
+            echo "::error::Can't find the job '$JOB' in this run; not releasing."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          elif [ "$steps" = 0 ]; then
+            echo "::warning::The macOS smoke test never started (no macOS runner came free); releasing on the Linux and Windows smoke tests."
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::The macOS smoke test ran and ended '$RESULT'; not releasing."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
   # Pushes exactly the files the jobs above tested. Only this job can reach nuget.org.
   publish:
     name: Publish to nuget.org
-    needs: [smoke, smoke-macos]
-    # Linux and Windows must pass. macOS must pass too, unless its job was cancelled (no runner came free); a cancelled
-    # run (cancelled()) still publishes nothing.
-    if: >-
-      !cancelled()
-      && needs.smoke.result == 'success'
-      && (needs.smoke-macos.result == 'success' || needs.smoke-macos.result == 'cancelled')
+    needs: [smoke, macos-gate]
+    # Linux and Windows must pass, and the gate must accept the macOS result. always() is needed because a failed or
+    # cancelled dependency would otherwise skip this job; the approval on the nuget environment still applies.
+    if: always() && needs.smoke.result == 'success' && needs.macos-gate.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Add required reviewers to this environment in the repository settings to approve each release by hand.
