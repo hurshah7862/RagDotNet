@@ -95,8 +95,8 @@ jobs:
           path: artifacts/packages/*
           retention-days: 7
 
-  # The same smoke test as CI: the packed packages, installed into a fresh app and used, on every platform and both
-  # frameworks. Nothing is pushed unless it passes everywhere.
+  # The same smoke test as CI: the packed packages, installed into a fresh app and used, on both frameworks. Nothing is
+  # pushed unless it passes on Linux and Windows, and on macOS unless GitHub cancels that job (see smoke-macos).
   smoke:
     name: Package smoke test (${{ matrix.os }})
     needs: pack
@@ -105,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     env:
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -134,12 +134,6 @@ jobs:
           sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
           echo "RAGDOTNET_TESSDATA=/usr/share/tesseract-ocr/5/tessdata" >> "$GITHUB_ENV"
 
-      - name: Install Tesseract (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          brew install tesseract
-          echo "RAGDOTNET_TESSDATA=$(brew --prefix)/share/tessdata" >> "$GITHUB_ENV"
-
       # Tesseract itself is included in the package on Windows; only the language data is downloaded.
       - name: Download English language data (Windows)
         if: runner.os == 'Windows'
@@ -154,10 +148,51 @@ jobs:
         shell: pwsh
         run: ./eng/package-smoke/run.ps1 -Packages artifacts/packages
 
+  # Its own job so that the publish job can tell its result apart. Hosted macOS arm64 runners are often short, and a job
+  # that never gets one is cancelled; a release then goes ahead on Linux and Windows. A failure still stops it.
+  smoke-macos:
+    name: Package smoke test (macos-latest)
+    needs: pack
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      SMOKE_REQUIRE_OCR: 1
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/sqlite-vec
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          dotnet-version: 8.0.x
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: artifacts/packages
+
+      - name: Install Tesseract
+        run: |
+          brew install tesseract
+          echo "RAGDOTNET_TESSDATA=$(brew --prefix)/share/tessdata" >> "$GITHUB_ENV"
+
+      - name: Smoke test (net8.0, net10.0)
+        shell: pwsh
+        run: ./eng/package-smoke/run.ps1 -Packages artifacts/packages
+
   # Pushes exactly the files the jobs above tested. Only this job can reach nuget.org.
   publish:
     name: Publish to nuget.org
-    needs: smoke
+    needs: [smoke, smoke-macos]
+    # Linux and Windows must pass. macOS must pass too, unless its job was cancelled (no runner came free); a cancelled
+    # run (cancelled()) still publishes nothing.
+    if: >-
+      !cancelled()
+      && needs.smoke.result == 'success'
+      && (needs.smoke-macos.result == 'success' || needs.smoke-macos.result == 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Add required reviewers to this environment in the repository settings to approve each release by hand.
