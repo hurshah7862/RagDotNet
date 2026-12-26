@@ -8,6 +8,8 @@
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <!-- VectorData.Abstractions asks for an AI.Abstractions version that is not on NuGet; pin the one Core uses. -->
     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" />
+    <!-- Security floor (CVE-2026-128145): the Microsoft.Extensions abstractions bring in 10.0.13. See Directory.Packages.props. -->
+    <PackageReference Include="System.Text.Json" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="RagDotNet.VectorData.Sqlite.Tests" />
