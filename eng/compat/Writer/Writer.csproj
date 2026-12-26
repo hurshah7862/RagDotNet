@@ -22,7 +22,7 @@
     <!-- What an app brings itself: the PostgreSQL and SQL Server connectors and a host. -->
     <PackageReference Include="CommunityToolkit.VectorData.PgVector" Version="1.0.2" />
     <PackageReference Include="CommunityToolkit.VectorData.SqlServer" Version="1.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>

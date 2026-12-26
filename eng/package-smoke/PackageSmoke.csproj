@@ -27,7 +27,7 @@
 
     <!-- What an app brings itself: an in-memory store, a host and a Microsoft.Extensions.DataIngestion reader. -->
     <PackageReference Include="CommunityToolkit.VectorData.InMemory" Version="1.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.DataIngestion.Markdig" Version="10.11.1-preview.1.26569.2" />
   </ItemGroup>
 
