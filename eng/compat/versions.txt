@@ -2,3 +2,4 @@
 # "local" is the build under test, packed by the CI run.
 local
 1.0.0-rc.1
+1.0.0

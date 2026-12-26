@@ -1,13 +1,13 @@
 # RagDotNet
 
 [![CI](https://github.com/hurshah7862/RagDotNet/actions/workflows/ci.yml/badge.svg)](https://github.com/hurshah7862/RagDotNet/actions/workflows/ci.yml)
-[![NuGet](https://img.shields.io/nuget/vpre/RagDotNet.Core?label=nuget)](https://www.nuget.org/packages/RagDotNet.Core)
+[![NuGet](https://img.shields.io/nuget/v/RagDotNet.Core?label=nuget)](https://www.nuget.org/packages/RagDotNet.Core)
 [![Downloads](https://img.shields.io/nuget/dt/RagDotNet.Core)](https://www.nuget.org/packages/RagDotNet.Core)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 RagDotNet is a .NET library for retrieval-augmented generation (RAG). It ingests documents, chunks and embeds them into a vector store, and answers questions with cited sources, built on Microsoft.Extensions.AI and Microsoft.Extensions.VectorData.
 
-> **Release candidate.** 1.0.0-rc.1 has the public API that 1.0.0 will ship, and data it stores stays readable by every later 1.x release; [compatibility](docs/compatibility.md) states what 1.x promises. Coming from a preview, [migrating to 1.0](docs/migrating-to-1.0.md) lists the changes, and documents stored by a preview must be ingested again. `RagDotNet.Keyword.Lucene` and `RagDotNet.DataIngestion` stay previews. The badge above shows the latest version, and [releases](https://github.com/hurshah7862/RagDotNet/releases) lists what changed in each one. Feedback and issues are welcome, especially before 1.0.0.
+> **1.0.** The public API and the stored data formats are stable for all of 1.x: no public member is removed or changed incompatibly, and data any 1.x release stores stays readable by every later one. [Compatibility](docs/compatibility.md) states what 1.x promises. Coming from a preview, [migrating to 1.0](docs/migrating-to-1.0.md) lists the changes, and documents stored by a preview must be ingested again. `RagDotNet.Keyword.Lucene` and `RagDotNet.DataIngestion` stay previews. The badge above shows the latest version, and [releases](https://github.com/hurshah7862/RagDotNet/releases) lists what changed in each one. Issues are welcome.
 
 ## Why this exists
 
@@ -33,31 +33,35 @@ RagDotNet is for .NET developers who want an application to answer questions fro
 | Background ingestion queue (`RagDotNet.Hosting`) | Works ([hosting](docs/hosting.md)) |
 | Durable background ingestion, restart- and crash-safe (`RagDotNet.Hosting.Sqlite`, `RagDotNet.Hosting.PostgreSql`, `RagDotNet.Hosting.SqlServer`) | Works ([durable jobs](docs/hosting.md#durable-jobs)) |
 | Microsoft.Extensions.DataIngestion adapters (`RagDotNet.DataIngestion`, preview) | Works ([dataingestion](docs/dataingestion.md)) |
-| NuGet packages | Release candidate; API and stored data compatible across 1.x ([compatibility](docs/compatibility.md)); released from tags ([publishing](docs/publishing.md)) |
+| NuGet packages | 1.0; API and stored data compatible across 1.x ([compatibility](docs/compatibility.md)); released from tags ([publishing](docs/publishing.md)) |
 
 ## Install
 
 ```
-dotnet add package RagDotNet.Core --prerelease
+dotnet add package RagDotNet.Core
 ```
 
 plus any of the optional packages:
 
 | Package | Version | What it adds |
 |---|---|---|
-| [`RagDotNet.Core`](https://www.nuget.org/packages/RagDotNet.Core) | [![RagDotNet.Core](https://img.shields.io/nuget/vpre/RagDotNet.Core?label=)](https://www.nuget.org/packages/RagDotNet.Core) | The pipeline, text and Markdown readers, chunkers, hybrid retrieval, cited answers, dependency injection |
-| [`RagDotNet.Readers.Pdf`](https://www.nuget.org/packages/RagDotNet.Readers.Pdf) | [![RagDotNet.Readers.Pdf](https://img.shields.io/nuget/vpre/RagDotNet.Readers.Pdf?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Pdf) | PDF reader with page numbers |
-| [`RagDotNet.Readers.Docx`](https://www.nuget.org/packages/RagDotNet.Readers.Docx) | [![RagDotNet.Readers.Docx](https://img.shields.io/nuget/vpre/RagDotNet.Readers.Docx?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Docx) | DOCX reader with heading paths |
-| [`RagDotNet.Readers.Html`](https://www.nuget.org/packages/RagDotNet.Readers.Html) | [![RagDotNet.Readers.Html](https://img.shields.io/nuget/vpre/RagDotNet.Readers.Html?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Html) | HTML reader that leaves out page boilerplate |
-| [`RagDotNet.Readers.Pdf.Rendering`](https://www.nuget.org/packages/RagDotNet.Readers.Pdf.Rendering) | [![RagDotNet.Readers.Pdf.Rendering](https://img.shields.io/nuget/vpre/RagDotNet.Readers.Pdf.Rendering?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Pdf.Rendering) | Renders scanned PDF pages for your own OCR provider |
-| [`RagDotNet.Ocr.Tesseract`](https://www.nuget.org/packages/RagDotNet.Ocr.Tesseract) | [![RagDotNet.Ocr.Tesseract](https://img.shields.io/nuget/vpre/RagDotNet.Ocr.Tesseract?label=)](https://www.nuget.org/packages/RagDotNet.Ocr.Tesseract) | Tesseract OCR for scanned pages and embedded images |
-| [`RagDotNet.VectorData.Sqlite`](https://www.nuget.org/packages/RagDotNet.VectorData.Sqlite) | [![RagDotNet.VectorData.Sqlite](https://img.shields.io/nuget/vpre/RagDotNet.VectorData.Sqlite?label=)](https://www.nuget.org/packages/RagDotNet.VectorData.Sqlite) | SQLite vector store with sqlite-vec |
+| [`RagDotNet.Core`](https://www.nuget.org/packages/RagDotNet.Core) | [![RagDotNet.Core](https://img.shields.io/nuget/v/RagDotNet.Core?label=)](https://www.nuget.org/packages/RagDotNet.Core) | The pipeline, text and Markdown readers, chunkers, hybrid retrieval, cited answers, dependency injection |
+| [`RagDotNet.Readers.Pdf`](https://www.nuget.org/packages/RagDotNet.Readers.Pdf) | [![RagDotNet.Readers.Pdf](https://img.shields.io/nuget/v/RagDotNet.Readers.Pdf?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Pdf) | PDF reader with page numbers |
+| [`RagDotNet.Readers.Docx`](https://www.nuget.org/packages/RagDotNet.Readers.Docx) | [![RagDotNet.Readers.Docx](https://img.shields.io/nuget/v/RagDotNet.Readers.Docx?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Docx) | DOCX reader with heading paths |
+| [`RagDotNet.Readers.Html`](https://www.nuget.org/packages/RagDotNet.Readers.Html) | [![RagDotNet.Readers.Html](https://img.shields.io/nuget/v/RagDotNet.Readers.Html?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Html) | HTML reader that leaves out page boilerplate |
+| [`RagDotNet.Readers.Pdf.Rendering`](https://www.nuget.org/packages/RagDotNet.Readers.Pdf.Rendering) | [![RagDotNet.Readers.Pdf.Rendering](https://img.shields.io/nuget/v/RagDotNet.Readers.Pdf.Rendering?label=)](https://www.nuget.org/packages/RagDotNet.Readers.Pdf.Rendering) | Renders scanned PDF pages for your own OCR provider |
+| [`RagDotNet.Ocr.Tesseract`](https://www.nuget.org/packages/RagDotNet.Ocr.Tesseract) | [![RagDotNet.Ocr.Tesseract](https://img.shields.io/nuget/v/RagDotNet.Ocr.Tesseract?label=)](https://www.nuget.org/packages/RagDotNet.Ocr.Tesseract) | Tesseract OCR for scanned pages and embedded images |
+| [`RagDotNet.VectorData.Sqlite`](https://www.nuget.org/packages/RagDotNet.VectorData.Sqlite) | [![RagDotNet.VectorData.Sqlite](https://img.shields.io/nuget/v/RagDotNet.VectorData.Sqlite?label=)](https://www.nuget.org/packages/RagDotNet.VectorData.Sqlite) | SQLite vector store with sqlite-vec |
 | [`RagDotNet.Keyword.Lucene`](https://www.nuget.org/packages/RagDotNet.Keyword.Lucene) (preview) | [![RagDotNet.Keyword.Lucene](https://img.shields.io/nuget/vpre/RagDotNet.Keyword.Lucene?label=)](https://www.nuget.org/packages/RagDotNet.Keyword.Lucene) | Lucene.NET keyword index persisted on disk |
-| [`RagDotNet.Hosting`](https://www.nuget.org/packages/RagDotNet.Hosting) | [![RagDotNet.Hosting](https://img.shields.io/nuget/vpre/RagDotNet.Hosting?label=)](https://www.nuget.org/packages/RagDotNet.Hosting) | Background ingestion queue |
-| [`RagDotNet.Hosting.Sqlite`](https://www.nuget.org/packages/RagDotNet.Hosting.Sqlite) | [![RagDotNet.Hosting.Sqlite](https://img.shields.io/nuget/vpre/RagDotNet.Hosting.Sqlite?label=)](https://www.nuget.org/packages/RagDotNet.Hosting.Sqlite) | Durable ingestion jobs on SQLite |
-| [`RagDotNet.Hosting.PostgreSql`](https://www.nuget.org/packages/RagDotNet.Hosting.PostgreSql) | [![RagDotNet.Hosting.PostgreSql](https://img.shields.io/nuget/vpre/RagDotNet.Hosting.PostgreSql?label=)](https://www.nuget.org/packages/RagDotNet.Hosting.PostgreSql) | Durable ingestion jobs on PostgreSQL, shared by app instances on several machines |
-| [`RagDotNet.Hosting.SqlServer`](https://www.nuget.org/packages/RagDotNet.Hosting.SqlServer) | [![RagDotNet.Hosting.SqlServer](https://img.shields.io/nuget/vpre/RagDotNet.Hosting.SqlServer?label=)](https://www.nuget.org/packages/RagDotNet.Hosting.SqlServer) | Durable ingestion jobs on SQL Server, shared by app instances on several machines |
+| [`RagDotNet.Hosting`](https://www.nuget.org/packages/RagDotNet.Hosting) | [![RagDotNet.Hosting](https://img.shields.io/nuget/v/RagDotNet.Hosting?label=)](https://www.nuget.org/packages/RagDotNet.Hosting) | Background ingestion queue |
+| [`RagDotNet.Hosting.Sqlite`](https://www.nuget.org/packages/RagDotNet.Hosting.Sqlite) | [![RagDotNet.Hosting.Sqlite](https://img.shields.io/nuget/v/RagDotNet.Hosting.Sqlite?label=)](https://www.nuget.org/packages/RagDotNet.Hosting.Sqlite) | Durable ingestion jobs on SQLite |
+| [`RagDotNet.Hosting.PostgreSql`](https://www.nuget.org/packages/RagDotNet.Hosting.PostgreSql) | [![RagDotNet.Hosting.PostgreSql](https://img.shields.io/nuget/v/RagDotNet.Hosting.PostgreSql?label=)](https://www.nuget.org/packages/RagDotNet.Hosting.PostgreSql) | Durable ingestion jobs on PostgreSQL, shared by app instances on several machines |
+| [`RagDotNet.Hosting.SqlServer`](https://www.nuget.org/packages/RagDotNet.Hosting.SqlServer) | [![RagDotNet.Hosting.SqlServer](https://img.shields.io/nuget/v/RagDotNet.Hosting.SqlServer?label=)](https://www.nuget.org/packages/RagDotNet.Hosting.SqlServer) | Durable ingestion jobs on SQL Server, shared by app instances on several machines |
 | [`RagDotNet.DataIngestion`](https://www.nuget.org/packages/RagDotNet.DataIngestion) (preview) | [![RagDotNet.DataIngestion](https://img.shields.io/nuget/vpre/RagDotNet.DataIngestion?label=)](https://www.nuget.org/packages/RagDotNet.DataIngestion) | Microsoft.Extensions.DataIngestion readers and chunkers |
+
+The two previews install with `--prerelease`, for example `dotnet add package RagDotNet.Keyword.Lucene --prerelease`.
+
+The two previews install with `--prerelease`, for example `dotnet add package RagDotNet.Keyword.Lucene --prerelease`.
 
 RagDotNet.Core targets net8.0 and net10.0. You bring your own `IChatClient`, `IEmbeddingGenerator<string, Embedding<float>>` (Microsoft.Extensions.AI) and `VectorStore` (any Microsoft.Extensions.VectorData connector). The quick-start sample and the tests use the in-memory store from `CommunityToolkit.VectorData.InMemory`, which is not meant for production. For a store in a single file, `RagDotNet.VectorData.Sqlite` runs on SQLite with sqlite-vec. [docs/vector-stores.md](docs/vector-stores.md) lists the stores RagDotNet tests and any settings each one needs.
 
